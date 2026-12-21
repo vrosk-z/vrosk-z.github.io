@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { diffCalendarParts, formatSiteAge } from "../src/lib/age";
+import { resolveLocaleFromLanguages } from "../src/i18n/messages";
 import { ATELIER_PALETTE, contrastRatio } from "../src/lib/contrast";
 
 describe("site age formatting", () => {
@@ -51,4 +52,14 @@ describe("Warm Atelier palette contrast", () => {
       expect(contrastRatio(p.accent, p.surface)).toBeGreaterThanOrEqual(4.5);
     });
   }
+});
+
+describe("locale detection", () => {
+  test("picks first supported language and falls back to en", () => {
+    expect(resolveLocaleFromLanguages(["ru-RU", "en-US"])).toBe("ru");
+    expect(resolveLocaleFromLanguages(["en-GB", "ru"])).toBe("en");
+    expect(resolveLocaleFromLanguages(["de-DE", "ru"])).toBe("ru");
+    expect(resolveLocaleFromLanguages(["de-DE", "fr-FR"])).toBe("en");
+    expect(resolveLocaleFromLanguages([])).toBe("en");
+  });
 });

@@ -4,9 +4,16 @@ Personal portfolio site built with strict TypeScript, Bun, and AI assistance, wi
 
 Live site: [vrosk-z.github.io](https://vrosk-z.github.io/)
 
-![Portfolio in dark theme](docs/media/home-dark.png)
-
-![Portfolio in light theme](docs/media/home-light.png)
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/media/home-en-dark.png" alt="Portfolio in English (dark theme)"><br><sub>EN · Dark</sub></td>
+<td width="50%" valign="top"><img src="docs/media/home-en-light.png" alt="Portfolio in English (light theme)"><br><sub>EN · Light</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/media/home-ru-dark.png" alt="Portfolio in Russian (dark theme)"><br><sub>RU · Dark</sub></td>
+<td width="50%" valign="top"><img src="docs/media/home-ru-light.png" alt="Portfolio in Russian (light theme)"><br><sub>RU · Light</sub></td>
+</tr>
+</table>
 
 ## Features
 

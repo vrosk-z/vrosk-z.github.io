@@ -199,6 +199,27 @@ export const MESSAGES: Record<Locale, Messages> = {
   },
 };
 
+export function resolveLocaleFromLanguages(languages: readonly string[]): Locale {
+  for (const raw of languages) {
+    const tag = raw.trim().toLowerCase();
+    if (tag === "ru" || tag.startsWith("ru-")) return "ru";
+    if (tag === "en" || tag.startsWith("en-")) return "en";
+  }
+  return "en";
+}
+
+export function getSavedTheme(): "dark" | "light" | null {
+  try {
+    const saved = window.localStorage.getItem("vrosk.theme.v1");
+    if (saved === "dark" || saved === "light") {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access errors.
+  }
+  return null;
+}
+
 export function detectLocale(): Locale {
   try {
     const saved = window.localStorage.getItem("vrosk.locale.v1");
@@ -208,7 +229,8 @@ export function detectLocale(): Locale {
   } catch {
     // Ignore storage access errors.
   }
-  return navigator.language.toLowerCase().startsWith("ru") ? "ru" : "en";
+  const langs = navigator.languages?.length ? navigator.languages : [navigator.language || ""];
+  return resolveLocaleFromLanguages(langs);
 }
 
 export function saveLocale(locale: Locale): void {
@@ -220,13 +242,14 @@ export function saveLocale(locale: Locale): void {
 }
 
 export function detectTheme(): "dark" | "light" {
+  const saved = getSavedTheme();
+  if (saved) return saved;
   try {
-    const saved = window.localStorage.getItem("vrosk.theme.v1");
-    if (saved === "dark" || saved === "light") {
-      return saved;
+    if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+      return "light";
     }
   } catch {
-    // Ignore storage access errors.
+    // Ignore matchMedia errors.
   }
   return "dark";
 }

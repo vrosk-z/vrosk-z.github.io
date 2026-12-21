@@ -29,6 +29,7 @@ import {
   MESSAGES,
   detectLocale,
   detectTheme,
+  getSavedTheme,
   saveLocale,
   saveTheme,
 } from "./i18n/messages";
@@ -57,17 +58,38 @@ function applyTheme(): void {
 }
 
 function setLocale(next: Locale): void {
+  const sx = window.scrollX;
+  const sy = window.scrollY;
   locale = next;
   saveLocale(next);
   document.documentElement.lang = next;
   render();
+  window.scrollTo({ left: sx, top: sy, behavior: "instant" });
 }
 
 function toggleTheme(): void {
+  const sx = window.scrollX;
+  const sy = window.scrollY;
   theme = theme === "dark" ? "light" : "dark";
   saveTheme(theme);
   applyTheme();
   render();
+  window.scrollTo({ left: sx, top: sy, behavior: "instant" });
+}
+
+try {
+  const themeMedia = window.matchMedia("(prefers-color-scheme: light)");
+  themeMedia.addEventListener("change", (event) => {
+    if (getSavedTheme() !== null) return;
+    const sx = window.scrollX;
+    const sy = window.scrollY;
+    theme = event.matches ? "light" : "dark";
+    applyTheme();
+    render();
+    window.scrollTo({ left: sx, top: sy, behavior: "instant" });
+  });
+} catch {
+  // Ignore matchMedia errors.
 }
 
 function go(nextRoute: PageRoute, sectionId?: string): void {
