@@ -256,10 +256,33 @@ function render(): void {
   );
   themeBtn.addEventListener("click", toggleTheme);
 
+  const brandMark = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  brandMark.setAttribute("viewBox", "0 0 5 5");
+  brandMark.setAttribute("width", "16");
+  brandMark.setAttribute("height", "16");
+  brandMark.setAttribute("aria-hidden", "true");
+  brandMark.setAttribute("shape-rendering", "crispEdges");
+  brandMark.setAttribute("class", "brand-mark");
+  for (const [x, y, hRect] of [
+    ["0", "0", "2"],
+    ["4", "0", "2"],
+    ["1", "2", "2"],
+    ["3", "2", "2"],
+    ["2", "4", "1"],
+  ] as const) {
+    const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    rect.setAttribute("x", x);
+    rect.setAttribute("y", y);
+    rect.setAttribute("width", "1");
+    rect.setAttribute("height", hRect);
+    rect.setAttribute("fill", "currentColor");
+    brandMark.appendChild(rect);
+  }
+
   const brandLink = h(
     "a",
     { href: "#top", class: "brand" },
-    h("span", { class: "brand-mark", "aria-hidden": "true" }),
+    brandMark,
     h("span", {}, SITE.handle)
   );
   brandLink.addEventListener("click", (event) => {
