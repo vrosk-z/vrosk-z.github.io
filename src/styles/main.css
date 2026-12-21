@@ -240,6 +240,16 @@ body.theme-ready .site-header {
   color: var(--accent-ink);
 }
 
+.btn-secondary {
+  background-color: var(--surface-muted);
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  background-color: var(--accent-soft);
+  color: var(--ink);
+}
+
 .btn-ghost {
   background-color: transparent;
   color: var(--ink-secondary);
@@ -316,8 +326,39 @@ main {
 
 @media (max-width: 640px) {
   .hero {
-    padding: 44px 0 52px;
+    padding: 36px 0 44px;
     gap: 18px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.05rem, 8.8vw, 2.75rem);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .project-card {
+    padding: 18px;
+  }
+
+  .project-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .project-actions .btn {
+    width: 100%;
+  }
+
+  .project-actions > :last-child:nth-child(3) {
+    grid-column: 1 / -1;
   }
 }
 

@@ -120,7 +120,7 @@ function renderProjectCard(project: ProjectEntry, idx: number, compact: boolean)
     gallery.open(getAllProjectImages(project, locale, theme), 0)
   );
 
-  const openGalleryBtn = h("button", { type: "button", class: "btn btn-sm" }, m.openGallery);
+  const openGalleryBtn = h("button", { type: "button", class: "btn btn-ghost btn-sm" }, m.openGallery);
   openGalleryBtn.addEventListener("click", () =>
     gallery.open(getAllProjectImages(project, locale, theme), 0)
   );
@@ -502,8 +502,32 @@ window.addEventListener("hashchange", () => {
   }
 });
 
+function preloadAllProjectMedia(): void {
+  const seen = new Set<string>();
+  const run = () => {
+    for (const project of PROJECTS) {
+      for (const loc of ["en", "ru"] as const) {
+        for (const mode of ["dark", "light"] as const) {
+          const url = project.media[loc][mode].src;
+          if (seen.has(url)) continue;
+          seen.add(url);
+          const img = new Image();
+          img.decoding = "async";
+          img.src = url;
+        }
+      }
+    }
+  };
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(run, { timeout: 1500 });
+  } else {
+    window.setTimeout(run, 300);
+  }
+}
+
 applyTheme();
 render();
 window.requestAnimationFrame(() => {
   document.body.classList.add("theme-ready");
 });
+preloadAllProjectMedia();
