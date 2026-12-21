@@ -1,7 +1,7 @@
-import maralysEnDark from "../assets/maralys-en-dark.webp";
-import maralysEnLight from "../assets/maralys-en-light.webp";
-import maralysRuDark from "../assets/maralys-ru-dark.webp";
-import maralysRuLight from "../assets/maralys-ru-light.webp";
+import nometaEnDark from "../assets/nometa-en-dark.webp";
+import nometaEnLight from "../assets/nometa-en-light.webp";
+import nometaRuDark from "../assets/nometa-ru-dark.webp";
+import nometaRuLight from "../assets/nometa-ru-light.webp";
 
 import argumentEnDark from "../assets/argument-en-dark.webp";
 import argumentEnLight from "../assets/argument-en-light.webp";
@@ -82,12 +82,12 @@ export function getAllProjectImages(
 
 export const PROJECTS: readonly ProjectEntry[] = [
   {
-    id: "maralys-meta-demo",
+    id: "nometa",
     index: "01",
     category: "web",
     title: {
-      en: "Maralys Meta",
-      ru: "Maralys Meta",
+      en: "NoMeta by vrosk",
+      ru: "NoMeta by vrosk",
     },
     kind: {
       en: "Web app · DEMO",
@@ -117,34 +117,34 @@ export const PROJECTS: readonly ProjectEntry[] = [
     },
     stack: ["TypeScript", "Next.js 16", "React 19", "Web Workers", "Docker"],
     liveUrl: "https://meta.xook.duckdns.org",
-    repoUrl: "https://github.com/vrosk-z/maralys-meta-demo",
+    repoUrl: "https://github.com/vrosk-z/nometa",
     media: {
       en: {
         dark: {
-          src: maralysEnDark,
+          src: nometaEnDark,
           width: 1280,
           height: 800,
-          alt: { en: "Maralys Meta — EN, Dark mode", ru: "Maralys Meta — EN, тёмная тема" },
+          alt: { en: "NoMeta — EN, Dark mode", ru: "NoMeta — EN, тёмная тема" },
         },
         light: {
-          src: maralysEnLight,
+          src: nometaEnLight,
           width: 1280,
           height: 800,
-          alt: { en: "Maralys Meta — EN, Light mode", ru: "Maralys Meta — EN, светлая тема" },
+          alt: { en: "NoMeta — EN, Light mode", ru: "NoMeta — EN, светлая тема" },
         },
       },
       ru: {
         dark: {
-          src: maralysRuDark,
+          src: nometaRuDark,
           width: 1280,
           height: 800,
-          alt: { en: "Maralys Meta — RU, Dark mode", ru: "Maralys Meta — RU, тёмная тема" },
+          alt: { en: "NoMeta — RU, Dark mode", ru: "NoMeta — RU, тёмная тема" },
         },
         light: {
-          src: maralysRuLight,
+          src: nometaRuLight,
           width: 1280,
           height: 800,
-          alt: { en: "Maralys Meta — RU, Light mode", ru: "Maralys Meta — RU, светлая тема" },
+          alt: { en: "NoMeta — RU, Light mode", ru: "NoMeta — RU, светлая тема" },
         },
       },
     },

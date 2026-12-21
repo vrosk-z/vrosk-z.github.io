@@ -56,7 +56,7 @@ Built around borderless tonal surfaces instead of wireframe boxes, soft-square r
 
 | Project | Live demo | Repository | Stack |
 | --- | --- | --- | --- |
-| Maralys Meta | [meta.xook.duckdns.org](https://meta.xook.duckdns.org) | [maralys-meta-demo](https://github.com/vrosk-z/maralys-meta-demo) | TypeScript, Next.js 16, React 19, Web Workers |
+| NoMeta by vrosk | [meta.xook.duckdns.org](https://meta.xook.duckdns.org) | [nometa](https://github.com/vrosk-z/nometa) | TypeScript, Next.js 16, React 19, Web Workers |
 | Argument Law | [law.xook.duckdns.org](https://law.xook.duckdns.org) | [argument-law-demo](https://github.com/vrosk-z/argument-law-demo) | Bun, Hono, SQLite, Zod, Argon2id |
 
 Both demos are earlier projects built with AI assistance and published under MIT (Argument Law uses synthetic placeholder data).
