@@ -394,7 +394,11 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+}
+
+.site-age-text {
+  font-variant-numeric: tabular-nums;
 }
 
 .site-age-line a {

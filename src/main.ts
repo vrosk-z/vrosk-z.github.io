@@ -379,9 +379,8 @@ function render(): void {
     h(
       "p",
       { class: "site-age-line" },
-      h("span", {}, m.heroSiteAgePrefix),
-      h("span", { class: "mono" }, siteAge),
-      h("span", {}, "·"),
+      h("span", { class: "site-age-text" }, `${m.heroSiteAgePrefix} ${siteAge}`),
+      h("span", { "aria-hidden": "true" }, "·"),
       h(
         "a",
         { href: SITE.telegramUrl, target: "_blank", rel: "noopener noreferrer" },
