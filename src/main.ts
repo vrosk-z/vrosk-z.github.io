@@ -120,11 +120,6 @@ function renderProjectCard(project: ProjectEntry, idx: number, compact: boolean)
     gallery.open(getAllProjectImages(project, locale, theme), 0)
   );
 
-  const openGalleryBtn = h("button", { type: "button", class: "btn btn-ghost btn-sm" }, m.openGallery);
-  openGalleryBtn.addEventListener("click", () =>
-    gallery.open(getAllProjectImages(project, locale, theme), 0)
-  );
-
   return h(
     "article",
     { class: compact ? "catalog-card" : "project-card" },
@@ -176,8 +171,7 @@ function renderProjectCard(project: ProjectEntry, idx: number, compact: boolean)
               },
               m.repoLink
             )
-          : h("span", { class: "muted-note" }, m.repoSoon),
-        openGalleryBtn
+          : h("span", { class: "muted-note" }, m.repoSoon)
       )
     )
   );
