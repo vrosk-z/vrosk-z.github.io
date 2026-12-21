@@ -41,7 +41,6 @@ export interface Messages {
   readonly catalogPlannedTitle: string;
   readonly catalogPlannedItems: readonly { readonly title: string; readonly text: string; readonly kind: string }[];
   readonly contactLolz: string;
-  readonly contactChannel: string;
   readonly footerNote: string;
   readonly footerLicense: string;
 }
@@ -118,7 +117,6 @@ export const MESSAGES: Record<Locale, Messages> = {
       { kind: "Web demo", title: "Client site templates", text: "Borderless tonal design system with EN/RU and dark/light built in." },
     ],
     contactLolz: "Lolz profile",
-    contactChannel: "Showcase channel",
     footerNote: "MIT · Source and CI/CD on GitHub Pages",
     footerLicense: "2026 vrosk",
   },
@@ -193,7 +191,6 @@ export const MESSAGES: Record<Locale, Messages> = {
       { kind: "Веб", title: "Демо-шаблоны сайтов", text: "Единая система без рамок с EN/RU и светлой/тёмной темами." },
     ],
     contactLolz: "Профиль Lolz",
-    contactChannel: "Канал с работами",
     footerNote: "MIT · Исходники и CI/CD на GitHub Pages",
     footerLicense: "2026 vrosk",
   },

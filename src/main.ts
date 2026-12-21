@@ -480,12 +480,6 @@ function render(): void {
         ),
         h(
           "a",
-          { href: SITE.tgChannelUrl, target: "_blank", rel: "noopener noreferrer", class: "contact-row" },
-          h("span", {}, m.contactChannel),
-          h("span", {}, "t.me/vrosk_z")
-        ),
-        h(
-          "a",
           { href: SITE.githubUrl, target: "_blank", rel: "noopener noreferrer", class: "contact-row" },
           h("span", {}, m.contactGithub),
           h("span", {}, "github.com/vrosk-z")

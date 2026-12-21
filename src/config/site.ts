@@ -19,7 +19,6 @@ export interface SiteConfig {
   readonly telegramHandle: string;
   readonly telegramUrl: string;
   readonly lolzUrl: string;
-  readonly tgChannelUrl: string;
 }
 
 export const SITE: SiteConfig = {
@@ -30,7 +29,6 @@ export const SITE: SiteConfig = {
   telegramHandle: "@vrosk",
   telegramUrl: "https://t.me/vrosk",
   lolzUrl: "https://lolz.team/members/11150239/",
-  tgChannelUrl: "https://t.me/vrosk_z",
 };
 
 export interface ProjectImage {
