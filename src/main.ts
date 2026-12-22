@@ -152,12 +152,10 @@ function renderProjectCard(project: ProjectEntry, idx: number, compact: boolean)
         "div",
         { class: "project-meta" },
         h("span", { class: "project-index" }, project.index),
-        h("span", {}, project.kind[locale]),
-        h("span", { class: "mono" }, project.year)
+        h("span", {}, `${project.kind[locale]} · ${project.license}`)
       ),
       h("h3", { class: "project-title" }, project.title[locale]),
       h("p", { class: "project-summary" }, project.summary[locale]),
-      h("p", { class: "project-provenance" }, project.provenance[locale]),
       h("div", { class: "tag-row" }, ...project.stack.map((tech) => h("span", { class: "tag" }, tech))),
       h(
         "div",

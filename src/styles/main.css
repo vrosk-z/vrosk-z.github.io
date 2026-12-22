@@ -519,7 +519,7 @@ main {
   flex: 1;
 }
 
-.catalog-card .project-provenance {
+.catalog-card .tag-row {
   margin-top: auto;
 }
 
@@ -543,7 +543,7 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
+  gap: 4px 8px;
   font-size: 0.8125rem;
   color: var(--ink-muted);
 }
@@ -566,12 +566,6 @@ main {
   font-size: 0.95rem;
   color: var(--ink-secondary);
   line-height: 1.6;
-}
-
-.project-provenance {
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
 }
 
 .tag-row {

@@ -49,8 +49,6 @@ export interface ProjectEntry {
   readonly category: "web" | "service" | "tool";
   readonly title: Record<Locale, string>;
   readonly kind: Record<Locale, string>;
-  readonly provenance: Record<Locale, string>;
-  readonly year: string;
   readonly license: string;
   readonly summary: Record<Locale, string>;
   readonly stack: readonly string[];
@@ -102,14 +100,9 @@ export const PROJECTS: readonly ProjectEntry[] = [
       ru: "NoMeta by vrosk",
     },
     kind: {
-      en: "Web app · DEMO",
-      ru: "Веб-приложение · DEMO",
+      en: "Web app",
+      ru: "Веб-приложение",
     },
-    provenance: {
-      en: "Demo web app · MIT",
-      ru: "Демо-приложение · MIT",
-    },
-    year: "2026",
     license: "MIT",
     summary: {
       en: "Inspect, edit, and clean metadata in JPEG, PNG, WebP, PDF, and DOCX entirely inside the browser via Web Workers. Nothing leaves the device; GPS plots on an offline map with verified before/after receipts.",
@@ -158,14 +151,9 @@ export const PROJECTS: readonly ProjectEntry[] = [
       ru: "Аргумент (юридическая служба)",
     },
     kind: {
-      en: "Multipage site · DEMO",
-      ru: "Многостраничный сайт · DEMO",
+      en: "Multipage site",
+      ru: "Многостраничный сайт",
     },
-    provenance: {
-      en: "Demo site · MIT",
-      ru: "Демо-сайт · MIT",
-    },
-    year: "2026",
     license: "MIT",
     summary: {
       en: "Server-rendered multipage website for a fictional legal practice. Includes service catalog, practice-area pricing, lawyer profiles, FAQ, validated consultation forms, and an authenticated client area.",
@@ -214,14 +202,9 @@ export const PROJECTS: readonly ProjectEntry[] = [
       ru: "avito-search-cli",
     },
     kind: {
-      en: "CLI parser · OPEN SOURCE",
-      ru: "CLI-парсер · OPEN SOURCE",
+      en: "CLI parser",
+      ru: "CLI-парсер",
     },
-    provenance: {
-      en: "Stateless search scraper · MIT",
-      ru: "Парсер выдачи без состояния · MIT",
-    },
-    year: "2026",
     license: "MIT",
     summary: {
       en: "Stateless CLI parser for Avito search pages using Camoufox headless Firefox. Handles browser checks, deduplicates listings across pages, normalizes Russian prices, and outputs plain lines or JSON.",
