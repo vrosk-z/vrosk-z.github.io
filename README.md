@@ -30,7 +30,7 @@ Live site: [vrosk-z.github.io](https://vrosk-z.github.io/)
 | Argument Law | [law.xook.duckdns.org](https://law.xook.duckdns.org) | [argument-law-demo](https://github.com/vrosk-z/argument-law-demo) | Bun, Hono, SQLite, Zod |
 | avito-search-cli | CLI | [avito-search-cli](https://github.com/vrosk-z/avito-search-cli) | Python 3.14, Camoufox, JSON, uv |
 
-All three demos are open-source projects published under MIT (Argument Law uses synthetic data).
+All three demos are open-source projects published under MIT.
 
 ## Stack and design tokens
 

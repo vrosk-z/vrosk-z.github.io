@@ -61,8 +61,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     heroSecondaryCta: "View selected work",
     workTitle: "Selected demos",
     workSubtitle:
-      "Open-source demos published under MIT showing architecture, checks, and UI approach. Synthetic data is used where noted.",
-    liveDemoLink: "Open live demo",
+      "Open-source demos published under MIT showing architecture, checks, and UI approach.",
+    liveDemoLink: "Open website",
     repoLink: "Source on GitHub",
     repoSoon: "Repository publishing soon",
     openGallery: "Inspect screenshots",
@@ -133,8 +133,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     heroSecondaryCta: "Смотреть работы",
     workTitle: "Демо-проекты",
     workSubtitle:
-      "Демо-проекты под лицензией MIT: показывают архитектуру, проверки и подход к интерфейсу. Где указано, используются вымышленные данные.",
-    liveDemoLink: "Открыть демо",
+      "Демо-проекты под лицензией MIT: показывают архитектуру, проверки и подход к интерфейсу.",
+    liveDemoLink: "Открыть вебсайт",
     repoLink: "Код на GitHub",
     repoSoon: "Репозиторий готовится к публикации",
     openGallery: "Смотреть скриншоты",

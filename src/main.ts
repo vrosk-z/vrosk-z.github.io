@@ -181,7 +181,7 @@ function renderProjectCard(project: ProjectEntry, idx: number, compact: boolean)
                 href: project.repoUrl,
                 target: "_blank",
                 rel: "noopener noreferrer",
-                class: project.liveUrl ? "btn btn-secondary btn-sm" : "btn btn-primary btn-sm",
+                class: "btn btn-secondary btn-sm",
               },
               m.repoLink
             )

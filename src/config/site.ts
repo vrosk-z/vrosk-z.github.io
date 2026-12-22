@@ -106,8 +106,8 @@ export const PROJECTS: readonly ProjectEntry[] = [
       ru: "Веб-приложение · DEMO",
     },
     provenance: {
-      en: "Demo web app · UI refreshed · MIT",
-      ru: "Демо-приложение · UI обновлён · MIT",
+      en: "Demo web app · MIT",
+      ru: "Демо-приложение · MIT",
     },
     year: "2026",
     license: "MIT",
@@ -162,8 +162,8 @@ export const PROJECTS: readonly ProjectEntry[] = [
       ru: "Многостраничный сайт · DEMO",
     },
     provenance: {
-      en: "Demo site with synthetic data · MIT",
-      ru: "Демо-сайт с вымышленными данными · MIT",
+      en: "Demo site · MIT",
+      ru: "Демо-сайт · MIT",
     },
     year: "2026",
     license: "MIT",
