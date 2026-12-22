@@ -309,10 +309,10 @@ function render(): void {
       h(
         "nav",
         { class: "nav-links", "aria-label": "Main" },
-        makeNavLink(m.navServices, "home", "services"),
         makeNavLink(m.navWork, "home", "work"),
         makeNavLink(m.navCatalog, "catalog"),
         makeNavLink(m.navStack, "home", "stack"),
+        makeNavLink(m.navServices, "home", "services"),
         makeNavLink(m.navContact, "home", "contact")
       ),
       h("div", { class: "header-controls" }, h("div", { class: "lang-toggle" }, enBtn, ruBtn), themeBtn)
@@ -485,9 +485,9 @@ function render(): void {
       "main",
       { id: "main", class: "container" },
       hero,
-      servicesSection,
       workSection,
       stackSection,
+      servicesSection,
       processSection,
       contactSection
     ),
