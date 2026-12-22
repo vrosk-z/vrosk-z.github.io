@@ -13,6 +13,11 @@ import avitoPlainLight from "../assets/avito-plain-light.webp";
 import avitoJsonDark from "../assets/avito-json-dark.webp";
 import avitoJsonLight from "../assets/avito-json-light.webp";
 
+import lolzBotEnDark from "../assets/lolz-bot-en-dark.webp";
+import lolzBotEnLight from "../assets/lolz-bot-en-light.webp";
+import lolzBotRuDark from "../assets/lolz-bot-ru-dark.webp";
+import lolzBotRuLight from "../assets/lolz-bot-ru-light.webp";
+
 export type Locale = "en" | "ru";
 export type ThemeMode = "dark" | "light";
 
@@ -278,6 +283,57 @@ export const PROJECTS: readonly ProjectEntry[] = [
           },
         },
       ],
+    },
+  },
+  {
+    id: "lolz-bot-rs",
+    index: "04",
+    category: "service",
+    title: {
+      en: "lolz-bot-rs",
+      ru: "lolz-bot-rs",
+    },
+    kind: {
+      en: "Telegram bot",
+      ru: "Telegram-бот",
+    },
+    license: "MIT",
+    summary: {
+      en: "Self-hosted Telegram bot for the Lolzteam forum: auto-bump by API cooldown, thread subscriptions, forum bump analytics, competitor alerts, and RU/EN Rich Message UI in a single Rust binary backed by SQLite.",
+      ru: "Self-hosted Telegram-бот для форума Lolzteam на Rust: автобамп по доступности API, подписки на темы, аналитика бампов, алерты по разделам и RU/EN интерфейс на Rich Messages. Один бинарник и SQLite.",
+    },
+    stack: ["Rust", "frankenstein", "SQLite", "tokio", "Podman"],
+    liveUrl: null,
+    repoUrl: "https://github.com/vrosk-z/lolz-bot-rs",
+    media: {
+      en: {
+        dark: {
+          src: lolzBotEnDark,
+          width: 1280,
+          height: 800,
+          alt: { en: "lolz-bot-rs (EN, Dark mode)", ru: "lolz-bot-rs (EN, тёмная тема)" },
+        },
+        light: {
+          src: lolzBotEnLight,
+          width: 1280,
+          height: 800,
+          alt: { en: "lolz-bot-rs (EN, Light mode)", ru: "lolz-bot-rs (EN, светлая тема)" },
+        },
+      },
+      ru: {
+        dark: {
+          src: lolzBotRuDark,
+          width: 1280,
+          height: 800,
+          alt: { en: "lolz-bot-rs (RU, Dark mode)", ru: "lolz-bot-rs (RU, тёмная тема)" },
+        },
+        light: {
+          src: lolzBotRuLight,
+          width: 1280,
+          height: 800,
+          alt: { en: "lolz-bot-rs (RU, Light mode)", ru: "lolz-bot-rs (RU, светлая тема)" },
+        },
+      },
     },
   },
 ];
