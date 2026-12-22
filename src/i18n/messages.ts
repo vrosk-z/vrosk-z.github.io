@@ -4,7 +4,6 @@ export interface Messages {
   readonly docTitle: string;
   readonly skipToContent: string;
   readonly navWork: string;
-  readonly navCatalog: string;
   readonly navServices: string;
   readonly navStack: string;
   readonly navContact: string;
@@ -45,7 +44,6 @@ export const MESSAGES: Record<Locale, Messages> = {
     docTitle: "vrosk | backend, web & tools",
     skipToContent: "Skip to content",
     navWork: "Work",
-    navCatalog: "Catalog",
     navServices: "Services",
     navStack: "Stack",
     navContact: "Contact",
@@ -124,7 +122,6 @@ export const MESSAGES: Record<Locale, Messages> = {
     docTitle: "vrosk | бекенд, сайты и инструменты",
     skipToContent: "Перейти к содержимому",
     navWork: "Работы",
-    navCatalog: "Каталог",
     navServices: "Услуги",
     navStack: "Стек",
     navContact: "Контакты",

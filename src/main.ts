@@ -294,20 +294,11 @@ function render(): void {
     go("home");
   });
 
-  const makeNavLink = (getLabel: () => string, target: PageRoute, sectionId?: string): HTMLElement => {
-    const href = target === "catalog" ? "/catalog/" : sectionId ? `/#${sectionId}` : "/";
-    const isActive = route === "catalog" && target === "catalog";
-    const link = bindText(
-      h("a", {
-        href,
-        class: "nav-link",
-        style: isActive ? "background: var(--surface); color: var(--ink);" : undefined,
-      }),
-      getLabel
-    );
+  const makeNavLink = (getLabel: () => string, sectionId: string): HTMLElement => {
+    const link = bindText(h("a", { href: `/#${sectionId}`, class: "nav-link" }), getLabel);
     link.addEventListener("click", (event) => {
       event.preventDefault();
-      go(target, sectionId);
+      go("home", sectionId);
     });
     return link;
   };
@@ -324,11 +315,10 @@ function render(): void {
       h(
         "nav",
         { class: "nav-links", "aria-label": "Main" },
-        makeNavLink(() => MESSAGES[locale].navWork, "home", "work"),
-        makeNavLink(() => MESSAGES[locale].navCatalog, "catalog"),
-        makeNavLink(() => MESSAGES[locale].navStack, "home", "stack"),
-        makeNavLink(() => MESSAGES[locale].navServices, "home", "services"),
-        makeNavLink(() => MESSAGES[locale].navContact, "home", "contact")
+        makeNavLink(() => MESSAGES[locale].navWork, "work"),
+        makeNavLink(() => MESSAGES[locale].navStack, "stack"),
+        makeNavLink(() => MESSAGES[locale].navServices, "services"),
+        makeNavLink(() => MESSAGES[locale].navContact, "contact")
       ),
       h("div", { class: "header-controls" }, h("div", { class: "lang-toggle" }, enBtn, ruBtn), themeBtn)
     )
