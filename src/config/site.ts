@@ -164,7 +164,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
       en: "Server-rendered multipage website for a fictional legal practice. Includes service catalog, practice-area pricing, lawyer profiles, FAQ, validated consultation forms, and an authenticated client area.",
       ru: "Многостраничный SSR-сайт вымышленной юридической компании: каталог услуг, прайс-лист по направлениям, карточки юристов, FAQ, формы заявок с валидацией и личный кабинет.",
     },
-    stack: ["Bun", "Hono", "SQLite", "Zod", "SSR"],
+    stack: ["TypeScript", "Bun", "Hono", "SQLite", "Zod", "SSR"],
     liveUrl: "https://law.xook.duckdns.org",
     repoUrl: "https://github.com/vrosk-z/argument-law-demo",
     media: {
@@ -215,7 +215,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
       en: "Stateless CLI parser for Avito search pages using Camoufox headless Firefox. Handles browser checks, deduplicates listings across pages, normalizes Russian prices, and outputs plain lines or JSON.",
       ru: "Консольный парсер выдачи Авито на базе Camoufox (headless Firefox). Проходит проверку браузера, убирает дубли между страницами, нормализует цены РФ и отдаёт вывод в plain или JSON.",
     },
-    stack: ["Python 3.14", "Camoufox", "CLI", "JSON", "uv"],
+    stack: ["Python 3.14", "Camoufox", "uv", "CLI", "JSON"],
     liveUrl: null,
     repoUrl: "https://github.com/vrosk-z/avito-search-cli",
     media: {
@@ -302,7 +302,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
       en: "Self-hosted Telegram bot for the Lolzteam forum: auto-bump by API cooldown, thread subscriptions, forum bump analytics, competitor alerts, and RU/EN Rich Message UI in a single Rust binary backed by SQLite.",
       ru: "Self-hosted Telegram-бот для форума Lolzteam на Rust: автобамп по доступности API, подписки на темы, аналитика бампов, алерты по разделам и RU/EN интерфейс на Rich Messages. Один бинарник и SQLite.",
     },
-    stack: ["Rust", "frankenstein", "SQLite", "tokio", "Podman"],
+    stack: ["Rust", "frankenstein", "SQLite", "tokio", "Docker"],
     liveUrl: null,
     repoUrl: "https://github.com/vrosk-z/lolz-bot-rs",
     media: {
