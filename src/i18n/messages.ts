@@ -35,9 +35,6 @@ export interface Messages {
   readonly openCatalogBtn: string;
   readonly backHome: string;
   readonly catalogTitle: string;
-  readonly catalogSubtitle: string;
-  readonly catalogPlannedTitle: string;
-  readonly catalogPlannedItems: readonly { readonly title: string; readonly text: string; readonly kind: string }[];
   readonly contactLolz: string;
   readonly footerNote: string;
   readonly footerLicense: string;
@@ -103,14 +100,6 @@ export const MESSAGES: Record<Locale, Messages> = {
     openCatalogBtn: "All work & services",
     backHome: "Back to home",
     catalogTitle: "All work & services",
-    catalogSubtitle: "Websites, parsers, bots, and CLI tools.",
-    catalogPlannedTitle: "Planned open-source & client directions",
-    catalogPlannedItems: [
-      { kind: "CLI tool", title: "Fast local utilities", text: "Small single-binary tools in Rust or Bun for file checks, logs, and formatting." },
-      { kind: "Scraper kit", title: "Structured parsers", text: "Retry-safe collectors with local HTML fixture tests and JSON/CSV export." },
-      { kind: "Bot template", title: "Telegram intake bot", text: "SQLite storage, admin notifications, Docker deploy, and offline test harness." },
-      { kind: "Web demo", title: "Client site templates", text: "Borderless tonal design system ready for client customization." },
-    ],
     contactLolz: "Lolz profile",
     footerNote: "MIT · Source and CI/CD on GitHub Pages",
     footerLicense: "2026 vrosk",
@@ -174,14 +163,6 @@ export const MESSAGES: Record<Locale, Messages> = {
     openCatalogBtn: "Все работы и сервисы",
     backHome: "На главную",
     catalogTitle: "Все работы и сервисы",
-    catalogSubtitle: "Сайты, парсеры, боты и CLI-утилиты.",
-    catalogPlannedTitle: "Следующие направления",
-    catalogPlannedItems: [
-      { kind: "CLI-утилита", title: "Быстрые локальные инструменты", text: "Небольшие утилиты на Rust или Bun для анализа логов, файлов и проверок." },
-      { kind: "Парсеры", title: "Сбор и очистка данных", text: "Очереди, ретраи, тесты на локальных фикстурах и экспорт в JSON/CSV." },
-      { kind: "Боты", title: "Шаблон Telegram-бота", text: "SQLite, уведомления, админка заявок, Docker и локальные тесты." },
-      { kind: "Веб", title: "Демо-шаблоны сайтов", text: "Единая система без рамок для быстрой кастомизации под заказ." },
-    ],
     contactLolz: "Профиль Lolz",
     footerNote: "MIT · Исходники и CI/CD на GitHub Pages",
     footerLicense: "2026 vrosk",

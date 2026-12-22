@@ -341,8 +341,7 @@ function render(): void {
         "section",
         { style: "padding: 44px 0 18px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start;" },
         backBtn,
-        h("h1", { class: "hero-title", style: "font-size: clamp(2rem, 4vw, 3rem);" }, m.catalogTitle),
-        h("p", { class: "hero-lead" }, m.catalogSubtitle)
+        h("h1", { class: "hero-title", style: "font-size: clamp(2rem, 4vw, 3rem);" }, m.catalogTitle)
       ),
       h(
         "section",
@@ -351,24 +350,6 @@ function render(): void {
           "div",
           { class: "catalog-grid" },
           ...PROJECTS.map((project, idx) => renderProjectCard(project, idx, true))
-        )
-      ),
-      h(
-        "section",
-        { class: "section" },
-        h("div", { class: "section-head" }, h("h2", { class: "section-title" }, m.catalogPlannedTitle)),
-        h(
-          "div",
-          { class: "planned-grid" },
-          ...m.catalogPlannedItems.map((item) =>
-            h(
-              "article",
-              { class: "service-card" },
-              h("span", { class: "mono muted-note" }, item.kind),
-              h("h3", {}, item.title),
-              h("p", {}, item.text)
-            )
-          )
         )
       )
     );
