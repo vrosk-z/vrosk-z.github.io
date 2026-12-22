@@ -8,6 +8,11 @@ import argumentEnLight from "../assets/argument-en-light.webp";
 import argumentRuDark from "../assets/argument-ru-dark.webp";
 import argumentRuLight from "../assets/argument-ru-light.webp";
 
+import avitoPlainDark from "../assets/avito-plain-dark.webp";
+import avitoPlainLight from "../assets/avito-plain-light.webp";
+import avitoJsonDark from "../assets/avito-json-dark.webp";
+import avitoJsonLight from "../assets/avito-json-light.webp";
+
 export type Locale = "en" | "ru";
 export type ThemeMode = "dark" | "light";
 
@@ -53,6 +58,7 @@ export interface ProjectEntry {
   readonly liveUrl: string | null;
   readonly repoUrl: string | null;
   readonly media: ThemeMediaMatrix;
+  readonly extraSlides?: Record<ThemeMode, readonly ProjectImage[]>;
 }
 
 export function getActiveImage(project: ProjectEntry, locale: Locale, theme: ThemeMode): ProjectImage {
@@ -64,6 +70,15 @@ export function getAllProjectImages(
   activeLocale: Locale,
   activeTheme: ThemeMode
 ): readonly ProjectImage[] {
+  if (project.extraSlides) {
+    const otherTheme: ThemeMode = activeTheme === "dark" ? "light" : "dark";
+    return [
+      project.media[activeLocale][activeTheme],
+      ...project.extraSlides[activeTheme],
+      project.media[activeLocale][otherTheme],
+      ...project.extraSlides[otherTheme],
+    ];
+  }
   const ordered: ProjectImage[] = [project.media[activeLocale][activeTheme]];
   const locales: readonly Locale[] = activeLocale === "en" ? ["en", "ru"] : ["ru", "en"];
   const themes: readonly ThemeMode[] = activeTheme === "dark" ? ["dark", "light"] : ["light", "dark"];
@@ -213,6 +228,110 @@ export const PROJECTS: readonly ProjectEntry[] = [
           alt: { en: "Argument Law (RU, Light mode)", ru: "Аргумент (RU, светлая тема)" },
         },
       },
+    },
+  },
+  {
+    id: "avito-search-cli",
+    index: "03",
+    category: "tool",
+    title: {
+      en: "avito-search-cli",
+      ru: "avito-search-cli",
+    },
+    kind: {
+      en: "CLI parser · OPEN SOURCE",
+      ru: "CLI-парсер · OPEN SOURCE",
+    },
+    provenance: {
+      en: "Stateless search scraper · MIT",
+      ru: "Парсер выдачи без состояния · MIT",
+    },
+    year: "2026",
+    license: "MIT",
+    summary: {
+      en: "Stateless CLI parser for Avito search result pages powered by Camoufox headless Firefox. Waits for browser checks, deduplicates cards across pages, normalizes Russian prices, and outputs --plain lines or --json.",
+      ru: "Консольный парсер страниц поиска Авито на базе Camoufox (headless Firefox). Проходит проверку браузера, убирает дубли между страницами, нормализует цены РФ и отдаёт вывод в --plain или --json.",
+    },
+    highlights: {
+      en: [
+        "Prices normalized with unit suffixes, ranges, and raw text fallback",
+        "Retry backoff with jitter, HTTP/SOCKS5 proxy, and persistent profile mode",
+        "Extracts seller rating, reviews, badges, photos, location, and discounts",
+      ],
+      ru: [
+        "Нормализация цен, диапазонов и единиц измерения с сохранением price_raw",
+        "Ретраи с backoff и jitter, HTTP/SOCKS5-прокси и постоянный профиль",
+        "Собирает продавца, рейтинг, отзывы, фото, локацию и скидку из карточки",
+      ],
+    },
+    stack: ["Python 3.14", "Camoufox", "CLI", "JSON", "uv"],
+    liveUrl: null,
+    repoUrl: "https://github.com/vrosk-z/avito-search-cli",
+    media: {
+      en: {
+        dark: {
+          src: avitoPlainDark,
+          width: 1280,
+          height: 800,
+          alt: {
+            en: "avito-search-cli --plain output (Dark mode)",
+            ru: "Вывод avito-search-cli --plain (тёмная тема)",
+          },
+        },
+        light: {
+          src: avitoPlainLight,
+          width: 1280,
+          height: 800,
+          alt: {
+            en: "avito-search-cli --plain output (Light mode)",
+            ru: "Вывод avito-search-cli --plain (светлая тема)",
+          },
+        },
+      },
+      ru: {
+        dark: {
+          src: avitoPlainDark,
+          width: 1280,
+          height: 800,
+          alt: {
+            en: "avito-search-cli --plain output (Dark mode)",
+            ru: "Вывод avito-search-cli --plain (тёмная тема)",
+          },
+        },
+        light: {
+          src: avitoPlainLight,
+          width: 1280,
+          height: 800,
+          alt: {
+            en: "avito-search-cli --plain output (Light mode)",
+            ru: "Вывод avito-search-cli --plain (светлая тема)",
+          },
+        },
+      },
+    },
+    extraSlides: {
+      dark: [
+        {
+          src: avitoJsonDark,
+          width: 1280,
+          height: 800,
+          alt: {
+            en: "avito-search-cli --json output (Dark mode)",
+            ru: "Вывод avito-search-cli --json (тёмная тема)",
+          },
+        },
+      ],
+      light: [
+        {
+          src: avitoJsonLight,
+          width: 1280,
+          height: 800,
+          alt: {
+            en: "avito-search-cli --json output (Light mode)",
+            ru: "Вывод avito-search-cli --json (светлая тема)",
+          },
+        },
+      ],
     },
   },
 ];

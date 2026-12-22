@@ -28,8 +28,9 @@ Live site: [vrosk-z.github.io](https://vrosk-z.github.io/)
 | --- | --- | --- | --- |
 | NoMeta by vrosk | [meta.xook.duckdns.org](https://meta.xook.duckdns.org) | [nometa](https://github.com/vrosk-z/nometa) | TypeScript, Next.js 16, React 19, Web Workers |
 | Argument Law | [law.xook.duckdns.org](https://law.xook.duckdns.org) | [argument-law-demo](https://github.com/vrosk-z/argument-law-demo) | Bun, Hono, SQLite, Zod |
+| avito-search-cli | CLI | [avito-search-cli](https://github.com/vrosk-z/avito-search-cli) | Python 3.14, Camoufox, JSON, uv |
 
-Both demos are open-source projects published under MIT (Argument Law uses synthetic data).
+All three demos are open-source projects published under MIT (Argument Law uses synthetic data).
 
 ## Stack and design tokens
 

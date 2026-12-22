@@ -526,12 +526,17 @@ function preloadAllProjectMedia(): void {
     for (const project of PROJECTS) {
       for (const loc of ["en", "ru"] as const) {
         for (const mode of ["dark", "light"] as const) {
-          const url = project.media[loc][mode].src;
-          if (seen.has(url)) continue;
-          seen.add(url);
-          const img = new Image();
-          img.decoding = "async";
-          img.src = url;
+          const urls = [
+            project.media[loc][mode].src,
+            ...(project.extraSlides?.[mode].map((slide) => slide.src) ?? []),
+          ];
+          for (const url of urls) {
+            if (seen.has(url)) continue;
+            seen.add(url);
+            const img = new Image();
+            img.decoding = "async";
+            img.src = url;
+          }
         }
       }
     }
