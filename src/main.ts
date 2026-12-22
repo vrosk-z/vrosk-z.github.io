@@ -157,13 +157,6 @@ function renderProjectCard(project: ProjectEntry, idx: number, compact: boolean)
       ),
       h("h3", { class: "project-title" }, project.title[locale]),
       h("p", { class: "project-summary" }, project.summary[locale]),
-      compact
-        ? null
-        : h(
-            "ul",
-            { class: "project-highlights" },
-            ...project.highlights[locale].map((line) => h("li", {}, line))
-          ),
       h("p", { class: "project-provenance" }, project.provenance[locale]),
       h("div", { class: "tag-row" }, ...project.stack.map((tech) => h("span", { class: "tag" }, tech))),
       h(

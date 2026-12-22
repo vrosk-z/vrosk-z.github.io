@@ -53,7 +53,6 @@ export interface ProjectEntry {
   readonly year: string;
   readonly license: string;
   readonly summary: Record<Locale, string>;
-  readonly highlights: Record<Locale, readonly string[]>;
   readonly stack: readonly string[];
   readonly liveUrl: string | null;
   readonly repoUrl: string | null;
@@ -116,18 +115,6 @@ export const PROJECTS: readonly ProjectEntry[] = [
       en: "Inspect, edit, and clean metadata in JPEG, PNG, WebP, PDF, and DOCX entirely inside the browser via Web Workers. Nothing leaves the device; GPS plots on an offline map with verified before/after receipts.",
       ru: "Просмотр, редактирование и очистка метаданных JPEG, PNG, WebP, PDF и DOCX целиком в браузере через Web Workers. Файлы не загружаются на сервер, GPS показан на офлайн-карте, очистка подтверждается квитанцией «до\u00a0/\u00a0после».",
     },
-    highlights: {
-      en: [
-        "Lossless image cleaning & content-preserving PDF/DOCX rewrite",
-        "Inline per-field editor and stateless REST API",
-        "Docker setup, i18n ru/en, theme light/dark (229 tests)",
-      ],
-      ru: [
-        "Очистка изображений без потерь и бережная перезапись PDF/DOCX",
-        "Редактор полей и REST API без состояния",
-        "Docker, i18n ru/en, theme light/dark (229 тестов)",
-      ],
-    },
     stack: ["TypeScript", "Next.js 16", "React 19", "Web Workers", "Docker"],
     liveUrl: "https://meta.xook.duckdns.org",
     repoUrl: "https://github.com/vrosk-z/nometa",
@@ -184,18 +171,6 @@ export const PROJECTS: readonly ProjectEntry[] = [
       en: "Server-rendered multipage website for a fictional legal practice. Includes service catalog, practice-area pricing, lawyer profiles, FAQ, validated consultation forms, and an authenticated client area.",
       ru: "Многостраничный SSR-сайт вымышленной юридической компании: каталог услуг, прайс-лист по направлениям, карточки юристов, FAQ, формы заявок с валидацией и личный кабинет.",
     },
-    highlights: {
-      en: [
-        "All names, phones, addresses, reviews, and prices are synthetic",
-        "Session-based client cabinet and Zod validation",
-        "Podman setup, i18n ru/en, theme light/dark (53 tests)",
-      ],
-      ru: [
-        "Все имена, телефоны, адреса, отзывы и цены вымышленные",
-        "Личный кабинет с сессиями в SQLite и валидация через Zod",
-        "Podman, i18n ru/en, theme light/dark (53 теста)",
-      ],
-    },
     stack: ["Bun", "Hono", "SQLite", "Zod", "SSR"],
     liveUrl: "https://law.xook.duckdns.org",
     repoUrl: "https://github.com/vrosk-z/argument-law-demo",
@@ -249,20 +224,8 @@ export const PROJECTS: readonly ProjectEntry[] = [
     year: "2026",
     license: "MIT",
     summary: {
-      en: "Stateless CLI parser for Avito search result pages powered by Camoufox headless Firefox. Waits for browser checks, deduplicates cards across pages, normalizes Russian prices, and outputs --plain lines or --json.",
-      ru: "Консольный парсер страниц поиска Авито на базе Camoufox (headless Firefox). Проходит проверку браузера, убирает дубли между страницами, нормализует цены РФ и отдаёт вывод в --plain или --json.",
-    },
-    highlights: {
-      en: [
-        "Prices normalized with unit suffixes, ranges, and raw text fallback",
-        "Retry backoff with jitter, HTTP/SOCKS5 proxy, and persistent profile mode",
-        "Extracts seller rating, reviews, badges, photos, location, and discounts",
-      ],
-      ru: [
-        "Нормализация цен, диапазонов и единиц измерения с сохранением price_raw",
-        "Ретраи с backoff и jitter, HTTP/SOCKS5-прокси и постоянный профиль",
-        "Собирает продавца, рейтинг, отзывы, фото, локацию и скидку из карточки",
-      ],
+      en: "Stateless CLI parser for Avito search pages using Camoufox headless Firefox. Handles browser checks, deduplicates listings across pages, normalizes Russian prices, and outputs plain lines or JSON.",
+      ru: "Консольный парсер выдачи Авито на базе Camoufox (headless Firefox). Проходит проверку браузера, убирает дубли между страницами, нормализует цены РФ и отдаёт вывод в plain или JSON.",
     },
     stack: ["Python 3.14", "Camoufox", "CLI", "JSON", "uv"],
     liveUrl: null,
