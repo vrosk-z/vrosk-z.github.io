@@ -637,15 +637,16 @@ main {
 .stack-card {
   border-radius: var(--radius-md);
   background-color: var(--surface);
-  padding: 22px 24px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
 .stack-label {
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--ink);
 }
 
 /* Contact block */
