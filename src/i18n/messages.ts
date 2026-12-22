@@ -15,7 +15,6 @@ export interface Messages {
   readonly heroPrimaryCta: string;
   readonly heroSecondaryCta: string;
   readonly workTitle: string;
-  readonly workSubtitle: string;
   readonly liveDemoLink: string;
   readonly repoLink: string;
   readonly repoSoon: string;
@@ -58,8 +57,6 @@ export const MESSAGES: Record<Locale, Messages> = {
     heroPrimaryCta: "Message on Telegram",
     heroSecondaryCta: "View selected work",
     workTitle: "Selected demos",
-    workSubtitle:
-      "Open-source demos published under MIT showing architecture, checks, and UI approach.",
     liveDemoLink: "Open website",
     repoLink: "Source on GitHub",
     repoSoon: "Repository publishing soon",
@@ -139,8 +136,6 @@ export const MESSAGES: Record<Locale, Messages> = {
     heroPrimaryCta: "Написать в Telegram",
     heroSecondaryCta: "Смотреть работы",
     workTitle: "Демо-проекты",
-    workSubtitle:
-      "Демо-проекты под лицензией MIT: показывают архитектуру, проверки и подход к интерфейсу.",
     liveDemoLink: "Открыть вебсайт",
     repoLink: "Код на GitHub",
     repoSoon: "Репозиторий готовится к публикации",

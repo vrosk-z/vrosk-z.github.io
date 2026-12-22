@@ -392,12 +392,7 @@ function render(): void {
   const workSection = h(
     "section",
     { id: "work", class: "section" },
-    h(
-      "div",
-      { class: "section-head" },
-      h("h2", { class: "section-title" }, m.workTitle),
-      h("p", { class: "section-sub" }, m.workSubtitle)
-    ),
+    h("div", { class: "section-head" }, h("h2", { class: "section-title" }, m.workTitle)),
     h("div", { class: "projects-stack" }, ...PROJECTS.map((p, i) => renderProjectCard(p, i, false))),
     h("div", { style: "margin-top: 20px;" }, catalogBtn)
   );
