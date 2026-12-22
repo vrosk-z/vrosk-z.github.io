@@ -24,8 +24,9 @@ export interface Messages {
   readonly nextImage: string;
   readonly prevImage: string;
   readonly servicesTitle: string;
-  readonly servicesSubtitle: string;
   readonly services: readonly { readonly title: string; readonly text: string }[];
+  readonly processTitle: string;
+  readonly processItems: readonly { readonly title: string; readonly text: string }[];
   readonly stackTitle: string;
   readonly stackGroups: readonly { readonly label: string; readonly items: readonly string[] }[];
   readonly contactTitle: string;
@@ -67,7 +68,6 @@ export const MESSAGES: Record<Locale, Messages> = {
     nextImage: "Next",
     prevImage: "Previous",
     servicesTitle: "What I build",
-    servicesSubtitle: "Straightforward scope, tested locally before handoff.",
     services: [
       {
         title: "Websites & full-stack apps",
@@ -84,6 +84,25 @@ export const MESSAGES: Record<Locale, Messages> = {
       {
         title: "Parsers, scrapers & CLI tools",
         text: "Data collectors, structured exports, small command-line utilities, and reverse engineering tasks.",
+      },
+    ],
+    processTitle: "How I work",
+    processItems: [
+      {
+        title: "Scope & estimate",
+        text: "We review the task on Telegram and agree on scope, timeline, and price before starting.",
+      },
+      {
+        title: "Safe payment",
+        text: "Forum escrow or milestone payments after you see the working demo.",
+      },
+      {
+        title: "Checks before handoff",
+        text: "Local tests, type checks, and a preview before code delivery.",
+      },
+      {
+        title: "Handoff & deploy",
+        text: "Clean source code with Docker setup, plus deployment to your server if needed.",
       },
     ],
     stackTitle: "Stack",
@@ -130,7 +149,6 @@ export const MESSAGES: Record<Locale, Messages> = {
     nextImage: "Дальше",
     prevImage: "Назад",
     servicesTitle: "Чем занимаюсь",
-    servicesSubtitle: "Понятный объём работ и локальная проверка до сдачи.",
     services: [
       {
         title: "Сайты и фуллстек-приложения",
@@ -147,6 +165,25 @@ export const MESSAGES: Record<Locale, Messages> = {
       {
         title: "Парсеры, скраперы и CLI-утилиты",
         text: "Сбор и очистка данных, консольные утилиты и задачи по реверс-инжинирингу.",
+      },
+    ],
+    processTitle: "Как работаю",
+    processItems: [
+      {
+        title: "Оценка задачи",
+        text: "Обсуждаем ТЗ в Telegram, фиксируем объём, сроки и стоимость до старта.",
+      },
+      {
+        title: "Безопасная сделка",
+        text: "Работа через гаранта форума или оплата по этапам после показа готового результата.",
+      },
+      {
+        title: "Проверка до сдачи",
+        text: "Локальные тесты, проверка типов и демонстрация перед передачей кода.",
+      },
+      {
+        title: "Передача и деплой",
+        text: "Отдаю исходники с Docker-конфигом и при необходимости разворачиваю на вашем сервере.",
       },
     ],
     stackTitle: "Стек",

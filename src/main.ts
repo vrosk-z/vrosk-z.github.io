@@ -309,9 +309,9 @@ function render(): void {
       h(
         "nav",
         { class: "nav-links", "aria-label": "Main" },
+        makeNavLink(m.navServices, "home", "services"),
         makeNavLink(m.navWork, "home", "work"),
         makeNavLink(m.navCatalog, "catalog"),
-        makeNavLink(m.navServices, "home", "services"),
         makeNavLink(m.navStack, "home", "stack"),
         makeNavLink(m.navContact, "home", "contact")
       ),
@@ -405,17 +405,25 @@ function render(): void {
   const servicesSection = h(
     "section",
     { id: "services", class: "section" },
-    h(
-      "div",
-      { class: "section-head" },
-      h("h2", { class: "section-title" }, m.servicesTitle),
-      h("p", { class: "section-sub" }, m.servicesSubtitle)
-    ),
+    h("div", { class: "section-head" }, h("h2", { class: "section-title" }, m.servicesTitle)),
     h(
       "div",
       { class: "services-grid" },
       ...m.services.map((svc) =>
         h("article", { class: "service-card" }, h("h3", {}, svc.title), h("p", {}, svc.text))
+      )
+    )
+  );
+
+  const processSection = h(
+    "section",
+    { id: "process", class: "section" },
+    h("div", { class: "section-head" }, h("h2", { class: "section-title" }, m.processTitle)),
+    h(
+      "div",
+      { class: "services-grid" },
+      ...m.processItems.map((step) =>
+        h("article", { class: "service-card" }, h("h3", {}, step.title), h("p", {}, step.text))
       )
     )
   );
@@ -478,7 +486,16 @@ function render(): void {
   mountEl.append(
     h("a", { href: "#main", class: "skip-link" }, m.skipToContent),
     header,
-    h("main", { id: "main", class: "container" }, hero, workSection, servicesSection, stackSection, contactSection),
+    h(
+      "main",
+      { id: "main", class: "container" },
+      hero,
+      servicesSection,
+      workSection,
+      stackSection,
+      processSection,
+      contactSection
+    ),
     footer,
     gallery.element
   );
