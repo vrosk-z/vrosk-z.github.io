@@ -93,8 +93,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     stackGroups: [
       { label: "Python & Bots", items: ["Python", "aiogram", "Telethon", "FastAPI", "Pydantic", "Playwright"] },
       { label: "Web & API", items: ["TypeScript", "Bun", "Hono", "Next.js", "React", "Zod"] },
-      { label: "Data & ops", items: ["PostgreSQL", "SQLite", "Linux", "Docker / Podman", "GitHub Actions"] },
-      { label: "Exploring", items: ["AI", "C", "Rust (tokio, axum)", "Reverse engineering"] },
+      { label: "Databases & deploy", items: ["PostgreSQL", "SQLite", "Linux", "Docker / Podman", "GitHub Actions"] },
+      { label: "Additional", items: ["AI", "C", "Rust (tokio, axum)", "Reverse engineering"] },
     ],
     contactTitle: "Get in touch",
     contactText: "Fastest way to discuss a site, bot, API, or script is Telegram. All public code lives on GitHub under MIT.",
@@ -165,8 +165,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     stackGroups: [
       { label: "Python и боты", items: ["Python", "aiogram", "Telethon", "FastAPI", "Pydantic", "Playwright"] },
       { label: "Веб и API", items: ["TypeScript", "Bun", "Hono", "Next.js", "React", "Zod"] },
-      { label: "Данные и ops", items: ["PostgreSQL", "SQLite", "Linux", "Docker / Podman", "GitHub Actions"] },
-      { label: "В развитии", items: ["AI", "C", "Rust (tokio, axum)", "Реверс-инжиниринг"] },
+      { label: "Базы и деплой", items: ["PostgreSQL", "SQLite", "Linux", "Docker / Podman", "GitHub Actions"] },
+      { label: "Дополнительно", items: ["AI", "C", "Rust (tokio, axum)", "Реверс-инжиниринг"] },
     ],
     contactTitle: "Связаться",
     contactText: "Быстрее всего обсудить сайт, бота, API или утилиту в Telegram. Весь публичный код лежит на GitHub под MIT.",
