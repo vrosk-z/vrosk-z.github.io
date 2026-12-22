@@ -53,7 +53,7 @@ const gallery = createGallery(
 );
 
 function applyTheme(): void {
-  document.documentElement.dataset.mode = theme;
+  document.documentElement.dataset.theme = theme;
 }
 
 function setLocale(next: Locale): void {

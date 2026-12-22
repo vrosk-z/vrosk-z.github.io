@@ -1,5 +1,5 @@
 :root,
-html[data-mode="dark"] {
+html[data-theme="dark"] {
   color-scheme: dark;
   --canvas: #151311;
   --surface: #1e1b18;
@@ -15,7 +15,7 @@ html[data-mode="dark"] {
   --accent-soft: rgba(224, 132, 98, 0.16);
 }
 
-html[data-mode="light"] {
+html[data-theme="light"] {
   color-scheme: light;
   --canvas: #f6f3ec;
   --surface: #efeae0;
