@@ -91,7 +91,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     ],
     stackTitle: "Stack",
     stackGroups: [
-      { label: "Web & frontend", items: ["TypeScript", "React", "Next.js"] },
+      { label: "Web & frontend", items: ["TypeScript", "React", "Next.js", "Tailwind CSS"] },
       { label: "Backend & API", items: ["Python", "FastAPI", "Bun", "Hono", "Axum (Rust)"] },
       { label: "Bots & parsers", items: ["aiogram", "Telethon", "frankenstein (Rust)", "Playwright"] },
       { label: "Databases & servers", items: ["PostgreSQL", "SQLite", "Linux", "Docker", "Git", "GitHub Actions"] },
@@ -103,8 +103,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     openCatalogBtn: "All work & services",
     backHome: "Back to home",
     catalogTitle: "All work & services",
-    catalogSubtitle:
-      "Single-column feed on phones, two-column grid on desktop. New demos, bots, parsers, and CLI utilities will appear here as they ship.",
+    catalogSubtitle: "Websites, parsers, bots, and CLI tools.",
     catalogPlannedTitle: "Planned open-source & client directions",
     catalogPlannedItems: [
       { kind: "CLI tool", title: "Fast local utilities", text: "Small single-binary tools in Rust or Bun for file checks, logs, and formatting." },
@@ -163,7 +162,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     ],
     stackTitle: "Стек",
     stackGroups: [
-      { label: "Сайты и фронтенд", items: ["TypeScript", "React", "Next.js"] },
+      { label: "Сайты и фронтенд", items: ["TypeScript", "React", "Next.js", "Tailwind CSS"] },
       { label: "Бекенд и API", items: ["Python", "FastAPI", "Bun", "Hono", "Axum (Rust)"] },
       { label: "Боты и парсеры", items: ["aiogram", "Telethon", "frankenstein (Rust)", "Playwright"] },
       { label: "Базы и серверы", items: ["PostgreSQL", "SQLite", "Linux", "Docker", "Git", "GitHub Actions"] },
@@ -175,8 +174,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     openCatalogBtn: "Все работы и сервисы",
     backHome: "На главную",
     catalogTitle: "Все работы и сервисы",
-    catalogSubtitle:
-      "На телефоне одна лента, на ПК двойная сетка. Сюда будут добавляться новые демо, боты, парсеры и CLI-утилиты.",
+    catalogSubtitle: "Сайты, парсеры, боты и CLI-утилиты.",
     catalogPlannedTitle: "Следующие направления",
     catalogPlannedItems: [
       { kind: "CLI-утилита", title: "Быстрые локальные инструменты", text: "Небольшие утилиты на Rust или Bun для анализа логов, файлов и проверок." },
