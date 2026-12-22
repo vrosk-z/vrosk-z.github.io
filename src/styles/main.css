@@ -203,7 +203,7 @@ body.theme-ready .site-header {
   flex-shrink: 0;
 }
 
-/* Buttons — pure tonal fills, soft squares, zero borders */
+/* Buttons: pure tonal fills, soft squares, zero borders */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -387,31 +387,6 @@ main {
   margin-top: 6px;
 }
 
-.site-age-line {
-  margin: 8px 0 0;
-  font-size: 0.875rem;
-  color: var(--ink-muted);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.site-age-text {
-  font-variant-numeric: tabular-nums;
-}
-
-.site-age-line a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-color: var(--accent-soft);
-  text-underline-offset: 0.22em;
-}
-
-.site-age-line a:hover {
-  text-decoration-color: var(--accent);
-}
-
 .section {
   padding-top: 76px;
 }
@@ -446,7 +421,7 @@ main {
   line-height: 1.6;
 }
 
-/* Selected work showcase — balanced media ratio */
+/* Selected work cards: balanced media ratio */
 .projects-stack {
   display: flex;
   flex-direction: column;

@@ -1,6 +1,6 @@
 # vrosk-z.github.io
 
-Personal portfolio site built with strict TypeScript, Bun, and AI assistance, with zero frontend frameworks. Deployed to GitHub Pages via GitHub Actions.
+Personal portfolio site built with TypeScript and Bun, with zero frontend frameworks. Published to GitHub Pages via GitHub Actions.
 
 Live site: [vrosk-z.github.io](https://vrosk-z.github.io/)
 
@@ -17,39 +17,10 @@ Live site: [vrosk-z.github.io](https://vrosk-z.github.io/)
 
 ## Features
 
-- i18n `ru/en` and theme `light/dark`
-- Interactive keyboard-accessible screenshot lightbox
-- Dedicated `#/catalog` view (single-column feed on mobile, two-column grid on desktop)
-- Live elapsed-time creation line computed from `createdAtIso` (`2026-12-20`)
-- Zero external font or CDN requests (local `@fontsource` bundles)
-
-## Design system (Warm Atelier)
-
-Built around borderless tonal surfaces instead of wireframe boxes, soft-square radii (`6px` / `8px` / `12px`), and keyboard-only `:focus-visible` outlines. Contrast pairs are verified in `tests/site.test.ts`.
-
-### Color palette
-
-| Role | Variable | Dark (default) | Light |
-| --- | --- | --- | --- |
-| Canvas | `--canvas` | `#151311` | `#F6F3EC` |
-| Surface | `--surface` | `#1E1B18` | `#EFEAE0` |
-| Surface elevated | `--surface-elevated` | `#26221E` | `#FCFBF8` |
-| Surface muted | `--surface-muted` | `#2D2823` | `#E7E1D4` |
-| Primary ink | `--ink` | `#F3EEE6` | `#1A1714` |
-| Secondary ink | `--ink-secondary` | `#C1B8AA` | `#4D473E` |
-| Muted ink | `--ink-muted` | `#9A9184` | `#635C51` |
-| Row divider | `--divider` | `rgba(243, 238, 230, 0.08)` | `rgba(26, 23, 20, 0.08)` |
-| Accent | `--accent` | `#E08462` | `#A84A2D` |
-| Accent hover | `--accent-hover` | `#EC997A` | `#8F3D24` |
-| Text on accent | `--accent-ink` | `#151311` | `#FCFBF8` |
-
-### Typography
-
-| Role | Font | Usage |
-| --- | --- | --- |
-| Body / UI | `Golos Text` | `16px`, `line-height: 1.6`, weights `400` / `500` |
-| Display headings | `Spectral` | weights `400` / `500`, subtle negative tracking |
-| Mono | `JetBrains Mono` | dates, tech tags, links, tabular numerals |
+- i18n `ru/en`, theme `light/dark`
+- Keyboard-accessible screenshot lightbox
+- `#/catalog` view (single column on mobile, two columns on desktop)
+- Local `@fontsource` fonts (no external font or CDN requests)
 
 ## Featured demos
 
@@ -58,9 +29,23 @@ Built around borderless tonal surfaces instead of wireframe boxes, soft-square r
 | NoMeta by vrosk | [meta.xook.duckdns.org](https://meta.xook.duckdns.org) | [nometa](https://github.com/vrosk-z/nometa) | TypeScript, Next.js 16, React 19, Web Workers |
 | Argument Law | [law.xook.duckdns.org](https://law.xook.duckdns.org) | [argument-law-demo](https://github.com/vrosk-z/argument-law-demo) | Bun, Hono, SQLite, Zod |
 
-Both demos are earlier projects built with AI assistance and published under MIT (Argument Law uses synthetic placeholder data).
+Both demos are open-source projects published under MIT (Argument Law uses synthetic data).
 
-## Commands
+## Stack and design tokens
+
+TypeScript, Bun, plain CSS custom properties (`Warm Atelier`), local fonts (`Golos Text`, `Spectral`, `JetBrains Mono`). Contrast pairs are checked in `tests/site.test.ts`.
+
+| Role | Dark (default) | Light |
+| --- | --- | --- |
+| Canvas (`--canvas`) | `#151311` | `#F6F3EC` |
+| Surface (`--surface`) | `#1E1B18` | `#EFEAE0` |
+| Elevated (`--surface-elevated`) | `#26221E` | `#FCFBF8` |
+| Primary ink (`--ink`) | `#F3EEE6` | `#1A1714` |
+| Secondary ink (`--ink-secondary`) | `#C1B8AA` | `#4D473E` |
+| Muted ink (`--ink-muted`) | `#9A9184` | `#635C51` |
+| Accent (`--accent`) | `#E08462` | `#A84A2D` |
+
+## Run and checks
 
 ```bash
 bun install
@@ -68,10 +53,8 @@ bun run dev     # http://localhost:4174
 bun run check   # typecheck + unit tests + production build
 ```
 
-## CI/CD
+`.github/workflows/deploy.yml` runs `bun run check` on pushes and pull requests to `main`, and publishes `./dist` to GitHub Pages on pushes to `main`.
 
-`.github/workflows/deploy.yml` runs `bun run check` on every push and pull request to `main`, and publishes `./dist` to GitHub Pages on pushes to `main`.
+## Links and license
 
-## Author and contacts
-
-Contacts are listed on the [GitHub profile](https://github.com/vrosk-z) and live site. Licensed under [MIT](LICENSE).
+Profile: [github.com/vrosk-z](https://github.com/vrosk-z) | License: [MIT](LICENSE).

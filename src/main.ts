@@ -33,7 +33,6 @@ import {
   saveLocale,
   saveTheme,
 } from "./i18n/messages";
-import { formatSiteAge } from "./lib/age";
 import { clear, h } from "./lib/dom";
 
 type PageRoute = "home" | "catalog";
@@ -393,8 +392,6 @@ function render(): void {
     return;
   }
 
-  const siteAge = formatSiteAge(SITE.createdAtIso, new Date(), locale);
-
   const hero = h(
     "section",
     { id: "top", class: "hero" },
@@ -414,17 +411,6 @@ function render(): void {
         m.heroPrimaryCta
       ),
       h("a", { href: "#work", class: "btn" }, m.heroSecondaryCta)
-    ),
-    h(
-      "p",
-      { class: "site-age-line" },
-      h("span", { class: "site-age-text" }, `${m.heroSiteAgePrefix} ${siteAge}`),
-      h("span", { "aria-hidden": "true" }, "·"),
-      h(
-        "a",
-        { href: SITE.telegramUrl, target: "_blank", rel: "noopener noreferrer" },
-        m.heroSiteAgeLink
-      )
     )
   );
 

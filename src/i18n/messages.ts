@@ -14,8 +14,6 @@ export interface Messages {
   readonly heroLead: string;
   readonly heroPrimaryCta: string;
   readonly heroSecondaryCta: string;
-  readonly heroSiteAgePrefix: string;
-  readonly heroSiteAgeLink: string;
   readonly workTitle: string;
   readonly workSubtitle: string;
   readonly liveDemoLink: string;
@@ -47,7 +45,7 @@ export interface Messages {
 
 export const MESSAGES: Record<Locale, Messages> = {
   en: {
-    docTitle: "vrosk — backend, web & tools",
+    docTitle: "vrosk | backend, web & tools",
     skipToContent: "Skip to content",
     navWork: "Work",
     navCatalog: "Catalog",
@@ -58,14 +56,12 @@ export const MESSAGES: Record<Locale, Messages> = {
     themeToDark: "Dark",
     heroTitle: "Backend, web interfaces, and small sharp tools",
     heroLead:
-      "I design and ship sites, Telegram bots, REST APIs, scrapers, and automation scripts — with clear structure, strict types, and fast builds.",
+      "I design and ship sites, Telegram bots, REST APIs, scrapers, and automation scripts with clear structure, strict types, and fast builds.",
     heroPrimaryCta: "Message on Telegram",
     heroSecondaryCta: "View selected work",
-    heroSiteAgePrefix: "Built this site",
-    heroSiteAgeLink: "Find me on Telegram",
     workTitle: "Selected demos",
     workSubtitle:
-      "Earlier demo builds published openly under MIT to show structure, engineering checks, and interface direction. Both note AI assistance and fictional data where used.",
+      "Open-source demos published under MIT showing architecture, checks, and UI approach. Synthetic data is used where noted.",
     liveDemoLink: "Open live demo",
     repoLink: "Source on GitHub",
     repoSoon: "Repository publishing soon",
@@ -121,7 +117,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     footerLicense: "2026 vrosk",
   },
   ru: {
-    docTitle: "vrosk — бекенд, сайты и инструменты",
+    docTitle: "vrosk | бекенд, сайты и инструменты",
     skipToContent: "Перейти к содержимому",
     navWork: "Работы",
     navCatalog: "Каталог",
@@ -132,14 +128,12 @@ export const MESSAGES: Record<Locale, Messages> = {
     themeToDark: "Тёмная",
     heroTitle: "Бекенд, сайты и аккуратные рабочие инструменты",
     heroLead:
-      "Делаю сайты, Telegram-ботов, REST API, парсеры и скрипты автоматизации — с понятной архитектурой, строгими типами и проверками перед запуском.",
+      "Делаю сайты, Telegram-ботов, REST API, парсеры и скрипты автоматизации с понятной архитектурой, строгими типами и проверками перед запуском.",
     heroPrimaryCta: "Написать в Telegram",
     heroSecondaryCta: "Смотреть работы",
-    heroSiteAgePrefix: "Создал этот сайт",
-    heroSiteAgeLink: "Найти меня в Telegram",
     workTitle: "Демо-проекты",
     workSubtitle:
-      "Прошлые демо-работы под лицензией MIT: наглядно показывают структуру, инженерные проверки и подход к интерфейсу. Везде честно отмечено использование AI и вымышленные данные.",
+      "Демо-проекты под лицензией MIT: показывают архитектуру, проверки и подход к интерфейсу. Где указано, используются вымышленные данные.",
     liveDemoLink: "Открыть демо",
     repoLink: "Код на GitHub",
     repoSoon: "Репозиторий готовится к публикации",
@@ -182,7 +176,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     backHome: "На главную",
     catalogTitle: "Все работы и сервисы",
     catalogSubtitle:
-      "На телефоне — одна лента, на ПК — двойная сетка. Сюда будут добавляться новые демо, боты, парсеры и CLI-утилиты.",
+      "На телефоне одна лента, на ПК двойная сетка. Сюда будут добавляться новые демо, боты, парсеры и CLI-утилиты.",
     catalogPlannedTitle: "Следующие направления",
     catalogPlannedItems: [
       { kind: "CLI-утилита", title: "Быстрые локальные инструменты", text: "Небольшие утилиты на Rust или Bun для анализа логов, файлов и проверок." },

@@ -13,7 +13,6 @@ export type ThemeMode = "dark" | "light";
 
 export interface SiteConfig {
   readonly handle: string;
-  readonly createdAtIso: string;
   readonly license: string;
   readonly githubUrl: string;
   readonly telegramHandle: string;
@@ -23,7 +22,6 @@ export interface SiteConfig {
 
 export const SITE: SiteConfig = {
   handle: "vrosk",
-  createdAtIso: "2026-12-20",
   license: "MIT",
   githubUrl: "https://github.com/vrosk-z",
   telegramHandle: "@vrosk",
@@ -94,8 +92,8 @@ export const PROJECTS: readonly ProjectEntry[] = [
       ru: "Веб-приложение · DEMO",
     },
     provenance: {
-      en: "Earlier demo built with AI assistance · UI refreshed · MIT",
-      ru: "Прошлое демо, создано с помощью AI · UI обновлён · MIT",
+      en: "Demo web app · UI refreshed · MIT",
+      ru: "Демо-приложение · UI обновлён · MIT",
     },
     year: "2026",
     license: "MIT",
@@ -124,13 +122,13 @@ export const PROJECTS: readonly ProjectEntry[] = [
           src: nometaEnDark,
           width: 1280,
           height: 800,
-          alt: { en: "NoMeta — EN, Dark mode", ru: "NoMeta — EN, тёмная тема" },
+          alt: { en: "NoMeta (EN, Dark mode)", ru: "NoMeta (EN, тёмная тема)" },
         },
         light: {
           src: nometaEnLight,
           width: 1280,
           height: 800,
-          alt: { en: "NoMeta — EN, Light mode", ru: "NoMeta — EN, светлая тема" },
+          alt: { en: "NoMeta (EN, Light mode)", ru: "NoMeta (EN, светлая тема)" },
         },
       },
       ru: {
@@ -138,13 +136,13 @@ export const PROJECTS: readonly ProjectEntry[] = [
           src: nometaRuDark,
           width: 1280,
           height: 800,
-          alt: { en: "NoMeta — RU, Dark mode", ru: "NoMeta — RU, тёмная тема" },
+          alt: { en: "NoMeta (RU, Dark mode)", ru: "NoMeta (RU, тёмная тема)" },
         },
         light: {
           src: nometaRuLight,
           width: 1280,
           height: 800,
-          alt: { en: "NoMeta — RU, Light mode", ru: "NoMeta — RU, светлая тема" },
+          alt: { en: "NoMeta (RU, Light mode)", ru: "NoMeta (RU, светлая тема)" },
         },
       },
     },
@@ -162,8 +160,8 @@ export const PROJECTS: readonly ProjectEntry[] = [
       ru: "Многостраничный сайт · DEMO",
     },
     provenance: {
-      en: "Earlier demo with fictional data, built with AI assistance · MIT",
-      ru: "Прошлое демо с вымышленными данными, создано с помощью AI · MIT",
+      en: "Demo site with synthetic data · MIT",
+      ru: "Демо-сайт с вымышленными данными · MIT",
     },
     year: "2026",
     license: "MIT",
@@ -178,7 +176,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
         "Podman setup, i18n ru/en, theme light/dark (53 tests)",
       ],
       ru: [
-        "Все имена, телефоны, адреса, отзывы и цены — вымышленные",
+        "Все имена, телефоны, адреса, отзывы и цены вымышленные",
         "Личный кабинет с сессиями в SQLite и валидация через Zod",
         "Podman, i18n ru/en, theme light/dark (53 теста)",
       ],
@@ -192,13 +190,13 @@ export const PROJECTS: readonly ProjectEntry[] = [
           src: argumentEnDark,
           width: 1280,
           height: 800,
-          alt: { en: "Argument Law — EN, Dark mode", ru: "Аргумент — EN, тёмная тема" },
+          alt: { en: "Argument Law (EN, Dark mode)", ru: "Аргумент (EN, тёмная тема)" },
         },
         light: {
           src: argumentEnLight,
           width: 1280,
           height: 800,
-          alt: { en: "Argument Law — EN, Light mode", ru: "Аргумент — EN, светлая тема" },
+          alt: { en: "Argument Law (EN, Light mode)", ru: "Аргумент (EN, светлая тема)" },
         },
       },
       ru: {
@@ -206,13 +204,13 @@ export const PROJECTS: readonly ProjectEntry[] = [
           src: argumentRuDark,
           width: 1280,
           height: 800,
-          alt: { en: "Argument Law — RU, Dark mode", ru: "Аргумент — RU, тёмная тема" },
+          alt: { en: "Argument Law (RU, Dark mode)", ru: "Аргумент (RU, тёмная тема)" },
         },
         light: {
           src: argumentRuLight,
           width: 1280,
           height: 800,
-          alt: { en: "Argument Law — RU, Light mode", ru: "Аргумент — RU, светлая тема" },
+          alt: { en: "Argument Law (RU, Light mode)", ru: "Аргумент (RU, светлая тема)" },
         },
       },
     },
