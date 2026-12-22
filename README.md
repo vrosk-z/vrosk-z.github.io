@@ -19,7 +19,7 @@ Live site: [vrosk-z.github.io](https://vrosk-z.github.io/)
 
 - i18n `ru/en`, theme `light/dark`
 - Keyboard-accessible screenshot lightbox
-- `#/catalog` view (single column on mobile, two columns on desktop)
+- `/catalog/` view (single column on mobile, two columns on desktop)
 - Local `.woff2` fonts (`Golos Text`, `Spectral`, `JetBrains Mono`; no external font or CDN requests)
 
 ## Featured demos

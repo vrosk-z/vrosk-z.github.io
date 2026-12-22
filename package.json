@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "bun --hot ./src/server.ts",
-    "build": "rm -rf ./dist && bun build ./index.html --outdir=./dist --minify && cp -r ./public/. ./dist/",
+    "build": "rm -rf ./dist && bun build ./index.html --outdir=./dist --public-path=/ --minify && cp -r ./public/. ./dist/ && mkdir -p ./dist/catalog && cp ./dist/index.html ./dist/catalog/index.html",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
     "check": "bun run typecheck && bun run test && bun run build"

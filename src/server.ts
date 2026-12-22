@@ -8,6 +8,8 @@ const server = Bun.serve({
   port,
   routes: {
     "/": indexHtml,
+    "/catalog": indexHtml,
+    "/catalog/": indexHtml,
     "/fonts/:file": async (req) => {
       const name = basename(req.params.file);
       const mime = name.endsWith(".woff2")

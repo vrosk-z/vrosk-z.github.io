@@ -29,9 +29,14 @@ if (!appEl) {
 }
 const mountEl: HTMLElement = appEl;
 
+function getRouteFromPath(pathname: string): PageRoute {
+  const normalized = pathname.replace(/\/+$/, "") || "/";
+  return normalized === "/catalog" ? "catalog" : "home";
+}
+
 let locale: Locale = detectLocale();
 let theme: ThemeMode = detectTheme();
-let route: PageRoute = window.location.hash === "#/catalog" ? "catalog" : "home";
+let route: PageRoute = getRouteFromPath(window.location.pathname);
 let patches: Patch[] = [];
 const preloaded = new Map<string, HTMLImageElement>();
 
@@ -93,20 +98,22 @@ try {
 }
 
 function go(nextRoute: PageRoute, sectionId?: string): void {
+  const changed = route !== nextRoute;
   route = nextRoute;
+
   if (nextRoute === "catalog") {
-    if (window.location.hash !== "#/catalog") {
-      window.location.hash = "#/catalog";
+    if (window.location.pathname !== "/catalog/" || window.location.hash !== "") {
+      window.history.pushState(null, "", "/catalog/");
     }
-    render();
+    if (changed) render();
     window.scrollTo({ top: 0, behavior: "auto" });
     return;
   }
 
-  if (window.location.hash === "#/catalog") {
-    window.history.replaceState(null, "", sectionId ? `#${sectionId}` : "#top");
+  if (window.location.pathname !== "/" || window.location.hash !== "") {
+    window.history.pushState(null, "", "/");
   }
-  render();
+  if (changed) render();
   if (sectionId) {
     const target = document.getElementById(sectionId);
     target?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -278,7 +285,7 @@ function render(): void {
 
   const brandLink = h(
     "a",
-    { href: "#top", class: "brand" },
+    { href: "/", class: "brand" },
     brandMark,
     h("span", {}, SITE.handle)
   );
@@ -288,7 +295,7 @@ function render(): void {
   });
 
   const makeNavLink = (getLabel: () => string, target: PageRoute, sectionId?: string): HTMLElement => {
-    const href = target === "catalog" ? "#/catalog" : `#${sectionId ?? "top"}`;
+    const href = target === "catalog" ? "/catalog/" : sectionId ? `/#${sectionId}` : "/";
     const isActive = route === "catalog" && target === "catalog";
     const link = bindText(
       h("a", {
@@ -384,7 +391,14 @@ function render(): void {
         }),
         () => MESSAGES[locale].heroPrimaryCta
       ),
-      bindText(h("a", { href: "#work", class: "btn" }), () => MESSAGES[locale].heroSecondaryCta)
+      (() => {
+        const workBtn = bindText(h("a", { href: "/#work", class: "btn" }), () => MESSAGES[locale].heroSecondaryCta);
+        workBtn.addEventListener("click", (event) => {
+          event.preventDefault();
+          go("home", "work");
+        });
+        return workBtn;
+      })()
     )
   );
 
@@ -504,11 +518,12 @@ function render(): void {
   applyPatches();
 }
 
-window.addEventListener("hashchange", () => {
-  const next: PageRoute = window.location.hash === "#/catalog" ? "catalog" : "home";
+window.addEventListener("popstate", () => {
+  const next = getRouteFromPath(window.location.pathname);
   if (next !== route) {
     route = next;
     render();
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
 });
 
