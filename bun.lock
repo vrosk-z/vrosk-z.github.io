@@ -4,11 +4,6 @@
   "workspaces": {
     "": {
       "name": "vrosk-portfolio",
-      "dependencies": {
-        "@fontsource/golos-text": "^5.3.1",
-        "@fontsource/jetbrains-mono": "^5.3.1",
-        "@fontsource/spectral": "^5.3.1",
-      },
       "devDependencies": {
         "bun-types": "^1.5.0",
         "typescript": "^7.1.2",
@@ -16,12 +11,6 @@
     },
   },
   "packages": {
-    "@fontsource/golos-text": ["@fontsource/golos-text@5.3.1", "", {}, "sha512-/t2EtyLC18NR4LiE2r1vbUbcnJyVVovmIkiNZsc1e8xon1BR76xmHLzGiiclP8EP31Vfw2kfyEUpdtuFPvn7Vg=="],
-
-    "@fontsource/jetbrains-mono": ["@fontsource/jetbrains-mono@5.3.1", "", {}, "sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ=="],
-
-    "@fontsource/spectral": ["@fontsource/spectral@5.3.1", "", {}, "sha512-WPB3I9NPvcM3JtgF7n06qC5G1xjC7DzeWHjVNSiTLZcgiO40ukGPupVPAerTYYTEM6/lPpKSD+8ate4TKsJHNw=="],
-
     "@types/node": ["@types/node@26.6.12", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="],
 
     "@typescript/typescript-aix-ppc64": ["@typescript/typescript-aix-ppc64@7.1.2", "", { "os": "aix", "cpu": "ppc64" }, "sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg=="],

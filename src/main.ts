@@ -1,18 +1,3 @@
-import "@fontsource/golos-text/latin-400.css";
-import "@fontsource/golos-text/latin-500.css";
-import "@fontsource/golos-text/cyrillic-400.css";
-import "@fontsource/golos-text/cyrillic-500.css";
-
-import "@fontsource/spectral/latin-400.css";
-import "@fontsource/spectral/latin-500.css";
-import "@fontsource/spectral/cyrillic-400.css";
-import "@fontsource/spectral/cyrillic-500.css";
-
-import "@fontsource/jetbrains-mono/latin-400.css";
-import "@fontsource/jetbrains-mono/latin-500.css";
-import "@fontsource/jetbrains-mono/cyrillic-400.css";
-import "@fontsource/jetbrains-mono/cyrillic-500.css";
-
 import "./styles/main.css";
 
 import { createGallery } from "./components/gallery";

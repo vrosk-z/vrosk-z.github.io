@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "bun --hot ./src/server.ts",
-    "build": "bun build ./index.html --outdir=./dist --minify && cp -r ./public/. ./dist/",
+    "build": "rm -rf ./dist && bun build ./index.html --outdir=./dist --minify && cp -r ./public/. ./dist/",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
     "check": "bun run typecheck && bun run test && bun run build"
@@ -14,10 +14,5 @@
   "devDependencies": {
     "bun-types": "^1.5.0",
     "typescript": "^7.1.2"
-  },
-  "dependencies": {
-    "@fontsource/golos-text": "^5.3.1",
-    "@fontsource/jetbrains-mono": "^5.3.1",
-    "@fontsource/spectral": "^5.3.1"
   }
 }
