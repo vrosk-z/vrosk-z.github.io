@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "bun --hot ./src/server.ts",
-    "build": "rm -rf ./dist && bun build ./index.html --outdir=./dist --public-path=/ --minify && cp -r ./public/. ./dist/ && mkdir -p ./dist/catalog && cp ./dist/index.html ./dist/catalog/index.html",
+    "build": "rm -rf ./dist && bun build ./index.html --outdir=./dist --public-path=/ --minify && cp -r ./public/. ./dist/ && mkdir -p ./dist/catalog && bun -e 'const s = await Bun.file(\"./dist/index.html\").text(); const c = \"<link rel=\\\"canonical\\\" href=\\\"https://vrosk-z.github.io/\\\" />\"; const o = \"<meta property=\\\"og:url\\\" content=\\\"https://vrosk-z.github.io/\\\" />\"; if (!s.includes(c) || !s.includes(o)) throw new Error(\"Missing canonical/og:url\"); await Bun.write(\"./dist/catalog/index.html\", s.replace(c, c.replace(\".io/\", \".io/catalog/\")).replace(o, o.replace(\".io/\", \".io/catalog/\")));'",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
     "check": "bun run typecheck && bun run test && bun run build"
