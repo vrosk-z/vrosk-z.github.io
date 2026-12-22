@@ -21,6 +21,7 @@ import {
 import { clear, h } from "./lib/dom";
 
 type PageRoute = "home" | "catalog";
+type Patch = () => void;
 
 const appEl = document.getElementById("app");
 if (!appEl) {
@@ -31,46 +32,61 @@ const mountEl: HTMLElement = appEl;
 let locale: Locale = detectLocale();
 let theme: ThemeMode = detectTheme();
 let route: PageRoute = window.location.hash === "#/catalog" ? "catalog" : "home";
+let patches: Patch[] = [];
+const preloaded = new Map<string, HTMLImageElement>();
 
 const gallery = createGallery(
   () => locale,
   () => MESSAGES[locale]
 );
 
-function applyTheme(): void {
+function bind(patch: Patch): void {
+  patch();
+  patches.push(patch);
+}
+
+function bindText<T extends HTMLElement>(el: T, getText: () => string): T {
+  bind(() => {
+    el.textContent = getText();
+  });
+  return el;
+}
+
+function bindAttr<T extends Element>(el: T, name: string, getValue: () => string): T {
+  bind(() => {
+    el.setAttribute(name, getValue());
+  });
+  return el;
+}
+
+function applyPatches(): void {
+  document.title = MESSAGES[locale].docTitle;
+  document.documentElement.lang = locale;
   document.documentElement.dataset.theme = theme;
+  for (const patch of patches) {
+    patch();
+  }
 }
 
 function setLocale(next: Locale): void {
-  const sx = window.scrollX;
-  const sy = window.scrollY;
+  if (locale === next) return;
   locale = next;
   saveLocale(next);
-  document.documentElement.lang = next;
-  render();
-  window.scrollTo({ left: sx, top: sy, behavior: "instant" });
+  applyPatches();
 }
 
 function toggleTheme(): void {
-  const sx = window.scrollX;
-  const sy = window.scrollY;
   theme = theme === "dark" ? "light" : "dark";
   saveTheme(theme);
-  applyTheme();
-  render();
-  window.scrollTo({ left: sx, top: sy, behavior: "instant" });
+  applyPatches();
 }
 
 try {
   const themeMedia = window.matchMedia("(prefers-color-scheme: light)");
   themeMedia.addEventListener("change", (event) => {
     if (getSavedTheme() !== null) return;
-    const sx = window.scrollX;
-    const sy = window.scrollY;
     theme = event.matches ? "light" : "dark";
-    applyTheme();
-    render();
-    window.scrollTo({ left: sx, top: sy, behavior: "instant" });
+    applyPatches();
   });
 } catch {
   // Ignore matchMedia errors.
@@ -99,32 +115,85 @@ function go(nextRoute: PageRoute, sectionId?: string): void {
   }
 }
 
+function renderThemeIcon(svg: SVGSVGElement, mode: ThemeMode): void {
+  while (svg.firstChild) {
+    svg.removeChild(svg.firstChild);
+  }
+  if (mode === "dark") {
+    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    circle.setAttribute("cx", "12");
+    circle.setAttribute("cy", "12");
+    circle.setAttribute("r", "4");
+    const rays = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    rays.setAttribute(
+      "d",
+      "M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+    );
+    svg.append(circle, rays);
+  } else {
+    const moon = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    moon.setAttribute("d", "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z");
+    svg.append(moon);
+  }
+}
+
 function renderProjectCard(project: ProjectEntry, idx: number, compact: boolean): HTMLElement {
-  const m = MESSAGES[locale];
-  const activeImg = getActiveImage(project, locale, theme);
+  const initialImg = getActiveImage(project, locale, theme);
 
   const coverImg = h("img", {
-    src: activeImg.src,
-    width: activeImg.width,
-    height: activeImg.height,
-    alt: activeImg.alt[locale],
-    loading: idx === 0 && !compact ? "eager" : "lazy",
+    src: initialImg.src,
+    width: initialImg.width,
+    height: initialImg.height,
+    alt: initialImg.alt[locale],
+    loading: "eager",
     fetchpriority: idx === 0 && !compact ? "high" : undefined,
-    decoding: "async",
+    decoding: "sync",
   });
 
-  const mediaBtn = h(
-    "button",
-    {
-      type: "button",
-      class: "project-media-btn",
-      "aria-label": `${m.openGallery}: ${project.title[locale]}`,
-    },
-    coverImg
+  bind(() => {
+    const next = getActiveImage(project, locale, theme);
+    if (coverImg.getAttribute("src") !== next.src) {
+      coverImg.src = next.src;
+    }
+    coverImg.alt = next.alt[locale];
+  });
+
+  const mediaBtn = bindAttr(
+    h("button", { type: "button", class: "project-media-btn" }, coverImg),
+    "aria-label",
+    () => `${MESSAGES[locale].openGallery}: ${project.title[locale]}`
   );
   mediaBtn.addEventListener("click", () =>
     gallery.open(getAllProjectImages(project, locale, theme), 0)
   );
+
+  const kindMeta = bindText(h("span", {}), () => `${project.kind[locale]} · ${project.license}`);
+  const titleEl = bindText(h("h3", { class: "project-title" }), () => project.title[locale]);
+  const summaryEl = bindText(h("p", { class: "project-summary" }), () => project.summary[locale]);
+
+  const liveLink = project.liveUrl
+    ? bindText(
+        h("a", {
+          href: project.liveUrl,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          class: "btn btn-primary btn-sm",
+        }),
+        () => MESSAGES[locale].liveDemoLink
+      )
+    : null;
+
+  const repoEl = project.repoUrl
+    ? bindText(
+        h("a", {
+          href: project.repoUrl,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          class: "btn btn-secondary btn-sm",
+        }),
+        () => MESSAGES[locale].repoLink
+      )
+    : bindText(h("span", { class: "muted-note" }), () => MESSAGES[locale].repoSoon);
 
   return h(
     "article",
@@ -133,62 +202,28 @@ function renderProjectCard(project: ProjectEntry, idx: number, compact: boolean)
     h(
       "div",
       { class: "project-body" },
-      h(
-        "div",
-        { class: "project-meta" },
-        h("span", { class: "project-index" }, project.index),
-        h("span", {}, `${project.kind[locale]} · ${project.license}`)
-      ),
-      h("h3", { class: "project-title" }, project.title[locale]),
-      h("p", { class: "project-summary" }, project.summary[locale]),
+      h("div", { class: "project-meta" }, h("span", { class: "project-index" }, project.index), kindMeta),
+      titleEl,
+      summaryEl,
       h("div", { class: "tag-row" }, ...project.stack.map((tech) => h("span", { class: "tag" }, tech))),
-      h(
-        "div",
-        { class: "project-actions" },
-        project.liveUrl
-          ? h(
-              "a",
-              {
-                href: project.liveUrl,
-                target: "_blank",
-                rel: "noopener noreferrer",
-                class: "btn btn-primary btn-sm",
-              },
-              m.liveDemoLink
-            )
-          : null,
-        project.repoUrl
-          ? h(
-              "a",
-              {
-                href: project.repoUrl,
-                target: "_blank",
-                rel: "noopener noreferrer",
-                class: "btn btn-secondary btn-sm",
-              },
-              m.repoLink
-            )
-          : h("span", { class: "muted-note" }, m.repoSoon)
-      )
+      h("div", { class: "project-actions" }, liveLink, repoEl)
     )
   );
 }
 
 function render(): void {
-  const m = MESSAGES[locale];
-  document.title = m.docTitle;
-  document.documentElement.lang = locale;
+  patches = [];
   clear(mountEl);
 
-  const enBtn = h(
-    "button",
-    { type: "button", class: "lang-btn", "aria-pressed": locale === "en" ? "true" : "false" },
-    "EN"
+  const enBtn = bindAttr(
+    h("button", { type: "button", class: "lang-btn" }, "EN"),
+    "aria-pressed",
+    () => (locale === "en" ? "true" : "false")
   );
-  const ruBtn = h(
-    "button",
-    { type: "button", class: "lang-btn", "aria-pressed": locale === "ru" ? "true" : "false" },
-    "RU"
+  const ruBtn = bindAttr(
+    h("button", { type: "button", class: "lang-btn" }, "RU"),
+    "aria-pressed",
+    () => (locale === "ru" ? "true" : "false")
   );
   enBtn.addEventListener("click", () => setLocale("en"));
   ruBtn.addEventListener("click", () => setLocale("ru"));
@@ -203,31 +238,18 @@ function render(): void {
   themeIcon.setAttribute("stroke-linecap", "round");
   themeIcon.setAttribute("stroke-linejoin", "round");
   themeIcon.setAttribute("aria-hidden", "true");
-  if (theme === "dark") {
-    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    circle.setAttribute("cx", "12");
-    circle.setAttribute("cy", "12");
-    circle.setAttribute("r", "4");
-    const rays = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    rays.setAttribute(
-      "d",
-      "M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-    );
-    themeIcon.append(circle, rays);
-  } else {
-    const moon = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    moon.setAttribute("d", "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z");
-    themeIcon.append(moon);
-  }
+  let lastIconMode: ThemeMode | null = null;
+  bind(() => {
+    if (lastIconMode !== theme) {
+      renderThemeIcon(themeIcon, theme);
+      lastIconMode = theme;
+    }
+  });
 
-  const themeBtn = h(
-    "button",
-    {
-      type: "button",
-      class: "icon-btn",
-      "aria-label": theme === "dark" ? m.themeToLight : m.themeToDark,
-    },
-    themeIcon
+  const themeBtn = bindAttr(
+    h("button", { type: "button", class: "icon-btn" }, themeIcon),
+    "aria-label",
+    () => (theme === "dark" ? MESSAGES[locale].themeToLight : MESSAGES[locale].themeToDark)
   );
   themeBtn.addEventListener("click", toggleTheme);
 
@@ -265,17 +287,16 @@ function render(): void {
     go("home");
   });
 
-  const makeNavLink = (label: string, target: PageRoute, sectionId?: string): HTMLElement => {
+  const makeNavLink = (getLabel: () => string, target: PageRoute, sectionId?: string): HTMLElement => {
     const href = target === "catalog" ? "#/catalog" : `#${sectionId ?? "top"}`;
     const isActive = route === "catalog" && target === "catalog";
-    const link = h(
-      "a",
-      {
+    const link = bindText(
+      h("a", {
         href,
         class: "nav-link",
         style: isActive ? "background: var(--surface); color: var(--ink);" : undefined,
-      },
-      label
+      }),
+      getLabel
     );
     link.addEventListener("click", (event) => {
       event.preventDefault();
@@ -283,6 +304,8 @@ function render(): void {
     });
     return link;
   };
+
+  const skipLink = bindText(h("a", { href: "#main", class: "skip-link" }), () => MESSAGES[locale].skipToContent);
 
   const header = h(
     "header",
@@ -294,11 +317,11 @@ function render(): void {
       h(
         "nav",
         { class: "nav-links", "aria-label": "Main" },
-        makeNavLink(m.navWork, "home", "work"),
-        makeNavLink(m.navCatalog, "catalog"),
-        makeNavLink(m.navStack, "home", "stack"),
-        makeNavLink(m.navServices, "home", "services"),
-        makeNavLink(m.navContact, "home", "contact")
+        makeNavLink(() => MESSAGES[locale].navWork, "home", "work"),
+        makeNavLink(() => MESSAGES[locale].navCatalog, "catalog"),
+        makeNavLink(() => MESSAGES[locale].navStack, "home", "stack"),
+        makeNavLink(() => MESSAGES[locale].navServices, "home", "services"),
+        makeNavLink(() => MESSAGES[locale].navContact, "home", "contact")
       ),
       h("div", { class: "header-controls" }, h("div", { class: "lang-toggle" }, enBtn, ruBtn), themeBtn)
     )
@@ -310,13 +333,13 @@ function render(): void {
     h(
       "div",
       { class: "container footer-inner" },
-      h("span", {}, m.footerLicense),
-      h("span", { class: "mono" }, m.footerNote)
+      bindText(h("span", {}), () => MESSAGES[locale].footerLicense),
+      bindText(h("span", { class: "mono" }), () => MESSAGES[locale].footerNote)
     )
   );
 
   if (route === "catalog") {
-    const backBtn = h("button", { type: "button", class: "btn btn-sm" }, `← ${m.backHome}`);
+    const backBtn = bindText(h("button", { type: "button", class: "btn btn-sm" }), () => `← ${MESSAGES[locale].backHome}`);
     backBtn.addEventListener("click", () => go("home"));
 
     const catalogMain = h(
@@ -326,7 +349,7 @@ function render(): void {
         "section",
         { style: "padding: 44px 0 18px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start;" },
         backBtn,
-        h("h1", { class: "hero-title", style: "font-size: clamp(2rem, 4vw, 3rem);" }, m.catalogTitle)
+        bindText(h("h1", { class: "hero-title", style: "font-size: clamp(2rem, 4vw, 3rem);" }), () => MESSAGES[locale].catalogTitle)
       ),
       h(
         "section",
@@ -339,91 +362,90 @@ function render(): void {
       )
     );
 
-    mountEl.append(
-      h("a", { href: "#main", class: "skip-link" }, m.skipToContent),
-      header,
-      catalogMain,
-      footer,
-      gallery.element
-    );
+    mountEl.append(skipLink, header, catalogMain, footer, gallery.element);
+    applyPatches();
     return;
   }
 
   const hero = h(
     "section",
     { id: "top", class: "hero" },
-    h("h1", { class: "hero-title" }, m.heroTitle),
-    h("p", { class: "hero-lead" }, m.heroLead),
+    bindText(h("h1", { class: "hero-title" }), () => MESSAGES[locale].heroTitle),
+    bindText(h("p", { class: "hero-lead" }), () => MESSAGES[locale].heroLead),
     h(
       "div",
       { class: "hero-actions" },
-      h(
-        "a",
-        {
+      bindText(
+        h("a", {
           href: SITE.telegramUrl,
           target: "_blank",
           rel: "noopener noreferrer",
           class: "btn btn-primary",
-        },
-        m.heroPrimaryCta
+        }),
+        () => MESSAGES[locale].heroPrimaryCta
       ),
-      h("a", { href: "#work", class: "btn" }, m.heroSecondaryCta)
+      bindText(h("a", { href: "#work", class: "btn" }), () => MESSAGES[locale].heroSecondaryCta)
     )
   );
 
-  const catalogBtn = h("button", { type: "button", class: "btn" }, `${m.openCatalogBtn} →`);
+  const catalogBtn = bindText(h("button", { type: "button", class: "btn" }), () => `${MESSAGES[locale].openCatalogBtn} →`);
   catalogBtn.addEventListener("click", () => go("catalog"));
 
   const workSection = h(
     "section",
     { id: "work", class: "section" },
-    h("div", { class: "section-head" }, h("h2", { class: "section-title" }, m.workTitle)),
+    h("div", { class: "section-head" }, bindText(h("h2", { class: "section-title" }), () => MESSAGES[locale].workTitle)),
     h("div", { class: "projects-stack" }, ...PROJECTS.map((p, i) => renderProjectCard(p, i, false))),
     h("div", { style: "margin-top: 20px;" }, catalogBtn)
+  );
+
+  const stackCards = MESSAGES.en.stackGroups.map((_, idx) => {
+    const labelEl = bindText(h("span", { class: "stack-label" }), () => MESSAGES[locale].stackGroups[idx]?.label ?? "");
+    const tagRow = h(
+      "div",
+      { class: "tag-row" },
+      ...(MESSAGES[locale].stackGroups[idx]?.items.map((item) => h("span", { class: "tag" }, item)) ?? [])
+    );
+    return h("div", { class: "stack-card" }, labelEl, tagRow);
+  });
+
+  const stackSection = h(
+    "section",
+    { id: "stack", class: "section" },
+    h("div", { class: "section-head" }, bindText(h("h2", { class: "section-title" }), () => MESSAGES[locale].stackTitle)),
+    h("div", { class: "stack-grid" }, ...stackCards)
+  );
+
+  const serviceCards = MESSAGES.en.services.map((_, idx) =>
+    h(
+      "article",
+      { class: "service-card" },
+      bindText(h("h3", {}), () => MESSAGES[locale].services[idx]?.title ?? ""),
+      bindText(h("p", {}), () => MESSAGES[locale].services[idx]?.text ?? "")
+    )
   );
 
   const servicesSection = h(
     "section",
     { id: "services", class: "section" },
-    h("div", { class: "section-head" }, h("h2", { class: "section-title" }, m.servicesTitle)),
+    h("div", { class: "section-head" }, bindText(h("h2", { class: "section-title" }), () => MESSAGES[locale].servicesTitle)),
+    h("div", { class: "services-grid" }, ...serviceCards)
+  );
+
+  const processCards = MESSAGES.en.processItems.map((_, idx) =>
     h(
-      "div",
-      { class: "services-grid" },
-      ...m.services.map((svc) =>
-        h("article", { class: "service-card" }, h("h3", {}, svc.title), h("p", {}, svc.text))
-      )
+      "article",
+      { class: "service-card" },
+      bindText(h("h3", {}), () => MESSAGES[locale].processItems[idx]?.title ?? ""),
+      bindText(h("p", {}), () => MESSAGES[locale].processItems[idx]?.text ?? "")
     )
   );
 
   const processSection = h(
     "section",
     { id: "process", class: "section" },
-    h("div", { class: "section-head" }, h("h2", { class: "section-title" }, m.processTitle)),
-    h(
-      "div",
-      { class: "services-grid" },
-      ...m.processItems.map((step) =>
-        h("article", { class: "service-card" }, h("h3", {}, step.title), h("p", {}, step.text))
-      )
-    )
-  );
-
-  const stackSection = h(
-    "section",
-    { id: "stack", class: "section" },
-    h("div", { class: "section-head" }, h("h2", { class: "section-title" }, m.stackTitle)),
-    h(
-      "div",
-      { class: "stack-grid" },
-      ...m.stackGroups.map((grp) =>
-        h(
-          "div",
-          { class: "stack-card" },
-          h("span", { class: "stack-label" }, grp.label),
-          h("div", { class: "tag-row" }, ...grp.items.map((item) => h("span", { class: "tag" }, item)))
-        )
-      )
-    )
+    h("div", { class: "section-head" }, bindText(h("h2", { class: "section-title" }), () => MESSAGES[locale].processTitle)),
+    h("div", { class: "services-grid" }, ...processCards)
   );
 
   const contactSection = h(
@@ -435,8 +457,8 @@ function render(): void {
       h(
         "div",
         { style: "display: flex; flex-direction: column; gap: 12px;" },
-        h("h2", { class: "section-title" }, m.contactTitle),
-        h("p", { class: "section-sub" }, m.contactText)
+        bindText(h("h2", { class: "section-title" }), () => MESSAGES[locale].contactTitle),
+        bindText(h("p", { class: "section-sub" }), () => MESSAGES[locale].contactText)
       ),
       h(
         "div",
@@ -444,19 +466,19 @@ function render(): void {
         h(
           "a",
           { href: SITE.telegramUrl, target: "_blank", rel: "noopener noreferrer", class: "contact-row" },
-          h("span", {}, m.contactTelegram),
+          bindText(h("span", {}), () => MESSAGES[locale].contactTelegram),
           h("span", {}, "t.me/vrosk")
         ),
         h(
           "a",
           { href: SITE.githubUrl, target: "_blank", rel: "noopener noreferrer", class: "contact-row" },
-          h("span", {}, m.contactGithub),
+          bindText(h("span", {}), () => MESSAGES[locale].contactGithub),
           h("span", {}, "github.com/vrosk-z")
         ),
         h(
           "a",
           { href: SITE.lolzUrl, target: "_blank", rel: "noopener noreferrer", class: "contact-row" },
-          h("span", {}, m.contactLolz),
+          bindText(h("span", {}), () => MESSAGES[locale].contactLolz),
           h("span", {}, "lolz.team/members/11150239")
         )
       )
@@ -464,7 +486,7 @@ function render(): void {
   );
 
   mountEl.append(
-    h("a", { href: "#main", class: "skip-link" }, m.skipToContent),
+    skipLink,
     header,
     h(
       "main",
@@ -479,6 +501,7 @@ function render(): void {
     footer,
     gallery.element
   );
+  applyPatches();
 }
 
 window.addEventListener("hashchange", () => {
@@ -490,7 +513,6 @@ window.addEventListener("hashchange", () => {
 });
 
 function preloadAllProjectMedia(): void {
-  const seen = new Set<string>();
   const run = () => {
     for (const project of PROJECTS) {
       for (const loc of ["en", "ru"] as const) {
@@ -500,11 +522,12 @@ function preloadAllProjectMedia(): void {
             ...(project.extraSlides?.[mode].map((slide) => slide.src) ?? []),
           ];
           for (const url of urls) {
-            if (seen.has(url)) continue;
-            seen.add(url);
+            if (preloaded.has(url)) continue;
             const img = new Image();
             img.decoding = "async";
             img.src = url;
+            preloaded.set(url, img);
+            void img.decode().catch(() => {});
           }
         }
       }
@@ -517,7 +540,7 @@ function preloadAllProjectMedia(): void {
   }
 }
 
-applyTheme();
+document.documentElement.dataset.theme = theme;
 render();
 window.requestAnimationFrame(() => {
   document.body.classList.add("theme-ready");
