@@ -92,7 +92,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     stackTitle: "Stack",
     stackGroups: [
       { label: "Web & frontend", items: ["TypeScript", "React", "Next.js"] },
-      { label: "Backend & API", items: ["Python", "FastAPI", "Bun", "Hono", "Rust (axum)"] },
+      { label: "Backend & API", items: ["Python", "FastAPI", "Bun", "Hono", "Axum (Rust)"] },
       { label: "Bots & parsers", items: ["aiogram", "Telethon", "frankenstein (Rust)", "Playwright"] },
       { label: "Databases & servers", items: ["PostgreSQL", "SQLite", "Linux", "Docker", "Git", "GitHub Actions"] },
     ],
@@ -164,7 +164,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     stackTitle: "Стек",
     stackGroups: [
       { label: "Сайты и фронтенд", items: ["TypeScript", "React", "Next.js"] },
-      { label: "Бекенд и API", items: ["Python", "FastAPI", "Bun", "Hono", "Rust (axum)"] },
+      { label: "Бекенд и API", items: ["Python", "FastAPI", "Bun", "Hono", "Axum (Rust)"] },
       { label: "Боты и парсеры", items: ["aiogram", "Telethon", "frankenstein (Rust)", "Playwright"] },
       { label: "Базы и серверы", items: ["PostgreSQL", "SQLite", "Linux", "Docker", "Git", "GitHub Actions"] },
     ],
