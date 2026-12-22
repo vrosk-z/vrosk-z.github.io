@@ -106,13 +106,13 @@ export const PROJECTS: readonly ProjectEntry[] = [
     highlights: {
       en: [
         "Lossless image cleaning & content-preserving PDF/DOCX rewrite",
-        "Inline per-field editor with EN/RU and dark/light modes",
-        "Stateless REST API, Docker setup, and 229 automated tests",
+        "Inline per-field editor and stateless REST API",
+        "Docker setup, i18n ru/en, theme light/dark (229 tests)",
       ],
       ru: [
         "Очистка изображений без потерь и бережная перезапись PDF/DOCX",
-        "Редактор полей, EN/RU и светлая/тёмная темы",
-        "REST API без состояния, Docker и 229 автотестов",
+        "Редактор полей и REST API без состояния",
+        "Docker, i18n ru/en, theme light/dark (229 тестов)",
       ],
     },
     stack: ["TypeScript", "Next.js 16", "React 19", "Web Workers", "Docker"],
@@ -174,16 +174,16 @@ export const PROJECTS: readonly ProjectEntry[] = [
     highlights: {
       en: [
         "All names, phones, addresses, reviews, and prices are synthetic",
-        "Argon2id hashing, hashed session tokens, and Zod validation",
-        "Now supports EN/RU and light/dark themes with zero heavy JS",
+        "Session-based client cabinet and Zod validation",
+        "Podman setup, i18n ru/en, theme light/dark (53 tests)",
       ],
       ru: [
         "Все имена, телефоны, адреса, отзывы и цены — вымышленные",
-        "Argon2id, хешированные сессии в SQLite и валидация через Zod",
-        "Поддержка EN/RU и светлой/тёмной тем без тяжёлого фронтенда",
+        "Личный кабинет с сессиями в SQLite и валидация через Zod",
+        "Podman, i18n ru/en, theme light/dark (53 теста)",
       ],
     },
-    stack: ["Bun", "Hono", "SQLite", "Zod", "Argon2id", "SSR"],
+    stack: ["Bun", "Hono", "SQLite", "Zod", "SSR"],
     liveUrl: "https://law.xook.duckdns.org",
     repoUrl: "https://github.com/vrosk-z/argument-law-demo",
     media: {

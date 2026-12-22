@@ -78,7 +78,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     services: [
       {
         title: "Websites & full-stack apps",
-        text: "Portfolio sites, landing pages, SSR multipage apps, and product dashboards with light/dark themes and mobile support.",
+        text: "Portfolio sites, landing pages, SSR multipage apps, and product dashboards.",
       },
       {
         title: "Telegram bots & automation",
@@ -86,7 +86,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       },
       {
         title: "REST APIs & backends",
-        text: "Typed HTTP services, SQLite/Postgres schemas, authentication with Argon2id, validation, and Docker deployment.",
+        text: "Typed HTTP services, SQLite/Postgres schemas, authentication, validation, and Docker deployment.",
       },
       {
         title: "Parsers, scrapers & CLI tools",
@@ -114,7 +114,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       { kind: "CLI tool", title: "Fast local utilities", text: "Small single-binary tools in Rust or Bun for file checks, logs, and formatting." },
       { kind: "Scraper kit", title: "Structured parsers", text: "Retry-safe collectors with local HTML fixture tests and JSON/CSV export." },
       { kind: "Bot template", title: "Telegram intake bot", text: "SQLite storage, admin notifications, Docker deploy, and offline test harness." },
-      { kind: "Web demo", title: "Client site templates", text: "Borderless tonal design system with EN/RU and dark/light built in." },
+      { kind: "Web demo", title: "Client site templates", text: "Borderless tonal design system ready for client customization." },
     ],
     contactLolz: "Lolz profile",
     footerNote: "MIT · Source and CI/CD on GitHub Pages",
@@ -152,7 +152,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     services: [
       {
         title: "Сайты и фуллстек-приложения",
-        text: "Портфолио, лендинги, многостраничные SSR-сайты и рабочие интерфейсы со светлой и тёмной темами и мобильной вёрсткой.",
+        text: "Портфолио, лендинги, многостраничные SSR-сайты и рабочие интерфейсы.",
       },
       {
         title: "Telegram-боты и автоматизация",
@@ -160,7 +160,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       },
       {
         title: "REST API и бекенды",
-        text: "Типизированные HTTP-сервисы, базы SQLite/Postgres, авторизация с Argon2id, валидация и Docker.",
+        text: "Типизированные HTTP-сервисы, базы SQLite/Postgres, авторизация, валидация и Docker.",
       },
       {
         title: "Парсеры, скраперы и CLI-утилиты",
@@ -188,7 +188,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       { kind: "CLI-утилита", title: "Быстрые локальные инструменты", text: "Небольшие утилиты на Rust или Bun для анализа логов, файлов и проверок." },
       { kind: "Парсеры", title: "Сбор и очистка данных", text: "Очереди, ретраи, тесты на локальных фикстурах и экспорт в JSON/CSV." },
       { kind: "Боты", title: "Шаблон Telegram-бота", text: "SQLite, уведомления, админка заявок, Docker и локальные тесты." },
-      { kind: "Веб", title: "Демо-шаблоны сайтов", text: "Единая система без рамок с EN/RU и светлой/тёмной темами." },
+      { kind: "Веб", title: "Демо-шаблоны сайтов", text: "Единая система без рамок для быстрой кастомизации под заказ." },
     ],
     contactLolz: "Профиль Lolz",
     footerNote: "MIT · Исходники и CI/CD на GitHub Pages",

@@ -17,8 +17,7 @@ Live site: [vrosk-z.github.io](https://vrosk-z.github.io/)
 
 ## Features
 
-- EN and RU localization with browser language detection and persistence
-- Dark and light themes with automatic 4-variant screenshot switching (`en/ru x dark/light`)
+- i18n `ru/en` and theme `light/dark`
 - Interactive keyboard-accessible screenshot lightbox
 - Dedicated `#/catalog` view (single-column feed on mobile, two-column grid on desktop)
 - Live elapsed-time creation line computed from `createdAtIso` (`2026-12-20`)
@@ -26,7 +25,7 @@ Live site: [vrosk-z.github.io](https://vrosk-z.github.io/)
 
 ## Design system (Warm Atelier)
 
-Built around borderless tonal surfaces instead of wireframe boxes, soft-square radii (`6px` / `8px` / `12px`), and keyboard-only `:focus-visible` outlines. All text and accent pairs pass WCAG AA (`>= 4.5:1`), verified in `tests/site.test.ts`.
+Built around borderless tonal surfaces instead of wireframe boxes, soft-square radii (`6px` / `8px` / `12px`), and keyboard-only `:focus-visible` outlines. Contrast pairs are verified in `tests/site.test.ts`.
 
 ### Color palette
 
@@ -57,7 +56,7 @@ Built around borderless tonal surfaces instead of wireframe boxes, soft-square r
 | Project | Live demo | Repository | Stack |
 | --- | --- | --- | --- |
 | NoMeta by vrosk | [meta.xook.duckdns.org](https://meta.xook.duckdns.org) | [nometa](https://github.com/vrosk-z/nometa) | TypeScript, Next.js 16, React 19, Web Workers |
-| Argument Law | [law.xook.duckdns.org](https://law.xook.duckdns.org) | [argument-law-demo](https://github.com/vrosk-z/argument-law-demo) | Bun, Hono, SQLite, Zod, Argon2id |
+| Argument Law | [law.xook.duckdns.org](https://law.xook.duckdns.org) | [argument-law-demo](https://github.com/vrosk-z/argument-law-demo) | Bun, Hono, SQLite, Zod |
 
 Both demos are earlier projects built with AI assistance and published under MIT (Argument Law uses synthetic placeholder data).
 
