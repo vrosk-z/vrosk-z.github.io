@@ -145,28 +145,6 @@ function go(nextRoute: PageRoute, sectionId?: string): void {
   }
 }
 
-function renderThemeIcon(svg: SVGSVGElement, mode: ThemeMode): void {
-  while (svg.firstChild) {
-    svg.removeChild(svg.firstChild);
-  }
-  if (mode === "dark") {
-    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    circle.setAttribute("cx", "12");
-    circle.setAttribute("cy", "12");
-    circle.setAttribute("r", "4");
-    const rays = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    rays.setAttribute(
-      "d",
-      "M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-    );
-    svg.append(circle, rays);
-  } else {
-    const moon = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    moon.setAttribute("d", "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z");
-    svg.append(moon);
-  }
-}
-
 function renderProjectCard(project: ProjectEntry, idx: number): HTMLElement {
   const initialImg = getActiveImage(project, locale, theme);
 
@@ -258,29 +236,17 @@ function render(): void {
   enBtn.addEventListener("click", () => setLocale("en"));
   ruBtn.addEventListener("click", () => setLocale("ru"));
 
-  const themeIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  themeIcon.setAttribute("width", "17");
-  themeIcon.setAttribute("height", "17");
-  themeIcon.setAttribute("viewBox", "0 0 24 24");
-  themeIcon.setAttribute("fill", "none");
-  themeIcon.setAttribute("stroke", "currentColor");
-  themeIcon.setAttribute("stroke-width", "1.7");
-  themeIcon.setAttribute("stroke-linecap", "round");
-  themeIcon.setAttribute("stroke-linejoin", "round");
-  themeIcon.setAttribute("aria-hidden", "true");
-  let lastIconMode: ThemeMode | null = null;
-  bind(() => {
-    if (lastIconMode !== theme) {
-      renderThemeIcon(themeIcon, theme);
-      lastIconMode = theme;
-    }
-  });
-
+  const themeActionLabel = (): string => (theme === "dark" ? MESSAGES[locale].themeToLight : MESSAGES[locale].themeToDark);
   const themeBtn = bindAttr(
-    h("button", { type: "button", class: "icon-btn" }, themeIcon),
+    h(
+      "button",
+      { type: "button", class: "color-swatch theme-toggle" },
+      h("span", { class: "color-dot theme-dot", "aria-hidden": "true" })
+    ),
     "aria-label",
-    () => (theme === "dark" ? MESSAGES[locale].themeToLight : MESSAGES[locale].themeToDark)
+    themeActionLabel
   );
+  bindAttr(themeBtn, "title", themeActionLabel);
   themeBtn.addEventListener("click", toggleTheme);
 
   const colorLabel = (id: ColorTheme): string => {
