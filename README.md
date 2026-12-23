@@ -17,7 +17,7 @@ Live site: [vrosk-z.github.io](https://vrosk-z.github.io/)
 
 ## Features
 
-- i18n `ru/en`, theme `light/dark`
+- i18n `ru/en`, light/dark modes, three color themes (`orange`, `blue`, `green`; default set by `DEFAULT_COLOR_THEME` in `src/config/theme.ts`)
 - Keyboard-accessible screenshot lightbox
 - `/catalog/` view (single column on mobile, two columns on desktop)
 - Local `.woff2` fonts (`Golos Text`, `Spectral`, `JetBrains Mono`; no external font or CDN requests)
@@ -35,7 +35,7 @@ All four projects are open-source and published under MIT.
 
 ## Stack and design tokens
 
-TypeScript, Bun, plain CSS custom properties (`Warm Atelier`), local fonts (`Golos Text`, `Spectral`, `JetBrains Mono`). Contrast pairs are checked in `tests/site.test.ts`.
+TypeScript, Bun, plain CSS custom properties (`Warm Atelier`), local fonts (`Golos Text`, `Spectral`, `JetBrains Mono`). Color themes `orange`, `blue`, and `green` swap only the color tokens; typography, radii, and spacing stay fixed. Contrast pairs for every theme and mode are checked in `tests/site.test.ts`.
 
 | Role | Dark (default) | Light |
 | --- | --- | --- |

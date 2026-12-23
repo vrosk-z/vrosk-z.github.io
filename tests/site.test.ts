@@ -1,19 +1,26 @@
 import { describe, expect, test } from "bun:test";
+import { COLOR_THEMES, DEFAULT_COLOR_THEME } from "../src/config/theme";
 import { resolveLocaleFromLanguages } from "../src/i18n/messages";
-import { ATELIER_PALETTE, contrastRatio } from "../src/lib/contrast";
+import { COLOR_PALETTES, contrastRatio } from "../src/lib/contrast";
 
-describe("Warm Atelier palette contrast", () => {
-  for (const mode of ["dark", "light"] as const) {
-    test(`${mode} mode meets WCAG AA for text and accent pairs`, () => {
-      const p = ATELIER_PALETTE[mode];
-      expect(contrastRatio(p.ink, p.canvas)).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(p.inkSecondary, p.canvas)).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(p.inkMuted, p.canvas)).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(p.ink, p.surface)).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(p.accentInk, p.accent)).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(p.accent, p.surface)).toBeGreaterThanOrEqual(4.5);
-    });
+describe("color theme palettes contrast", () => {
+  for (const color of COLOR_THEMES) {
+    for (const mode of ["dark", "light"] as const) {
+      test(`${color} ${mode} meets WCAG AA for text and accent pairs`, () => {
+        const p = COLOR_PALETTES[color][mode];
+        expect(contrastRatio(p.ink, p.canvas)).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(p.inkSecondary, p.canvas)).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(p.inkMuted, p.canvas)).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(p.ink, p.surface)).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(p.accentInk, p.accent)).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(p.accent, p.surface)).toBeGreaterThanOrEqual(4.5);
+      });
+    }
   }
+
+  test("default color theme is part of the available themes", () => {
+    expect(COLOR_THEMES).toContain(DEFAULT_COLOR_THEME);
+  });
 });
 
 describe("locale detection", () => {

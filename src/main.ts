@@ -12,12 +12,15 @@ import {
 } from "./config/site";
 import {
   MESSAGES,
+  detectColorTheme,
   detectLocale,
   detectTheme,
   getSavedTheme,
+  saveColorTheme,
   saveLocale,
   saveTheme,
 } from "./i18n/messages";
+import { COLOR_THEMES, type ColorTheme } from "./config/theme";
 import { clear, h } from "./lib/dom";
 
 type PageRoute = "home" | "catalog";
@@ -29,6 +32,16 @@ if (!appEl) {
 }
 const mountEl: HTMLElement = appEl;
 
+function requireThemeColorMeta(): HTMLMetaElement {
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (!meta) {
+    throw new Error("Missing theme-color meta");
+  }
+  return meta;
+}
+
+const themeColorMeta = requireThemeColorMeta();
+
 function getRouteFromPath(pathname: string): PageRoute {
   const normalized = pathname.replace(/\/+$/, "") || "/";
   return normalized === "/catalog" ? "catalog" : "home";
@@ -36,6 +49,7 @@ function getRouteFromPath(pathname: string): PageRoute {
 
 let locale: Locale = detectLocale();
 let theme: ThemeMode = detectTheme();
+let colorTheme: ColorTheme = detectColorTheme();
 let route: PageRoute = getRouteFromPath(window.location.pathname);
 let patches: Patch[] = [];
 const preloaded = new Map<string, HTMLImageElement>();
@@ -68,6 +82,8 @@ function applyPatches(): void {
   document.title = MESSAGES[locale].docTitle;
   document.documentElement.lang = locale;
   document.documentElement.dataset.theme = theme;
+  document.documentElement.dataset.color = colorTheme;
+  themeColorMeta.content = getComputedStyle(document.documentElement).getPropertyValue("--canvas").trim();
   for (const patch of patches) {
     patch();
   }
@@ -83,6 +99,13 @@ function setLocale(next: Locale): void {
 function toggleTheme(): void {
   theme = theme === "dark" ? "light" : "dark";
   saveTheme(theme);
+  applyPatches();
+}
+
+function setColorTheme(next: ColorTheme): void {
+  if (colorTheme === next) return;
+  colorTheme = next;
+  saveColorTheme(next);
   applyPatches();
 }
 
@@ -260,6 +283,39 @@ function render(): void {
   );
   themeBtn.addEventListener("click", toggleTheme);
 
+  const colorLabel = (id: ColorTheme): string => {
+    switch (id) {
+      case "orange":
+        return MESSAGES[locale].colorOrange;
+      case "blue":
+        return MESSAGES[locale].colorBlue;
+      case "green":
+        return MESSAGES[locale].colorGreen;
+    }
+  };
+
+  const colorSwatches = COLOR_THEMES.map((colorId) => {
+    const btn = bindAttr(
+      h(
+        "button",
+        { type: "button", class: "color-swatch", "data-color": colorId },
+        h("span", { class: "color-dot", "aria-hidden": "true" })
+      ),
+      "aria-pressed",
+      () => (colorTheme === colorId ? "true" : "false")
+    );
+    bindAttr(btn, "aria-label", () => `${MESSAGES[locale].colorTheme}: ${colorLabel(colorId)}`);
+    bindAttr(btn, "title", () => colorLabel(colorId));
+    btn.addEventListener("click", () => setColorTheme(colorId));
+    return btn;
+  });
+
+  const colorSwitch = bindAttr(
+    h("div", { class: "color-switch", role: "group" }, ...colorSwatches),
+    "aria-label",
+    () => MESSAGES[locale].colorTheme
+  );
+
   const brandMark = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   brandMark.setAttribute("viewBox", "0 0 5 5");
   brandMark.setAttribute("width", "16");
@@ -323,7 +379,13 @@ function render(): void {
         makeNavLink(() => MESSAGES[locale].navServices, "services"),
         makeNavLink(() => MESSAGES[locale].navContact, "contact")
       ),
-      h("div", { class: "header-controls" }, h("div", { class: "lang-toggle" }, enBtn, ruBtn), themeBtn)
+      h(
+        "div",
+        { class: "header-controls" },
+        h("div", { class: "lang-toggle" }, enBtn, ruBtn),
+        colorSwitch,
+        themeBtn
+      )
     )
   );
 

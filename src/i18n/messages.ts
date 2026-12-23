@@ -1,4 +1,5 @@
 import type { Locale } from "../config/site";
+import { COLOR_THEMES, DEFAULT_COLOR_THEME, type ColorTheme } from "../config/theme";
 
 export interface Messages {
   readonly docTitle: string;
@@ -9,6 +10,10 @@ export interface Messages {
   readonly navContact: string;
   readonly themeToLight: string;
   readonly themeToDark: string;
+  readonly colorTheme: string;
+  readonly colorOrange: string;
+  readonly colorBlue: string;
+  readonly colorGreen: string;
   readonly heroTitle: string;
   readonly heroLead: string;
   readonly heroPrimaryCta: string;
@@ -49,6 +54,10 @@ export const MESSAGES: Record<Locale, Messages> = {
     navContact: "Contact",
     themeToLight: "Light",
     themeToDark: "Dark",
+    colorTheme: "Color theme",
+    colorOrange: "Orange",
+    colorBlue: "Blue",
+    colorGreen: "Green",
     heroTitle: "Backend, web interfaces, and small sharp tools",
     heroLead:
       "I design and ship sites, Telegram bots, REST APIs, scrapers, and automation scripts with clear structure, strict types, and fast builds.",
@@ -127,6 +136,10 @@ export const MESSAGES: Record<Locale, Messages> = {
     navContact: "Контакты",
     themeToLight: "Светлая",
     themeToDark: "Тёмная",
+    colorTheme: "Цветовая тема",
+    colorOrange: "Оранжевая",
+    colorBlue: "Синяя",
+    colorGreen: "Зелёная",
     heroTitle: "Бекенд, сайты и аккуратные рабочие инструменты",
     heroLead:
       "Делаю сайты, Telegram-ботов, REST API, парсеры и скрипты автоматизации с понятной архитектурой, строгими типами и проверками перед запуском.",
@@ -256,6 +269,30 @@ export function detectTheme(): "dark" | "light" {
 export function saveTheme(mode: "dark" | "light"): void {
   try {
     window.localStorage.setItem("vrosk.theme.v1", mode);
+  } catch {
+    // Ignore storage access errors.
+  }
+}
+
+function isColorTheme(value: string): value is ColorTheme {
+  return (COLOR_THEMES as readonly string[]).includes(value);
+}
+
+export function detectColorTheme(): ColorTheme {
+  try {
+    const saved = window.localStorage.getItem("vrosk.color.v1");
+    if (saved !== null && isColorTheme(saved)) {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access errors.
+  }
+  return DEFAULT_COLOR_THEME;
+}
+
+export function saveColorTheme(colorTheme: ColorTheme): void {
+  try {
+    window.localStorage.setItem("vrosk.color.v1", colorTheme);
   } catch {
     // Ignore storage access errors.
   }
