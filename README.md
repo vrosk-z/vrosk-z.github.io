@@ -15,6 +15,8 @@ Live site: [vrosk-z.github.io](https://vrosk-z.github.io/)
 </tr>
 </table>
 
+Screenshots use the default blue theme. Orange and green captures and per-color portfolio previews live in `docs/media/` and `docs/media/previews/`.
+
 ## Features
 
 - i18n `ru/en`, light/dark modes, three color themes (`orange`, `blue`, `green`; default `blue` set by `DEFAULT_COLOR_THEME` in `src/config/theme.ts`); shareable `/#orange`, `/#blue`, `/#green` links apply the theme and redirect to a clean URL
