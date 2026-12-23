@@ -26,11 +26,12 @@ Live site: [vrosk-z.github.io](https://vrosk-z.github.io/)
 
 | Project | Live demo | Repository | Stack |
 | --- | --- | --- | --- |
-| NoMeta by vrosk | [meta.xook.duckdns.org](https://meta.xook.duckdns.org) | [nometa](https://github.com/vrosk-z/nometa) | TypeScript, Next.js 16, React 19, Web Workers |
-| Argument Law | [law.xook.duckdns.org](https://law.xook.duckdns.org) | [argument-law-demo](https://github.com/vrosk-z/argument-law-demo) | Bun, Hono, SQLite, Zod |
-| avito-search-cli | CLI | [avito-search-cli](https://github.com/vrosk-z/avito-search-cli) | Python 3.14, Camoufox, JSON, uv |
+| NoMeta by vrosk | [meta.xook.duckdns.org](https://meta.xook.duckdns.org) | [nometa](https://github.com/vrosk-z/nometa) | TypeScript, Next.js, React, Web Workers, Zod, Docker |
+| Argument Law | [law.xook.duckdns.org](https://law.xook.duckdns.org) | [argument-law-demo](https://github.com/vrosk-z/argument-law-demo) | TypeScript, Bun, Hono, SQLite, Zod, SSR |
+| avito-search-cli | CLI | [avito-search-cli](https://github.com/vrosk-z/avito-search-cli) | Python, Camoufox, Playwright, Pydantic, uv |
+| lolz-bot-rs | Telegram bot | [lolz-bot-rs](https://github.com/vrosk-z/lolz-bot-rs) | Rust, tokio, reqwest, frankenstein, SQLite, Podman |
 
-All three demos are open-source projects published under MIT.
+All four projects are open-source and published under MIT.
 
 ## Stack and design tokens
 
