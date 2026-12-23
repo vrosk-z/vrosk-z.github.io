@@ -8,12 +8,35 @@ describe("color theme palettes contrast", () => {
     for (const mode of ["dark", "light"] as const) {
       test(`${color} ${mode} meets WCAG AA for text and accent pairs`, () => {
         const p = COLOR_PALETTES[color][mode];
-        expect(contrastRatio(p.ink, p.canvas)).toBeGreaterThanOrEqual(4.5);
-        expect(contrastRatio(p.inkSecondary, p.canvas)).toBeGreaterThanOrEqual(4.5);
-        expect(contrastRatio(p.inkMuted, p.canvas)).toBeGreaterThanOrEqual(4.5);
-        expect(contrastRatio(p.ink, p.surface)).toBeGreaterThanOrEqual(4.5);
-        expect(contrastRatio(p.accentInk, p.accent)).toBeGreaterThanOrEqual(4.5);
-        expect(contrastRatio(p.accent, p.surface)).toBeGreaterThanOrEqual(4.5);
+        const textPairs: readonly [string, string][] = [
+          [p.ink, p.canvas],
+          [p.inkSecondary, p.canvas],
+          [p.inkMuted, p.canvas],
+          [p.ink, p.surface],
+          [p.ink, p.surfaceElevated],
+          [p.ink, p.surfaceMuted],
+          [p.inkSecondary, p.surface],
+          [p.inkSecondary, p.surfaceElevated],
+          [p.inkSecondary, p.surfaceMuted],
+          [p.inkMuted, p.surface],
+          [p.inkMuted, p.surfaceElevated],
+          [p.inkMuted, p.surfaceMuted],
+        ];
+        for (const [foreground, background] of textPairs) {
+          expect(contrastRatio(foreground, background)).toBeGreaterThanOrEqual(4.5);
+        }
+
+        const accentPairs: readonly [string, string][] = [
+          [p.accent, p.canvas],
+          [p.accent, p.surface],
+          [p.accent, p.surfaceElevated],
+          [p.accent, p.surfaceMuted],
+          [p.accentInk, p.accent],
+          [p.accentInk, p.accentHover],
+        ];
+        for (const [foreground, background] of accentPairs) {
+          expect(contrastRatio(foreground, background)).toBeGreaterThanOrEqual(4.5);
+        }
       });
     }
   }

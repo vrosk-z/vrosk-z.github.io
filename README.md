@@ -35,17 +35,17 @@ All four projects are open-source and published under MIT.
 
 ## Stack and design tokens
 
-TypeScript, Bun, plain CSS custom properties (`Warm Atelier`), local fonts (`Golos Text`, `Spectral`, `JetBrains Mono`). Color themes `orange`, `blue`, and `green` swap only the color tokens; typography, radii, and spacing stay fixed. Contrast pairs for every theme and mode are checked in `tests/site.test.ts`.
+TypeScript, Bun, plain CSS custom properties (`Warm Atelier`), local fonts (`Golos Text`, `Spectral`, `JetBrains Mono`). Color themes `orange` (Fired Clay), `blue` (Graphite Blue), and `green` (Herbarium) swap only the color tokens; typography, radii, and spacing stay fixed. Contrast pairs for every theme and mode are checked in `tests/site.test.ts`.
 
-| Role | Dark (default) | Light |
+| Role | Dark (orange, default) | Light (orange, default) |
 | --- | --- | --- |
-| Canvas (`--canvas`) | `#151311` | `#F6F3EC` |
-| Surface (`--surface`) | `#1E1B18` | `#EFEAE0` |
-| Elevated (`--surface-elevated`) | `#26221E` | `#FCFBF8` |
-| Primary ink (`--ink`) | `#F3EEE6` | `#1A1714` |
-| Secondary ink (`--ink-secondary`) | `#C1B8AA` | `#4D473E` |
-| Muted ink (`--ink-muted`) | `#9A9184` | `#635C51` |
-| Accent (`--accent`) | `#E08462` | `#A84A2D` |
+| Canvas (`--canvas`) | `#17130F` | `#F7F3EC` |
+| Surface (`--surface`) | `#211B16` | `#F1EAE2` |
+| Elevated (`--surface-elevated`) | `#2B221D` | `#FDFBF8` |
+| Primary ink (`--ink`) | `#F4EEE7` | `#1D1712` |
+| Secondary ink (`--ink-secondary`) | `#C5B8AB` | `#504135` |
+| Muted ink (`--ink-muted`) | `#A7988D` | `#685A4E` |
+| Accent (`--accent`) | `#E48854` | `#9D471B` |
 
 ## Run and checks
 
