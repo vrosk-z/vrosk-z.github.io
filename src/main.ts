@@ -204,7 +204,7 @@ function renderProjectCard(project: ProjectEntry, idx: number, compact: boolean)
 
   return h(
     "article",
-    { class: compact ? "catalog-card" : "project-card" },
+    { class: compact ? "catalog-card" : idx % 2 === 1 ? "project-card project-card-alt" : "project-card" },
     mediaBtn,
     h(
       "div",
@@ -496,11 +496,12 @@ function render(): void {
       "main",
       { id: "main", class: "container" },
       hero,
-      workSection,
-      stackSection,
-      servicesSection,
-      processSection,
-      contactSection
+      h(
+        "div",
+        { class: "home-columns" },
+        h("div", { class: "home-primary" }, workSection),
+        h("div", { class: "home-side" }, stackSection, servicesSection, processSection, contactSection)
+      )
     ),
     footer,
     gallery.element
