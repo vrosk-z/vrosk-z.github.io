@@ -144,7 +144,7 @@ function renderThemeIcon(svg: SVGSVGElement, mode: ThemeMode): void {
   }
 }
 
-function renderProjectCard(project: ProjectEntry, idx: number, compact: boolean): HTMLElement {
+function renderProjectCard(project: ProjectEntry, idx: number): HTMLElement {
   const initialImg = getActiveImage(project, locale, theme);
 
   const coverImg = h("img", {
@@ -153,7 +153,7 @@ function renderProjectCard(project: ProjectEntry, idx: number, compact: boolean)
     height: initialImg.height,
     alt: initialImg.alt[locale],
     loading: "eager",
-    fetchpriority: idx === 0 && !compact ? "high" : undefined,
+    fetchpriority: idx === 0 ? "high" : undefined,
     decoding: "sync",
   });
 
@@ -204,7 +204,7 @@ function renderProjectCard(project: ProjectEntry, idx: number, compact: boolean)
 
   return h(
     "article",
-    { class: compact ? "catalog-card" : idx % 2 === 1 ? "project-card project-card-alt" : "project-card" },
+    { class: "project-card" },
     mediaBtn,
     h(
       "div",
@@ -295,15 +295,18 @@ function render(): void {
   });
 
   const makeNavLink = (getLabel: () => string, sectionId: string): HTMLElement => {
-    const link = bindText(h("a", { href: `/#${sectionId}`, class: "nav-link" }), getLabel);
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      go("home", sectionId);
-    });
+    const link = bindText(h("button", { type: "button", class: "nav-link" }), getLabel);
+    link.addEventListener("click", () => go("home", sectionId));
     return link;
   };
 
-  const skipLink = bindText(h("a", { href: "#main", class: "skip-link" }), () => MESSAGES[locale].skipToContent);
+  const skipLink = bindText(h("button", { type: "button", class: "skip-link" }), () => MESSAGES[locale].skipToContent);
+  skipLink.addEventListener("click", () => {
+    const main = document.getElementById("main");
+    if (!main) return;
+    main.focus();
+    main.scrollIntoView({ block: "start" });
+  });
 
   const header = h(
     "header",
@@ -341,20 +344,20 @@ function render(): void {
 
     const catalogMain = h(
       "main",
-      { id: "main", class: "container" },
+      { id: "main", class: "container", tabindex: "-1" },
       h(
         "section",
-        { style: "padding: 44px 0 18px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start;" },
+        { class: "catalog-head" },
         backBtn,
-        bindText(h("h1", { class: "hero-title", style: "font-size: clamp(2rem, 4vw, 3rem);" }), () => MESSAGES[locale].catalogTitle)
+        bindText(h("h1", { class: "hero-title catalog-title" }), () => MESSAGES[locale].catalogTitle)
       ),
       h(
         "section",
-        { class: "section", style: "padding-top: 28px;" },
+        { class: "catalog-grid-section" },
         h(
           "div",
-          { class: "catalog-grid" },
-          ...PROJECTS.map((project, idx) => renderProjectCard(project, idx, true))
+          { class: "projects-grid" },
+          ...PROJECTS.map((project, idx) => renderProjectCard(project, idx))
         )
       )
     );
@@ -382,25 +385,23 @@ function render(): void {
         () => MESSAGES[locale].heroPrimaryCta
       ),
       (() => {
-        const workBtn = bindText(h("a", { href: "/#work", class: "btn" }), () => MESSAGES[locale].heroSecondaryCta);
-        workBtn.addEventListener("click", (event) => {
-          event.preventDefault();
-          go("home", "work");
-        });
+        const workBtn = bindText(h("button", { type: "button", class: "btn" }), () => MESSAGES[locale].heroSecondaryCta);
+        workBtn.addEventListener("click", () => go("home", "work"));
         return workBtn;
       })()
     )
   );
 
-  const catalogBtn = bindText(h("button", { type: "button", class: "btn" }), () => `${MESSAGES[locale].openCatalogBtn} →`);
-  catalogBtn.addEventListener("click", () => go("catalog"));
+  // Catalog CTA stays commented out until there are more projects than the home grid shows.
+  // const catalogBtn = bindText(h("button", { type: "button", class: "btn" }), () => `${MESSAGES[locale].openCatalogBtn} →`);
+  // catalogBtn.addEventListener("click", () => go("catalog"));
 
   const workSection = h(
     "section",
     { id: "work", class: "section" },
     h("div", { class: "section-head" }, bindText(h("h2", { class: "section-title" }), () => MESSAGES[locale].workTitle)),
-    h("div", { class: "projects-stack" }, ...PROJECTS.map((p, i) => renderProjectCard(p, i, false))),
-    h("div", { style: "margin-top: 20px;" }, catalogBtn)
+    h("div", { class: "projects-grid" }, ...PROJECTS.map((p, i) => renderProjectCard(p, i))),
+    // h("div", { class: "work-more" }, catalogBtn)
   );
 
   const stackCards = MESSAGES.en.stackGroups.map((_, idx) => {
@@ -460,7 +461,7 @@ function render(): void {
       { class: "contact-panel" },
       h(
         "div",
-        { style: "display: flex; flex-direction: column; gap: 12px;" },
+        { class: "contact-copy" },
         bindText(h("h2", { class: "section-title" }), () => MESSAGES[locale].contactTitle),
         bindText(h("p", { class: "section-sub" }), () => MESSAGES[locale].contactText)
       ),
@@ -494,14 +495,13 @@ function render(): void {
     header,
     h(
       "main",
-      { id: "main", class: "container" },
+      { id: "main", class: "container", tabindex: "-1" },
       hero,
-      h(
-        "div",
-        { class: "home-columns" },
-        h("div", { class: "home-primary" }, workSection),
-        h("div", { class: "home-side" }, stackSection, servicesSection, processSection, contactSection)
-      )
+      workSection,
+      stackSection,
+      servicesSection,
+      processSection,
+      contactSection
     ),
     footer,
     gallery.element

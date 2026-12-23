@@ -27,7 +27,7 @@ export function createGallery(getLocale: () => Locale, getMessages: () => Messag
     h(
       "div",
       { class: "lightbox-bar" },
-      h("div", { style: "display: flex; align-items: center; gap: 12px; min-width: 0;" }, counter, caption),
+      h("div", { class: "lightbox-caption" }, counter, caption),
       h("div", { class: "lightbox-actions" }, prevBtn, nextBtn, closeBtn)
     )
   );
