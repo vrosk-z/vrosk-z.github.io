@@ -1,22 +1,48 @@
-import nometaEnDark from "../assets/nometa-en-dark.webp";
-import nometaEnLight from "../assets/nometa-en-light.webp";
-import nometaRuDark from "../assets/nometa-ru-dark.webp";
-import nometaRuLight from "../assets/nometa-ru-light.webp";
+import { COLOR_THEMES, type ColorTheme } from "./theme";
 
-import argumentEnDark from "../assets/argument-en-dark.webp";
-import argumentEnLight from "../assets/argument-en-light.webp";
-import argumentRuDark from "../assets/argument-ru-dark.webp";
-import argumentRuLight from "../assets/argument-ru-light.webp";
+import nometaEnBlueDark from "../../docs/media/previews/nometa-en-dark.webp";
+import nometaEnBlueLight from "../../docs/media/previews/nometa-en-light.webp";
+import nometaRuBlueDark from "../../docs/media/previews/nometa-ru-dark.webp";
+import nometaRuBlueLight from "../../docs/media/previews/nometa-ru-light.webp";
+import nometaEnOrangeDark from "../../docs/media/previews/nometa-en-orange-dark.webp";
+import nometaEnOrangeLight from "../../docs/media/previews/nometa-en-orange-light.webp";
+import nometaRuOrangeDark from "../../docs/media/previews/nometa-ru-orange-dark.webp";
+import nometaRuOrangeLight from "../../docs/media/previews/nometa-ru-orange-light.webp";
+import nometaEnGreenDark from "../../docs/media/previews/nometa-en-green-dark.webp";
+import nometaEnGreenLight from "../../docs/media/previews/nometa-en-green-light.webp";
+import nometaRuGreenDark from "../../docs/media/previews/nometa-ru-green-dark.webp";
+import nometaRuGreenLight from "../../docs/media/previews/nometa-ru-green-light.webp";
 
-import avitoPlainDark from "../assets/avito-plain-dark.webp";
-import avitoPlainLight from "../assets/avito-plain-light.webp";
-import avitoJsonDark from "../assets/avito-json-dark.webp";
-import avitoJsonLight from "../assets/avito-json-light.webp";
+import argumentEnDark from "../../docs/media/previews/argument-en-dark.webp";
+import argumentEnLight from "../../docs/media/previews/argument-en-light.webp";
+import argumentRuDark from "../../docs/media/previews/argument-ru-dark.webp";
+import argumentRuLight from "../../docs/media/previews/argument-ru-light.webp";
 
-import lolzBotEnDark from "../assets/lolz-bot-en-dark.webp";
-import lolzBotEnLight from "../assets/lolz-bot-en-light.webp";
-import lolzBotRuDark from "../assets/lolz-bot-ru-dark.webp";
-import lolzBotRuLight from "../assets/lolz-bot-ru-light.webp";
+import avitoPlainBlueDark from "../../docs/media/previews/avito-plain-dark.webp";
+import avitoPlainBlueLight from "../../docs/media/previews/avito-plain-light.webp";
+import avitoPlainOrangeDark from "../../docs/media/previews/avito-plain-orange-dark.webp";
+import avitoPlainOrangeLight from "../../docs/media/previews/avito-plain-orange-light.webp";
+import avitoPlainGreenDark from "../../docs/media/previews/avito-plain-green-dark.webp";
+import avitoPlainGreenLight from "../../docs/media/previews/avito-plain-green-light.webp";
+import avitoJsonBlueDark from "../../docs/media/previews/avito-json-dark.webp";
+import avitoJsonBlueLight from "../../docs/media/previews/avito-json-light.webp";
+import avitoJsonOrangeDark from "../../docs/media/previews/avito-json-orange-dark.webp";
+import avitoJsonOrangeLight from "../../docs/media/previews/avito-json-orange-light.webp";
+import avitoJsonGreenDark from "../../docs/media/previews/avito-json-green-dark.webp";
+import avitoJsonGreenLight from "../../docs/media/previews/avito-json-green-light.webp";
+
+import lolzBotEnBlueDark from "../../docs/media/previews/lolz-bot-en-dark.webp";
+import lolzBotEnBlueLight from "../../docs/media/previews/lolz-bot-en-light.webp";
+import lolzBotRuBlueDark from "../../docs/media/previews/lolz-bot-ru-dark.webp";
+import lolzBotRuBlueLight from "../../docs/media/previews/lolz-bot-ru-light.webp";
+import lolzBotEnOrangeDark from "../../docs/media/previews/lolz-bot-en-orange-dark.webp";
+import lolzBotEnOrangeLight from "../../docs/media/previews/lolz-bot-en-orange-light.webp";
+import lolzBotRuOrangeDark from "../../docs/media/previews/lolz-bot-ru-orange-dark.webp";
+import lolzBotRuOrangeLight from "../../docs/media/previews/lolz-bot-ru-orange-light.webp";
+import lolzBotEnGreenDark from "../../docs/media/previews/lolz-bot-en-green-dark.webp";
+import lolzBotEnGreenLight from "../../docs/media/previews/lolz-bot-en-green-light.webp";
+import lolzBotRuGreenDark from "../../docs/media/previews/lolz-bot-ru-green-dark.webp";
+import lolzBotRuGreenLight from "../../docs/media/previews/lolz-bot-ru-green-light.webp";
 
 export type Locale = "en" | "ru";
 export type ThemeMode = "dark" | "light";
@@ -48,6 +74,16 @@ export interface ProjectImage {
 
 export type ThemeMediaMatrix = Record<Locale, Record<ThemeMode, ProjectImage>>;
 
+export interface ColorMediaMatrix {
+  readonly blue: ThemeMediaMatrix;
+  readonly orange?: ThemeMediaMatrix;
+  readonly green?: ThemeMediaMatrix;
+}
+
+export type ColorExtraSlides = Partial<
+  Record<ColorTheme, Record<ThemeMode, readonly ProjectImage[]>>
+>;
+
 export interface ProjectEntry {
   readonly id: string;
   readonly index: string;
@@ -59,41 +95,174 @@ export interface ProjectEntry {
   readonly stack: readonly string[];
   readonly liveUrl: string | null;
   readonly repoUrl: string | null;
-  readonly media: ThemeMediaMatrix;
-  readonly extraSlides?: Record<ThemeMode, readonly ProjectImage[]>;
+  readonly media: ColorMediaMatrix;
+  readonly extraSlides?: ColorExtraSlides;
 }
 
-export function getActiveImage(project: ProjectEntry, locale: Locale, theme: ThemeMode): ProjectImage {
-  return project.media[locale][theme];
+export function withColorThemeHash(url: string, color: ColorTheme): string {
+  if (url.includes("#")) return url;
+  const withPath = /^[a-z]+:\/\/[^/]+$/i.test(url) ? `${url}/` : url;
+  return `${withPath}#${color}`;
+}
+
+export function getColorMedia(project: ProjectEntry, color: ColorTheme): ThemeMediaMatrix {
+  return project.media[color] ?? project.media.blue;
+}
+
+export function getColorExtraSlides(
+  project: ProjectEntry,
+  color: ColorTheme
+): Record<ThemeMode, readonly ProjectImage[]> | undefined {
+  return project.extraSlides?.[color] ?? project.extraSlides?.blue;
+}
+
+export function getActiveImage(
+  project: ProjectEntry,
+  locale: Locale,
+  theme: ThemeMode,
+  color: ColorTheme
+): ProjectImage {
+  return getColorMedia(project, color)[locale][theme];
 }
 
 export function getAllProjectImages(
   project: ProjectEntry,
   activeLocale: Locale,
-  activeTheme: ThemeMode
+  activeTheme: ThemeMode,
+  activeColor: ColorTheme
 ): readonly ProjectImage[] {
-  if (project.extraSlides) {
-    const otherTheme: ThemeMode = activeTheme === "dark" ? "light" : "dark";
-    return [
-      project.media[activeLocale][activeTheme],
-      ...project.extraSlides[activeTheme],
-      project.media[activeLocale][otherTheme],
-      ...project.extraSlides[otherTheme],
-    ];
-  }
-  const ordered: ProjectImage[] = [project.media[activeLocale][activeTheme]];
+  const ordered: ProjectImage[] = [];
+  const seen = new Set<string>();
+  const push = (image: ProjectImage): void => {
+    if (seen.has(image.src)) {
+      return;
+    }
+    seen.add(image.src);
+    ordered.push(image);
+  };
+  const colors: readonly ColorTheme[] = [
+    activeColor,
+    ...COLOR_THEMES.filter((color) => color !== activeColor),
+  ];
   const locales: readonly Locale[] = activeLocale === "en" ? ["en", "ru"] : ["ru", "en"];
   const themes: readonly ThemeMode[] = activeTheme === "dark" ? ["dark", "light"] : ["light", "dark"];
-  for (const loc of locales) {
-    for (const mode of themes) {
-      if (loc === activeLocale && mode === activeTheme) {
-        continue;
+  for (const color of colors) {
+    const media = getColorMedia(project, color);
+    const slides = getColorExtraSlides(project, color);
+    for (const loc of locales) {
+      for (const mode of themes) {
+        push(media[loc][mode]);
+        if (slides) {
+          for (const slide of slides[mode]) {
+            push(slide);
+          }
+        }
       }
-      ordered.push(project.media[loc][mode]);
     }
   }
   return ordered;
 }
+
+const MODE_TEXT: Record<ThemeMode, Record<Locale, string>> = {
+  dark: { en: "Dark mode", ru: "тёмная тема" },
+  light: { en: "Light mode", ru: "светлая тема" },
+};
+
+const COLOR_TEXT: Record<ColorTheme, Record<Locale, string>> = {
+  orange: { en: "Orange theme", ru: "оранжевая тема" },
+  blue: { en: "Blue theme", ru: "синяя тема" },
+  green: { en: "Green theme", ru: "зелёная тема" },
+};
+
+function colorSuffix(color: ColorTheme): Record<Locale, string> {
+  if (color === "blue") {
+    return { en: "", ru: "" };
+  }
+  return { en: `, ${COLOR_TEXT[color].en}`, ru: `, ${COLOR_TEXT[color].ru}` };
+}
+
+function makeImage(src: string, alt: Record<Locale, string>): ProjectImage {
+  return { src, width: 1280, height: 800, alt };
+}
+
+function webImage(
+  src: string,
+  title: Record<Locale, string>,
+  locale: Locale,
+  mode: ThemeMode,
+  color: ColorTheme
+): ProjectImage {
+  const suffix = colorSuffix(color);
+  const localeTag = locale.toUpperCase();
+  return makeImage(src, {
+    en: `${title.en} (${localeTag}, ${MODE_TEXT[mode].en}${suffix.en})`,
+    ru: `${title.ru} (${localeTag}, ${MODE_TEXT[mode].ru}${suffix.ru})`,
+  });
+}
+
+interface WebPreviewFiles {
+  readonly enDark: string;
+  readonly enLight: string;
+  readonly ruDark: string;
+  readonly ruLight: string;
+}
+
+function webMediaMatrix(
+  files: WebPreviewFiles,
+  title: Record<Locale, string>,
+  color: ColorTheme
+): ThemeMediaMatrix {
+  return {
+    en: {
+      dark: webImage(files.enDark, title, "en", "dark", color),
+      light: webImage(files.enLight, title, "en", "light", color),
+    },
+    ru: {
+      dark: webImage(files.ruDark, title, "ru", "dark", color),
+      light: webImage(files.ruLight, title, "ru", "light", color),
+    },
+  };
+}
+
+function cliImage(
+  src: string,
+  label: Record<Locale, string>,
+  mode: ThemeMode,
+  color: ColorTheme
+): ProjectImage {
+  const suffix = colorSuffix(color);
+  return makeImage(src, {
+    en: `${label.en} (${MODE_TEXT[mode].en}${suffix.en})`,
+    ru: `${label.ru} (${MODE_TEXT[mode].ru}${suffix.ru})`,
+  });
+}
+
+interface CliPreviewFiles {
+  readonly dark: string;
+  readonly light: string;
+}
+
+function cliMediaMatrix(
+  files: CliPreviewFiles,
+  label: Record<Locale, string>,
+  color: ColorTheme
+): ThemeMediaMatrix {
+  const dark = cliImage(files.dark, label, "dark", color);
+  const light = cliImage(files.light, label, "light", color);
+  return { en: { dark, light }, ru: { dark, light } };
+}
+
+const NOMETA_PREVIEW_TITLE: Record<Locale, string> = { en: "NoMeta", ru: "NoMeta" };
+const ARGUMENT_PREVIEW_TITLE: Record<Locale, string> = { en: "Argument Law", ru: "Аргумент" };
+const LOLZ_BOT_PREVIEW_TITLE: Record<Locale, string> = { en: "lolz-bot-rs", ru: "lolz-bot-rs" };
+const AVITO_PLAIN_LABEL: Record<Locale, string> = {
+  en: "avito-search-cli --plain output",
+  ru: "Вывод avito-search-cli --plain",
+};
+const AVITO_JSON_LABEL: Record<Locale, string> = {
+  en: "avito-search-cli --json output",
+  ru: "Вывод avito-search-cli --json",
+};
 
 export const PROJECTS: readonly ProjectEntry[] = [
   {
@@ -114,37 +283,39 @@ export const PROJECTS: readonly ProjectEntry[] = [
       ru: "Просмотр, редактирование и очистка метаданных JPEG, PNG, WebP, PDF и DOCX целиком в браузере через Web Workers. Файлы не загружаются на сервер, GPS показан на офлайн-карте, очистка подтверждается квитанцией «до\u00a0/\u00a0после».",
     },
     stack: ["TypeScript", "Next.js", "React", "Web Workers", "Docker"],
-    liveUrl: "https://meta.xook.duckdns.org",
+    liveUrl: "https://meta.vrosk.duckdns.org",
     repoUrl: "https://github.com/vrosk-z/nometa",
     media: {
-      en: {
-        dark: {
-          src: nometaEnDark,
-          width: 1280,
-          height: 800,
-          alt: { en: "NoMeta (EN, Dark mode)", ru: "NoMeta (EN, тёмная тема)" },
+      blue: webMediaMatrix(
+        {
+          enDark: nometaEnBlueDark,
+          enLight: nometaEnBlueLight,
+          ruDark: nometaRuBlueDark,
+          ruLight: nometaRuBlueLight,
         },
-        light: {
-          src: nometaEnLight,
-          width: 1280,
-          height: 800,
-          alt: { en: "NoMeta (EN, Light mode)", ru: "NoMeta (EN, светлая тема)" },
+        NOMETA_PREVIEW_TITLE,
+        "blue"
+      ),
+      orange: webMediaMatrix(
+        {
+          enDark: nometaEnOrangeDark,
+          enLight: nometaEnOrangeLight,
+          ruDark: nometaRuOrangeDark,
+          ruLight: nometaRuOrangeLight,
         },
-      },
-      ru: {
-        dark: {
-          src: nometaRuDark,
-          width: 1280,
-          height: 800,
-          alt: { en: "NoMeta (RU, Dark mode)", ru: "NoMeta (RU, тёмная тема)" },
+        NOMETA_PREVIEW_TITLE,
+        "orange"
+      ),
+      green: webMediaMatrix(
+        {
+          enDark: nometaEnGreenDark,
+          enLight: nometaEnGreenLight,
+          ruDark: nometaRuGreenDark,
+          ruLight: nometaRuGreenLight,
         },
-        light: {
-          src: nometaRuLight,
-          width: 1280,
-          height: 800,
-          alt: { en: "NoMeta (RU, Light mode)", ru: "NoMeta (RU, светлая тема)" },
-        },
-      },
+        NOMETA_PREVIEW_TITLE,
+        "green"
+      ),
     },
   },
   {
@@ -165,37 +336,19 @@ export const PROJECTS: readonly ProjectEntry[] = [
       ru: "Многостраничный SSR-сайт вымышленной юридической компании: каталог услуг, прайс-лист по направлениям, карточки юристов, FAQ, формы заявок с валидацией и личный кабинет.",
     },
     stack: ["TypeScript", "Bun", "Hono", "SQLite", "Zod", "SSR"],
-    liveUrl: "https://law.xook.duckdns.org",
+    liveUrl: "https://law.vrosk.duckdns.org",
     repoUrl: "https://github.com/vrosk-z/argument-law-demo",
     media: {
-      en: {
-        dark: {
-          src: argumentEnDark,
-          width: 1280,
-          height: 800,
-          alt: { en: "Argument Law (EN, Dark mode)", ru: "Аргумент (EN, тёмная тема)" },
+      blue: webMediaMatrix(
+        {
+          enDark: argumentEnDark,
+          enLight: argumentEnLight,
+          ruDark: argumentRuDark,
+          ruLight: argumentRuLight,
         },
-        light: {
-          src: argumentEnLight,
-          width: 1280,
-          height: 800,
-          alt: { en: "Argument Law (EN, Light mode)", ru: "Аргумент (EN, светлая тема)" },
-        },
-      },
-      ru: {
-        dark: {
-          src: argumentRuDark,
-          width: 1280,
-          height: 800,
-          alt: { en: "Argument Law (RU, Dark mode)", ru: "Аргумент (RU, тёмная тема)" },
-        },
-        light: {
-          src: argumentRuLight,
-          width: 1280,
-          height: 800,
-          alt: { en: "Argument Law (RU, Light mode)", ru: "Аргумент (RU, светлая тема)" },
-        },
-      },
+        ARGUMENT_PREVIEW_TITLE,
+        "blue"
+      ),
     },
   },
   {
@@ -219,70 +372,35 @@ export const PROJECTS: readonly ProjectEntry[] = [
     liveUrl: null,
     repoUrl: "https://github.com/vrosk-z/avito-search-cli",
     media: {
-      en: {
-        dark: {
-          src: avitoPlainDark,
-          width: 1280,
-          height: 800,
-          alt: {
-            en: "avito-search-cli --plain output (Dark mode)",
-            ru: "Вывод avito-search-cli --plain (тёмная тема)",
-          },
-        },
-        light: {
-          src: avitoPlainLight,
-          width: 1280,
-          height: 800,
-          alt: {
-            en: "avito-search-cli --plain output (Light mode)",
-            ru: "Вывод avito-search-cli --plain (светлая тема)",
-          },
-        },
-      },
-      ru: {
-        dark: {
-          src: avitoPlainDark,
-          width: 1280,
-          height: 800,
-          alt: {
-            en: "avito-search-cli --plain output (Dark mode)",
-            ru: "Вывод avito-search-cli --plain (тёмная тема)",
-          },
-        },
-        light: {
-          src: avitoPlainLight,
-          width: 1280,
-          height: 800,
-          alt: {
-            en: "avito-search-cli --plain output (Light mode)",
-            ru: "Вывод avito-search-cli --plain (светлая тема)",
-          },
-        },
-      },
+      blue: cliMediaMatrix(
+        { dark: avitoPlainBlueDark, light: avitoPlainBlueLight },
+        AVITO_PLAIN_LABEL,
+        "blue"
+      ),
+      orange: cliMediaMatrix(
+        { dark: avitoPlainOrangeDark, light: avitoPlainOrangeLight },
+        AVITO_PLAIN_LABEL,
+        "orange"
+      ),
+      green: cliMediaMatrix(
+        { dark: avitoPlainGreenDark, light: avitoPlainGreenLight },
+        AVITO_PLAIN_LABEL,
+        "green"
+      ),
     },
     extraSlides: {
-      dark: [
-        {
-          src: avitoJsonDark,
-          width: 1280,
-          height: 800,
-          alt: {
-            en: "avito-search-cli --json output (Dark mode)",
-            ru: "Вывод avito-search-cli --json (тёмная тема)",
-          },
-        },
-      ],
-      light: [
-        {
-          src: avitoJsonLight,
-          width: 1280,
-          height: 800,
-          alt: {
-            en: "avito-search-cli --json output (Light mode)",
-            ru: "Вывод avito-search-cli --json (светлая тема)",
-          },
-        },
-      ],
+      blue: {
+        dark: [cliImage(avitoJsonBlueDark, AVITO_JSON_LABEL, "dark", "blue")],
+        light: [cliImage(avitoJsonBlueLight, AVITO_JSON_LABEL, "light", "blue")],
+      },
+      orange: {
+        dark: [cliImage(avitoJsonOrangeDark, AVITO_JSON_LABEL, "dark", "orange")],
+        light: [cliImage(avitoJsonOrangeLight, AVITO_JSON_LABEL, "light", "orange")],
+      },
+      green: {
+        dark: [cliImage(avitoJsonGreenDark, AVITO_JSON_LABEL, "dark", "green")],
+        light: [cliImage(avitoJsonGreenLight, AVITO_JSON_LABEL, "light", "green")],
+      },
     },
   },
   {
@@ -306,34 +424,36 @@ export const PROJECTS: readonly ProjectEntry[] = [
     liveUrl: null,
     repoUrl: "https://github.com/vrosk-z/lolz-bot-rs",
     media: {
-      en: {
-        dark: {
-          src: lolzBotEnDark,
-          width: 1280,
-          height: 800,
-          alt: { en: "lolz-bot-rs (EN, Dark mode)", ru: "lolz-bot-rs (EN, тёмная тема)" },
+      blue: webMediaMatrix(
+        {
+          enDark: lolzBotEnBlueDark,
+          enLight: lolzBotEnBlueLight,
+          ruDark: lolzBotRuBlueDark,
+          ruLight: lolzBotRuBlueLight,
         },
-        light: {
-          src: lolzBotEnLight,
-          width: 1280,
-          height: 800,
-          alt: { en: "lolz-bot-rs (EN, Light mode)", ru: "lolz-bot-rs (EN, светлая тема)" },
+        LOLZ_BOT_PREVIEW_TITLE,
+        "blue"
+      ),
+      orange: webMediaMatrix(
+        {
+          enDark: lolzBotEnOrangeDark,
+          enLight: lolzBotEnOrangeLight,
+          ruDark: lolzBotRuOrangeDark,
+          ruLight: lolzBotRuOrangeLight,
         },
-      },
-      ru: {
-        dark: {
-          src: lolzBotRuDark,
-          width: 1280,
-          height: 800,
-          alt: { en: "lolz-bot-rs (RU, Dark mode)", ru: "lolz-bot-rs (RU, тёмная тема)" },
+        LOLZ_BOT_PREVIEW_TITLE,
+        "orange"
+      ),
+      green: webMediaMatrix(
+        {
+          enDark: lolzBotEnGreenDark,
+          enLight: lolzBotEnGreenLight,
+          ruDark: lolzBotRuGreenDark,
+          ruLight: lolzBotRuGreenLight,
         },
-        light: {
-          src: lolzBotRuLight,
-          width: 1280,
-          height: 800,
-          alt: { en: "lolz-bot-rs (RU, Light mode)", ru: "lolz-bot-rs (RU, светлая тема)" },
-        },
-      },
+        LOLZ_BOT_PREVIEW_TITLE,
+        "green"
+      ),
     },
   },
 ];

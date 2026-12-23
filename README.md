@@ -17,7 +17,7 @@ Live site: [vrosk-z.github.io](https://vrosk-z.github.io/)
 
 ## Features
 
-- i18n `ru/en`, light/dark modes, three color themes (`orange`, `blue`, `green`; default set by `DEFAULT_COLOR_THEME` in `src/config/theme.ts`); shareable `/#orange`, `/#blue`, `/#green` links apply the theme and redirect to a clean URL
+- i18n `ru/en`, light/dark modes, three color themes (`orange`, `blue`, `green`; default `blue` set by `DEFAULT_COLOR_THEME` in `src/config/theme.ts`); shareable `/#orange`, `/#blue`, `/#green` links apply the theme and redirect to a clean URL
 - Keyboard-accessible screenshot lightbox
 - `/catalog/` view (single column on mobile, two columns on desktop)
 - Local `.woff2` fonts (`Golos Text`, `Spectral`, `JetBrains Mono`; no external font or CDN requests)
@@ -26,8 +26,8 @@ Live site: [vrosk-z.github.io](https://vrosk-z.github.io/)
 
 | Project | Live demo | Repository | Stack |
 | --- | --- | --- | --- |
-| NoMeta by vrosk | [meta.xook.duckdns.org](https://meta.xook.duckdns.org) | [nometa](https://github.com/vrosk-z/nometa) | TypeScript, Next.js, React, Web Workers, Zod, Docker |
-| Argument Law | [law.xook.duckdns.org](https://law.xook.duckdns.org) | [argument-law-demo](https://github.com/vrosk-z/argument-law-demo) | TypeScript, Bun, Hono, SQLite, Zod, SSR |
+| NoMeta by vrosk | [meta.vrosk.duckdns.org](https://meta.vrosk.duckdns.org) | [nometa](https://github.com/vrosk-z/nometa) | TypeScript, Next.js, React, Web Workers, Zod, Docker |
+| Argument Law | [law.vrosk.duckdns.org](https://law.vrosk.duckdns.org) | [argument-law-demo](https://github.com/vrosk-z/argument-law-demo) | TypeScript, Bun, Hono, SQLite, Zod, SSR |
 | avito-search-cli | CLI | [avito-search-cli](https://github.com/vrosk-z/avito-search-cli) | Python, Camoufox, Playwright, Pydantic, uv |
 | lolz-bot-rs | Telegram bot | [lolz-bot-rs](https://github.com/vrosk-z/lolz-bot-rs) | Rust, tokio, reqwest, frankenstein, SQLite, Podman |
 
@@ -37,15 +37,15 @@ All four projects are open-source and published under MIT.
 
 TypeScript, Bun, plain CSS custom properties (`Warm Atelier`), local fonts (`Golos Text`, `Spectral`, `JetBrains Mono`). Color themes `orange` (Fired Clay), `blue` (Graphite Blue), and `green` (Herbarium) swap only the color tokens; typography, radii, and spacing stay fixed. Contrast pairs for every theme and mode are checked in `tests/site.test.ts`.
 
-| Role | Dark (orange, default) | Light (orange, default) |
+| Role | Dark (blue, default) | Light (blue, default) |
 | --- | --- | --- |
-| Canvas (`--canvas`) | `#17130F` | `#F7F3EC` |
-| Surface (`--surface`) | `#211B16` | `#F1EAE2` |
-| Elevated (`--surface-elevated`) | `#2B221D` | `#FDFBF8` |
-| Primary ink (`--ink`) | `#F4EEE7` | `#1D1712` |
-| Secondary ink (`--ink-secondary`) | `#C5B8AB` | `#504135` |
-| Muted ink (`--ink-muted`) | `#A7988D` | `#685A4E` |
-| Accent (`--accent`) | `#E48854` | `#9D471B` |
+| Canvas (`--canvas`) | `#0E1114` | `#F2F3F5` |
+| Surface (`--surface`) | `#161A1F` | `#E9EBEF` |
+| Elevated (`--surface-elevated`) | `#1E2329` | `#FBFBFD` |
+| Primary ink (`--ink`) | `#F1F4F7` | `#14181D` |
+| Secondary ink (`--ink-secondary`) | `#B3BCC8` | `#464E59` |
+| Muted ink (`--ink-muted`) | `#909AA8` | `#525B67` |
+| Accent (`--accent`) | `#72A6D8` | `#1F4F78` |
 
 ## Run and checks
 

@@ -6,6 +6,7 @@ import {
   SITE,
   getActiveImage,
   getAllProjectImages,
+  withColorThemeHash,
   type Locale,
   type ProjectEntry,
   type ThemeMode,
@@ -20,7 +21,7 @@ import {
   saveLocale,
   saveTheme,
 } from "./i18n/messages";
-import { COLOR_THEMES, parseColorThemeHash, type ColorTheme } from "./config/theme";
+import { COLOR_THEMES, DEFAULT_COLOR_THEME, parseColorThemeHash, type ColorTheme } from "./config/theme";
 import { clear, h } from "./lib/dom";
 
 type PageRoute = "home" | "catalog";
@@ -151,7 +152,7 @@ function go(nextRoute: PageRoute, sectionId?: string): void {
 }
 
 function renderProjectCard(project: ProjectEntry, idx: number): HTMLElement {
-  const initialImg = getActiveImage(project, locale, theme);
+  const initialImg = getActiveImage(project, locale, theme, colorTheme);
 
   const coverImg = h("img", {
     src: initialImg.src,
@@ -164,7 +165,7 @@ function renderProjectCard(project: ProjectEntry, idx: number): HTMLElement {
   });
 
   bind(() => {
-    const next = getActiveImage(project, locale, theme);
+    const next = getActiveImage(project, locale, theme, colorTheme);
     if (coverImg.getAttribute("src") !== next.src) {
       coverImg.src = next.src;
     }
@@ -177,22 +178,26 @@ function renderProjectCard(project: ProjectEntry, idx: number): HTMLElement {
     () => `${MESSAGES[locale].openGallery}: ${project.title[locale]}`
   );
   mediaBtn.addEventListener("click", () =>
-    gallery.open(getAllProjectImages(project, locale, theme), 0)
+    gallery.open(getAllProjectImages(project, locale, theme, colorTheme), 0)
   );
 
   const kindMeta = bindText(h("span", {}), () => `${project.kind[locale]} · ${project.license}`);
   const titleEl = bindText(h("h3", { class: "project-title" }), () => project.title[locale]);
   const summaryEl = bindText(h("p", { class: "project-summary" }), () => project.summary[locale]);
 
-  const liveLink = project.liveUrl
-    ? bindText(
-        h("a", {
-          href: project.liveUrl,
-          target: "_blank",
-          rel: "noopener noreferrer",
-          class: "btn btn-primary btn-sm",
-        }),
-        () => MESSAGES[locale].liveDemoLink
+  const liveUrl = project.liveUrl;
+  const liveLink = liveUrl
+    ? bindAttr(
+        bindText(
+          h("a", {
+            target: "_blank",
+            rel: "noopener noreferrer",
+            class: "btn btn-primary btn-sm",
+          }),
+          () => MESSAGES[locale].liveDemoLink
+        ),
+        "href",
+        () => withColorThemeHash(liveUrl, colorTheme)
       )
     : null;
 
@@ -565,21 +570,13 @@ window.addEventListener("hashchange", () => {
 function preloadAllProjectMedia(): void {
   const run = () => {
     for (const project of PROJECTS) {
-      for (const loc of ["en", "ru"] as const) {
-        for (const mode of ["dark", "light"] as const) {
-          const urls = [
-            project.media[loc][mode].src,
-            ...(project.extraSlides?.[mode].map((slide) => slide.src) ?? []),
-          ];
-          for (const url of urls) {
-            if (preloaded.has(url)) continue;
-            const img = new Image();
-            img.decoding = "async";
-            img.src = url;
-            preloaded.set(url, img);
-            void img.decode().catch(() => {});
-          }
-        }
+      for (const image of getAllProjectImages(project, "en", "dark", DEFAULT_COLOR_THEME)) {
+        if (preloaded.has(image.src)) continue;
+        const img = new Image();
+        img.decoding = "async";
+        img.src = image.src;
+        preloaded.set(image.src, img);
+        void img.decode().catch(() => {});
       }
     }
   };
@@ -591,6 +588,7 @@ function preloadAllProjectMedia(): void {
 }
 
 document.documentElement.dataset.theme = theme;
+document.documentElement.dataset.color = colorTheme;
 render();
 window.requestAnimationFrame(() => {
   document.body.classList.add("theme-ready");
