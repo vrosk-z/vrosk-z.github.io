@@ -17,6 +17,14 @@ import argumentEnDark from "../../docs/media/previews/argument-en-dark.webp";
 import argumentEnLight from "../../docs/media/previews/argument-en-light.webp";
 import argumentRuDark from "../../docs/media/previews/argument-ru-dark.webp";
 import argumentRuLight from "../../docs/media/previews/argument-ru-light.webp";
+import argumentEnOrangeDark from "../../docs/media/previews/argument-en-orange-dark.webp";
+import argumentEnOrangeLight from "../../docs/media/previews/argument-en-orange-light.webp";
+import argumentRuOrangeDark from "../../docs/media/previews/argument-ru-orange-dark.webp";
+import argumentRuOrangeLight from "../../docs/media/previews/argument-ru-orange-light.webp";
+import argumentEnGreenDark from "../../docs/media/previews/argument-en-green-dark.webp";
+import argumentEnGreenLight from "../../docs/media/previews/argument-en-green-light.webp";
+import argumentRuGreenDark from "../../docs/media/previews/argument-ru-green-dark.webp";
+import argumentRuGreenLight from "../../docs/media/previews/argument-ru-green-light.webp";
 
 import avitoPlainBlueDark from "../../docs/media/previews/avito-plain-dark.webp";
 import avitoPlainBlueLight from "../../docs/media/previews/avito-plain-light.webp";
@@ -348,6 +356,26 @@ export const PROJECTS: readonly ProjectEntry[] = [
         },
         ARGUMENT_PREVIEW_TITLE,
         "blue"
+      ),
+      orange: webMediaMatrix(
+        {
+          enDark: argumentEnOrangeDark,
+          enLight: argumentEnOrangeLight,
+          ruDark: argumentRuOrangeDark,
+          ruLight: argumentRuOrangeLight,
+        },
+        ARGUMENT_PREVIEW_TITLE,
+        "orange"
+      ),
+      green: webMediaMatrix(
+        {
+          enDark: argumentEnGreenDark,
+          enLight: argumentEnGreenLight,
+          ruDark: argumentRuGreenDark,
+          ruLight: argumentRuGreenLight,
+        },
+        ARGUMENT_PREVIEW_TITLE,
+        "green"
       ),
     },
   },

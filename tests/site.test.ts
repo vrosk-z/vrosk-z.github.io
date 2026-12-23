@@ -107,17 +107,28 @@ describe("color-aware project previews", () => {
     expect(fileName(getActiveImage(avito, "ru", "light", "green").src)).toBe(
       "avito-plain-green-light.webp"
     );
+
+    const argument = projectById("argument-law-demo");
+    expect(fileName(getActiveImage(argument, "en", "dark", "blue").src)).toBe(
+      "argument-en-dark.webp"
+    );
+    expect(fileName(getActiveImage(argument, "ru", "light", "orange").src)).toBe(
+      "argument-ru-orange-light.webp"
+    );
+    expect(fileName(getActiveImage(argument, "en", "light", "green").src)).toBe(
+      "argument-en-green-light.webp"
+    );
   });
 
-  test("falls back to base previews for projects without color variants", () => {
+  test("falls back to blue previews when a project lacks a color variant", () => {
     const argument = projectById("argument-law-demo");
     const blue = getActiveImage(argument, "en", "dark", "blue");
-    expect(fileName(blue.src)).toBe("argument-en-dark.webp");
+    const fallback: ProjectEntry = { ...argument, media: { blue: argument.media.blue } };
     for (const color of COLOR_THEMES) {
-      expect(getActiveImage(argument, "en", "dark", color).src).toBe(blue.src);
-      expect(getActiveImage(argument, "en", "dark", color).alt).toEqual(blue.alt);
+      expect(getActiveImage(fallback, "en", "dark", color).src).toBe(blue.src);
+      expect(getActiveImage(fallback, "en", "dark", color).alt).toEqual(blue.alt);
     }
-    expect(getAllProjectImages(argument, "en", "dark", "orange")).toHaveLength(4);
+    expect(getAllProjectImages(fallback, "en", "dark", "orange")).toHaveLength(4);
   });
 
   test("orders gallery images with the active color first and includes color slides", () => {
@@ -143,18 +154,19 @@ describe("color-aware project previews", () => {
     ]);
   });
 
-  test("covers all 40 preview files across project color variants", () => {
+  test("covers all 48 preview files across project color variants", () => {
     const files = new Set<string>();
     for (const project of PROJECTS) {
       for (const image of getAllProjectImages(project, "en", "dark", "blue")) {
         files.add(fileName(image.src));
       }
     }
-    expect(files.size).toBe(40);
+    expect(files.size).toBe(48);
     expect(files.has("nometa-en-orange-light.webp")).toBe(true);
     expect(files.has("lolz-bot-ru-green-dark.webp")).toBe(true);
     expect(files.has("avito-json-orange-light.webp")).toBe(true);
     expect(files.has("argument-ru-light.webp")).toBe(true);
+    expect(files.has("argument-ru-green-dark.webp")).toBe(true);
   });
 });
 
