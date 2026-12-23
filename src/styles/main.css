@@ -435,7 +435,7 @@ main {
   padding: 20px;
   border-radius: var(--radius-lg);
   background-color: var(--surface);
-  align-items: center;
+  align-items: stretch;
 }
 
 @media (max-width: 900px) {
@@ -456,6 +456,7 @@ main {
   background-color: var(--surface-muted);
   overflow: hidden;
   aspect-ratio: 16 / 10;
+  align-self: start;
   position: relative;
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -474,9 +475,13 @@ main {
 .project-body {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 14px;
   padding: 4px 6px 4px 0;
+}
+
+.project-card .tag-row {
+  margin-top: auto;
 }
 
 @media (max-width: 900px) {
