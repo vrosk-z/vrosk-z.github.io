@@ -1,5 +1,5 @@
 import type { Locale } from "../config/site";
-import { COLOR_THEMES, DEFAULT_COLOR_THEME, type ColorTheme } from "../config/theme";
+import { DEFAULT_COLOR_THEME, isColorTheme, type ColorTheme } from "../config/theme";
 
 export interface Messages {
   readonly docTitle: string;
@@ -272,10 +272,6 @@ export function saveTheme(mode: "dark" | "light"): void {
   } catch {
     // Ignore storage access errors.
   }
-}
-
-function isColorTheme(value: string): value is ColorTheme {
-  return (COLOR_THEMES as readonly string[]).includes(value);
 }
 
 export function detectColorTheme(): ColorTheme {

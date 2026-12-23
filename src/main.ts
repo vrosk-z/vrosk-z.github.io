@@ -20,7 +20,7 @@ import {
   saveLocale,
   saveTheme,
 } from "./i18n/messages";
-import { COLOR_THEMES, type ColorTheme } from "./config/theme";
+import { COLOR_THEMES, parseColorThemeHash, type ColorTheme } from "./config/theme";
 import { clear, h } from "./lib/dom";
 
 type PageRoute = "home" | "catalog";
@@ -49,7 +49,12 @@ function getRouteFromPath(pathname: string): PageRoute {
 
 let locale: Locale = detectLocale();
 let theme: ThemeMode = detectTheme();
-let colorTheme: ColorTheme = detectColorTheme();
+const initialHashColor = parseColorThemeHash(window.location.hash);
+let colorTheme: ColorTheme = initialHashColor ?? detectColorTheme();
+if (initialHashColor) {
+  saveColorTheme(initialHashColor);
+  window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+}
 let route: PageRoute = getRouteFromPath(window.location.pathname);
 let patches: Patch[] = [];
 const preloaded = new Map<string, HTMLImageElement>();
@@ -543,6 +548,17 @@ window.addEventListener("popstate", () => {
     route = next;
     render();
     window.scrollTo({ top: 0, behavior: "auto" });
+  }
+});
+
+window.addEventListener("hashchange", () => {
+  const hashColor = parseColorThemeHash(window.location.hash);
+  if (!hashColor) return;
+  saveColorTheme(hashColor);
+  window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+  if (colorTheme !== hashColor) {
+    colorTheme = hashColor;
+    applyPatches();
   }
 });
 

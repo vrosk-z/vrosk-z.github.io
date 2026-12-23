@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { COLOR_THEMES, DEFAULT_COLOR_THEME } from "../src/config/theme";
+import { COLOR_THEMES, DEFAULT_COLOR_THEME, parseColorThemeHash } from "../src/config/theme";
 import { resolveLocaleFromLanguages } from "../src/i18n/messages";
 import { COLOR_PALETTES, contrastRatio } from "../src/lib/contrast";
 
@@ -20,6 +20,14 @@ describe("color theme palettes contrast", () => {
 
   test("default color theme is part of the available themes", () => {
     expect(COLOR_THEMES).toContain(DEFAULT_COLOR_THEME);
+  });
+
+  test("parses shareable color theme hashes", () => {
+    expect(parseColorThemeHash("#orange")).toBe("orange");
+    expect(parseColorThemeHash("#blue")).toBe("blue");
+    expect(parseColorThemeHash("#GREEN")).toBe("green");
+    expect(parseColorThemeHash("#red")).toBeNull();
+    expect(parseColorThemeHash("")).toBeNull();
   });
 });
 

@@ -17,7 +17,7 @@ Live site: [vrosk-z.github.io](https://vrosk-z.github.io/)
 
 ## Features
 
-- i18n `ru/en`, light/dark modes, three color themes (`orange`, `blue`, `green`; default set by `DEFAULT_COLOR_THEME` in `src/config/theme.ts`)
+- i18n `ru/en`, light/dark modes, three color themes (`orange`, `blue`, `green`; default set by `DEFAULT_COLOR_THEME` in `src/config/theme.ts`); shareable `/#orange`, `/#blue`, `/#green` links apply the theme and redirect to a clean URL
 - Keyboard-accessible screenshot lightbox
 - `/catalog/` view (single column on mobile, two columns on desktop)
 - Local `.woff2` fonts (`Golos Text`, `Spectral`, `JetBrains Mono`; no external font or CDN requests)
