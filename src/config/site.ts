@@ -113,7 +113,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
       en: "Inspect, edit, and clean metadata in JPEG, PNG, WebP, PDF, and DOCX entirely inside the browser via Web Workers. Nothing leaves the device; GPS plots on an offline map with verified before/after receipts.",
       ru: "Просмотр, редактирование и очистка метаданных JPEG, PNG, WebP, PDF и DOCX целиком в браузере через Web Workers. Файлы не загружаются на сервер, GPS показан на офлайн-карте, очистка подтверждается квитанцией «до\u00a0/\u00a0после».",
     },
-    stack: ["TypeScript", "Next.js 16", "React 19", "Web Workers", "Docker"],
+    stack: ["TypeScript", "Next.js", "React", "Web Workers", "Docker"],
     liveUrl: "https://meta.xook.duckdns.org",
     repoUrl: "https://github.com/vrosk-z/nometa",
     media: {
@@ -215,7 +215,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
       en: "Stateless CLI parser for Avito search pages using Camoufox headless Firefox. Handles browser checks, deduplicates listings across pages, normalizes Russian prices, and outputs plain lines or JSON.",
       ru: "Консольный парсер выдачи Авито на базе Camoufox (headless Firefox). Проходит проверку браузера, убирает дубли между страницами, нормализует цены РФ и отдаёт вывод в plain или JSON.",
     },
-    stack: ["Python 3.14", "Camoufox", "uv", "CLI", "JSON"],
+    stack: ["Python", "Camoufox", "uv", "CLI", "JSON"],
     liveUrl: null,
     repoUrl: "https://github.com/vrosk-z/avito-search-cli",
     media: {
