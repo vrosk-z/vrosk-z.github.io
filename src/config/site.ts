@@ -344,7 +344,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
       ru: "Многостраничный SSR-сайт вымышленной юридической компании: каталог услуг, прайс-лист по направлениям, карточки юристов, FAQ, формы заявок с валидацией и личный кабинет.",
     },
     stack: ["TypeScript", "Bun", "Hono", "SQLite", "Zod", "SSR"],
-    liveUrl: "https://law.vrosk.duckdns.org",
+    liveUrl: "https://argument.vrosk.duckdns.org",
     repoUrl: "https://github.com/vrosk-z/argument-law-demo",
     media: {
       blue: webMediaMatrix(
