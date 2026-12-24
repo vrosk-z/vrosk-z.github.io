@@ -28,7 +28,7 @@ Screenshots use the default blue theme. Orange and green captures and per-color 
 
 | Project | Live demo | Repository | Stack |
 | --- | --- | --- | --- |
-| NoMeta by vrosk | [nometa.vrosk.duckdns.org](https://nometa.vrosk.duckdns.org/#blue) | [nometa](https://github.com/vrosk-z/nometa) | TypeScript, Next.js, React, Web Workers, Zod, Docker |
+| NoMeta | [nometa.vrosk.duckdns.org](https://nometa.vrosk.duckdns.org/#blue) | [nometa](https://github.com/vrosk-z/nometa) | TypeScript, Next.js, React, Web Workers, Zod, Docker |
 | Argument Law | [argument.vrosk.duckdns.org](https://argument.vrosk.duckdns.org/#blue) | [argument-law-demo](https://github.com/vrosk-z/argument-law-demo) | TypeScript, Bun, Hono, SQLite, Zod, SSR |
 | avito-search-cli | CLI | [avito-search-cli](https://github.com/vrosk-z/avito-search-cli) | Python, Camoufox, Playwright, Pydantic, uv |
 | lolz-bot-rs | Telegram bot | [lolz-bot-rs](https://github.com/vrosk-z/lolz-bot-rs) | Rust, tokio, reqwest, frankenstein, SQLite, Podman |

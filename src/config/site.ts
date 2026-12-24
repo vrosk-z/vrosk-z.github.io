@@ -278,8 +278,8 @@ export const PROJECTS: readonly ProjectEntry[] = [
     index: "01",
     category: "web",
     title: {
-      en: "NoMeta by vrosk",
-      ru: "NoMeta by vrosk",
+      en: "NoMeta",
+      ru: "NoMeta",
     },
     kind: {
       en: "Web app",
