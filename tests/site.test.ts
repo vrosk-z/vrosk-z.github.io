@@ -174,16 +174,16 @@ describe("live demo color hash links", () => {
   test("appends the active color hash to live demo URLs", () => {
     const nometa = projectById("nometa");
     const argument = projectById("argument-law-demo");
-    expect(nometa.liveUrl).toBe("https://meta.vrosk.duckdns.org");
+    expect(nometa.liveUrl).toBe("https://nometa.vrosk.duckdns.org");
     expect(argument.liveUrl).toBe("https://law.vrosk.duckdns.org");
     expect(withColorThemeHash(nometa.liveUrl ?? "", "blue")).toBe(
-      "https://meta.vrosk.duckdns.org/#blue"
+      "https://nometa.vrosk.duckdns.org/#blue"
     );
     expect(withColorThemeHash(nometa.liveUrl ?? "", "orange")).toBe(
-      "https://meta.vrosk.duckdns.org/#orange"
+      "https://nometa.vrosk.duckdns.org/#orange"
     );
     expect(withColorThemeHash(nometa.liveUrl ?? "", "green")).toBe(
-      "https://meta.vrosk.duckdns.org/#green"
+      "https://nometa.vrosk.duckdns.org/#green"
     );
     expect(withColorThemeHash(argument.liveUrl ?? "", "orange")).toBe(
       "https://law.vrosk.duckdns.org/#orange"

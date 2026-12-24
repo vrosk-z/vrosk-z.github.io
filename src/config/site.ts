@@ -291,7 +291,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
       ru: "Просмотр, редактирование и очистка метаданных JPEG, PNG, WebP, PDF и DOCX целиком в браузере через Web Workers. Файлы не загружаются на сервер, GPS показан на офлайн-карте, очистка подтверждается квитанцией «до\u00a0/\u00a0после».",
     },
     stack: ["TypeScript", "Next.js", "React", "Web Workers", "Docker"],
-    liveUrl: "https://meta.vrosk.duckdns.org",
+    liveUrl: "https://nometa.vrosk.duckdns.org",
     repoUrl: "https://github.com/vrosk-z/nometa",
     media: {
       blue: webMediaMatrix(
