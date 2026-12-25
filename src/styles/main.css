@@ -134,6 +134,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--canvas);
   accent-color: var(--accent);
+  -webkit-tap-highlight-color: var(--accent-soft);
 }
 
 ::selection {
@@ -341,6 +342,16 @@ body.theme-ready .site-header {
   transform: scale(1.3);
 }
 
+.theme-toggle:active .theme-dot,
+.color-cycle:hover .color-dot,
+.color-cycle:active .color-dot {
+  transform: scale(1.3);
+}
+
+.appearance-controls {
+  display: contents;
+}
+
 .color-cycle {
   display: none;
 }
@@ -348,6 +359,11 @@ body.theme-ready .site-header {
 @media (max-width: 720px) {
   .color-switch {
     display: none;
+  }
+
+  .appearance-controls {
+    display: inline-flex;
+    align-items: center;
   }
 
   .color-cycle {

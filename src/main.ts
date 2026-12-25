@@ -385,8 +385,7 @@ function render(): void {
         { class: "header-controls" },
         h("div", { class: "lang-toggle" }, enBtn, ruBtn),
         colorSwitch,
-        colorCycle,
-        themeBtn
+        h("div", { class: "appearance-controls" }, colorCycle, themeBtn)
       )
     )
   );
