@@ -115,6 +115,17 @@ function setColorTheme(next: ColorTheme): void {
   applyPatches();
 }
 
+function nextColorTheme(color: ColorTheme): ColorTheme {
+  switch (color) {
+    case "orange":
+      return "blue";
+    case "blue":
+      return "green";
+    case "green":
+      return "orange";
+  }
+}
+
 try {
   const themeMedia = window.matchMedia("(prefers-color-scheme: light)");
   themeMedia.addEventListener("change", (event) => {
@@ -292,6 +303,20 @@ function render(): void {
     () => MESSAGES[locale].colorTheme
   );
 
+  const colorCycle = bindAttr(
+    h(
+      "button",
+      { type: "button", class: "color-swatch color-cycle" },
+      h("span", { class: "color-dot", "aria-hidden": "true" })
+    ),
+    "data-color",
+    () => colorTheme
+  );
+  const nextColorLabel = (): string => colorLabel(nextColorTheme(colorTheme));
+  bindAttr(colorCycle, "aria-label", () => `${MESSAGES[locale].colorTheme}: ${nextColorLabel()}`);
+  bindAttr(colorCycle, "title", nextColorLabel);
+  colorCycle.addEventListener("click", () => setColorTheme(nextColorTheme(colorTheme)));
+
   const brandMark = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   brandMark.setAttribute("viewBox", "0 0 5 5");
   brandMark.setAttribute("width", "16");
@@ -360,6 +385,7 @@ function render(): void {
         { class: "header-controls" },
         h("div", { class: "lang-toggle" }, enBtn, ruBtn),
         colorSwitch,
+        colorCycle,
         themeBtn
       )
     )
