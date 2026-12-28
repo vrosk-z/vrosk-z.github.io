@@ -71,6 +71,30 @@ function requireThemeColorMeta(): HTMLMetaElement {
 
 const themeColorMeta = requireThemeColorMeta();
 
+function requireFaviconLink(): HTMLLinkElement {
+  const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+  if (!link) {
+    throw new Error("Missing favicon link");
+  }
+  return link;
+}
+
+const faviconLink = requireFaviconLink();
+let lastFaviconHref = "";
+
+function buildFaviconHref(bg: string, fg: string): string {
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">` +
+    `<rect width="32" height="32" rx="6" fill="${bg}"/>` +
+    `<rect x="6" y="6" width="4" height="8" fill="${fg}"/>` +
+    `<rect x="22" y="6" width="4" height="8" fill="${fg}"/>` +
+    `<rect x="10" y="14" width="4" height="8" fill="${fg}"/>` +
+    `<rect x="18" y="14" width="4" height="8" fill="${fg}"/>` +
+    `<rect x="14" y="22" width="4" height="4" fill="${fg}"/>` +
+    `</svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
 function getRouteFromPath(pathname: string): PageRoute {
   const normalized = pathname.replace(/\/+$/, "") || "/";
   return normalized === "/catalog" ? "catalog" : "home";
@@ -117,7 +141,15 @@ function applyPatches(): void {
   document.documentElement.lang = locale;
   document.documentElement.dataset.theme = theme;
   document.documentElement.dataset.color = colorTheme;
-  themeColorMeta.content = getComputedStyle(document.documentElement).getPropertyValue("--canvas").trim();
+  const styles = getComputedStyle(document.documentElement);
+  const canvas = styles.getPropertyValue("--canvas").trim();
+  const accent = styles.getPropertyValue("--accent").trim();
+  themeColorMeta.content = canvas;
+  const nextFaviconHref = buildFaviconHref(canvas, accent);
+  if (nextFaviconHref !== lastFaviconHref) {
+    lastFaviconHref = nextFaviconHref;
+    faviconLink.href = nextFaviconHref;
+  }
   for (const patch of patches) {
     patch();
   }
