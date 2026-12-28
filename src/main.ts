@@ -21,11 +21,39 @@ import {
   saveLocale,
   saveTheme,
 } from "./i18n/messages";
-import { COLOR_THEMES, DEFAULT_COLOR_THEME, parseColorThemeHash, type ColorTheme } from "./config/theme";
+import { DEFAULT_COLOR_THEME, parseColorThemeHash, type ColorTheme } from "./config/theme";
 import { clear, h } from "./lib/dom";
 
 type PageRoute = "home" | "catalog";
 type Patch = () => void;
+
+let activeVtId = 0;
+
+function runViewTransition(kind: "theme" | "lang", update: () => void): void {
+  if (prefersReducedMotion() || typeof document.startViewTransition !== "function") {
+    update();
+    return;
+  }
+
+  const root = document.documentElement;
+  const vtId = ++activeVtId;
+  root.dataset.vt = kind;
+  root.classList.add("is-vt");
+  const transition = document.startViewTransition(() => {
+    update();
+  });
+
+  void transition.finished
+    .catch(() => {
+      // Ignore skipped view transitions triggered by rapid clicks.
+    })
+    .finally(() => {
+      if (vtId === activeVtId) {
+        root.classList.remove("is-vt");
+        delete root.dataset.vt;
+      }
+    });
+}
 
 const appEl = document.getElementById("app");
 if (!appEl) {
@@ -95,24 +123,38 @@ function applyPatches(): void {
   }
 }
 
+function prefersReducedMotion(): boolean {
+  try {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    return false;
+  }
+}
+
 function setLocale(next: Locale): void {
   if (locale === next) return;
-  locale = next;
-  saveLocale(next);
-  applyPatches();
+  runViewTransition("lang", () => {
+    locale = next;
+    saveLocale(next);
+    applyPatches();
+  });
 }
 
 function toggleTheme(): void {
-  theme = theme === "dark" ? "light" : "dark";
-  saveTheme(theme);
-  applyPatches();
+  runViewTransition("theme", () => {
+    theme = theme === "dark" ? "light" : "dark";
+    saveTheme(theme);
+    applyPatches();
+  });
 }
 
 function setColorTheme(next: ColorTheme): void {
   if (colorTheme === next) return;
-  colorTheme = next;
-  saveColorTheme(next);
-  applyPatches();
+  runViewTransition("theme", () => {
+    colorTheme = next;
+    saveColorTheme(next);
+    applyPatches();
+  });
 }
 
 function nextColorTheme(color: ColorTheme): ColorTheme {
@@ -244,18 +286,17 @@ function render(): void {
   patches = [];
   clear(mountEl);
 
-  const enBtn = bindAttr(
-    h("button", { type: "button", class: "lang-btn" }, "EN"),
-    "aria-pressed",
-    () => (locale === "en" ? "true" : "false")
+  const nextLocale = (): Locale => (locale === "en" ? "ru" : "en");
+  const nextLocaleLabel = (): string =>
+    nextLocale() === "ru" ? MESSAGES[locale].langRu : MESSAGES[locale].langEn;
+  const langCode = bindText(h("span", { class: "lang-code" }), () => locale.toUpperCase());
+  const langBtn = bindAttr(
+    h("button", { type: "button", class: "color-swatch lang-toggle" }, langCode),
+    "aria-label",
+    () => `${MESSAGES[locale].langSwitch}: ${nextLocaleLabel()}`
   );
-  const ruBtn = bindAttr(
-    h("button", { type: "button", class: "lang-btn" }, "RU"),
-    "aria-pressed",
-    () => (locale === "ru" ? "true" : "false")
-  );
-  enBtn.addEventListener("click", () => setLocale("en"));
-  ruBtn.addEventListener("click", () => setLocale("ru"));
+  bindAttr(langBtn, "title", nextLocaleLabel);
+  langBtn.addEventListener("click", () => setLocale(nextLocale()));
 
   const themeActionLabel = (): string => (theme === "dark" ? MESSAGES[locale].themeToLight : MESSAGES[locale].themeToDark);
   const themeBtn = bindAttr(
@@ -280,28 +321,6 @@ function render(): void {
         return MESSAGES[locale].colorGreen;
     }
   };
-
-  const colorSwatches = COLOR_THEMES.map((colorId) => {
-    const btn = bindAttr(
-      h(
-        "button",
-        { type: "button", class: "color-swatch", "data-color": colorId },
-        h("span", { class: "color-dot", "aria-hidden": "true" })
-      ),
-      "aria-pressed",
-      () => (colorTheme === colorId ? "true" : "false")
-    );
-    bindAttr(btn, "aria-label", () => `${MESSAGES[locale].colorTheme}: ${colorLabel(colorId)}`);
-    bindAttr(btn, "title", () => colorLabel(colorId));
-    btn.addEventListener("click", () => setColorTheme(colorId));
-    return btn;
-  });
-
-  const colorSwitch = bindAttr(
-    h("div", { class: "color-switch", role: "group" }, ...colorSwatches),
-    "aria-label",
-    () => MESSAGES[locale].colorTheme
-  );
 
   const colorCycle = bindAttr(
     h(
@@ -383,9 +402,9 @@ function render(): void {
       h(
         "div",
         { class: "header-controls" },
-        h("div", { class: "lang-toggle" }, enBtn, ruBtn),
-        colorSwitch,
-        h("div", { class: "appearance-controls" }, colorCycle, themeBtn)
+        langBtn,
+        colorCycle,
+        themeBtn
       )
     )
   );

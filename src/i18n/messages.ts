@@ -8,6 +8,9 @@ export interface Messages {
   readonly navServices: string;
   readonly navStack: string;
   readonly navContact: string;
+  readonly langSwitch: string;
+  readonly langEn: string;
+  readonly langRu: string;
   readonly themeToLight: string;
   readonly themeToDark: string;
   readonly colorTheme: string;
@@ -52,6 +55,9 @@ export const MESSAGES: Record<Locale, Messages> = {
     navServices: "Services",
     navStack: "Stack",
     navContact: "Contact",
+    langSwitch: "Language",
+    langEn: "English",
+    langRu: "Russian",
     themeToLight: "Light",
     themeToDark: "Dark",
     colorTheme: "Color theme",
@@ -134,6 +140,9 @@ export const MESSAGES: Record<Locale, Messages> = {
     navServices: "Услуги",
     navStack: "Стек",
     navContact: "Контакты",
+    langSwitch: "Язык",
+    langEn: "Английский",
+    langRu: "Русский",
     themeToLight: "Светлая",
     themeToDark: "Тёмная",
     colorTheme: "Цветовая тема",
