@@ -115,8 +115,10 @@ html[data-theme="light"][data-color="green"] {
   --space-9: 48px;
   --space-10: 64px;
   --page-max: 1120px;
-  --page-gutter: clamp(16px, 4vw, 28px);
+  --page-gutter: clamp(var(--space-4), 4vw, var(--space-7));
+  --header-height: 64px;
   --card-padding: var(--space-4);
+  --media-inset: var(--space-2);
   --grid-gap: var(--space-5);
   --section-gap: var(--space-10);
 }
@@ -130,7 +132,7 @@ html[data-theme="light"][data-color="green"] {
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  scroll-padding-top: 64px;
+  scroll-padding-top: var(--header-height);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--canvas);
@@ -237,7 +239,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-5);
-  min-height: 64px;
+  min-height: var(--header-height);
 }
 
 .brand {
@@ -437,7 +439,7 @@ button {
 
 /* Main sections */
 main {
-  padding-top: 64px;
+  padding-top: var(--header-height);
   padding-bottom: var(--section-gap);
 }
 
@@ -549,28 +551,29 @@ main:focus {
 .project-card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--card-padding);
+  gap: 0;
+  padding: var(--media-inset) var(--media-inset) 0;
   border-radius: var(--radius-lg);
   background-color: var(--surface);
+  overflow: hidden;
 }
 
 .project-media-btn {
   display: block;
   width: 100%;
   height: auto;
+  margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: calc(var(--radius-lg) - var(--media-inset)) calc(var(--radius-lg) - var(--media-inset)) 0 0;
   background-color: var(--surface-muted);
   overflow: hidden;
   aspect-ratio: 16 / 10;
   position: relative;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.project-media-btn:hover {
-  transform: translateY(-2px);
+.project-media-btn:focus-visible {
+  outline-offset: -2px;
 }
 
 .project-media-btn img {
@@ -578,6 +581,11 @@ main:focus {
   height: 100%;
   object-fit: cover;
   object-position: top center;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-media-btn:hover img {
+  transform: scale(1.015);
 }
 
 .project-body {
@@ -586,7 +594,7 @@ main:focus {
   justify-content: flex-start;
   flex: 1;
   gap: var(--space-4);
-  padding: 0;
+  padding: var(--card-padding) calc(var(--card-padding) - var(--media-inset)) var(--card-padding);
 }
 
 .project-card .tag-row {
@@ -734,7 +742,7 @@ main:focus {
 .contact-panel {
   border-radius: var(--radius-lg);
   background: linear-gradient(155deg, var(--surface-elevated), var(--surface));
-  padding: var(--card-padding);
+  padding: var(--space-6);
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: var(--space-6);
@@ -744,6 +752,7 @@ main:focus {
 @media (max-width: 760px) {
   .contact-panel {
     grid-template-columns: 1fr;
+    padding: var(--card-padding);
   }
 }
 
@@ -903,16 +912,11 @@ html[data-theme="light"] .lightbox {
 }
 
 @media (max-width: 720px) {
-  html {
-    scroll-padding-top: 56px;
-  }
-
-  main {
-    padding-top: 56px;
+  :root {
+    --header-height: 56px;
   }
 
   .header-inner {
-    min-height: 56px;
     gap: var(--space-3);
   }
 
