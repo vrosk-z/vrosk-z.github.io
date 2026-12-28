@@ -277,7 +277,7 @@ function renderProjectCard(project: ProjectEntry, idx: number): HTMLElement {
           h("a", {
             target: "_blank",
             rel: "noopener noreferrer",
-            class: "btn btn-primary btn-sm",
+            class: "btn btn-ghost btn-sm",
           }),
           () => MESSAGES[locale].liveDemoLink
         ),
@@ -292,7 +292,7 @@ function renderProjectCard(project: ProjectEntry, idx: number): HTMLElement {
           href: project.repoUrl,
           target: "_blank",
           rel: "noopener noreferrer",
-          class: "btn btn-secondary btn-sm",
+          class: "btn btn-primary btn-sm",
         }),
         () => MESSAGES[locale].repoLink
       )
@@ -309,7 +309,7 @@ function renderProjectCard(project: ProjectEntry, idx: number): HTMLElement {
       titleEl,
       summaryEl,
       h("div", { class: "tag-row" }, ...project.stack.map((tech) => h("span", { class: "tag" }, tech))),
-      h("div", { class: "project-actions" }, liveLink, repoEl)
+      h("div", { class: "project-actions" }, repoEl, liveLink)
     )
   );
 }
@@ -507,7 +507,7 @@ function render(): void {
         () => MESSAGES[locale].heroPrimaryCta
       ),
       (() => {
-        const workBtn = bindText(h("button", { type: "button", class: "btn" }), () => MESSAGES[locale].heroSecondaryCta);
+        const workBtn = bindText(h("button", { type: "button", class: "btn btn-ghost" }), () => MESSAGES[locale].heroSecondaryCta);
         workBtn.addEventListener("click", () => go("home", "work"));
         return workBtn;
       })()
