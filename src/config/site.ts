@@ -358,7 +358,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
     category: "web",
     title: {
       en: "Argument Law",
-      ru: "Аргумент (юридическая служба)",
+      ru: "Аргумент",
     },
     license: "MIT",
     summary: {
