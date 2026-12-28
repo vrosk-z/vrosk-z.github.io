@@ -2,9 +2,11 @@ import { basename, join } from "node:path";
 import indexHtml from "../index.html";
 
 const port = Number(process.env.PORT ?? "4174");
+const hostname = process.env.HOST ?? "127.0.0.1";
 const fontsDir = join(import.meta.dir, "..", "public", "fonts");
 
 const server = Bun.serve({
+  hostname,
   port,
   routes: {
     "/": indexHtml,
