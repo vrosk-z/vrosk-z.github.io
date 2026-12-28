@@ -416,7 +416,15 @@ function render(): void {
       "div",
       { class: "container footer-inner" },
       bindText(h("span", {}), () => MESSAGES[locale].footerLicense),
-      bindText(h("span", { class: "mono" }), () => MESSAGES[locale].footerNote)
+      bindText(
+        h("a", {
+          href: SITE.repoUrl,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          class: "mono",
+        }),
+        () => MESSAGES[locale].footerNote
+      )
     )
   );
 

@@ -59,6 +59,7 @@ export interface SiteConfig {
   readonly handle: string;
   readonly license: string;
   readonly githubUrl: string;
+  readonly repoUrl: string;
   readonly telegramHandle: string;
   readonly telegramUrl: string;
   readonly lolzUrl: string;
@@ -68,6 +69,7 @@ export const SITE: SiteConfig = {
   handle: "vrosk",
   license: "MIT",
   githubUrl: "https://github.com/vrosk-z",
+  repoUrl: "https://github.com/vrosk-z/vrosk-z.github.io",
   telegramHandle: "@vrosk",
   telegramUrl: "https://t.me/vrosk",
   lolzUrl: "https://lolz.team/members/11150239/",
@@ -287,10 +289,10 @@ export const PROJECTS: readonly ProjectEntry[] = [
     },
     license: "MIT",
     summary: {
-      en: "Inspect, edit, and clean metadata in JPEG, PNG, WebP, PDF, and DOCX entirely inside the browser via Web Workers. Nothing leaves the device; GPS plots on an offline map with verified before/after receipts.",
-      ru: "Просмотр, редактирование и очистка метаданных JPEG, PNG, WebP, PDF и DOCX целиком в браузере через Web Workers. Файлы не загружаются на сервер, GPS показан на офлайн-карте, очистка подтверждается квитанцией «до\u00a0/\u00a0после».",
+      en: "Inspect, edit, and clean metadata in JPEG, PNG, WebP, PDF, and DOCX entirely inside the browser via Web Workers. Nothing leaves the device; GPS plots on an offline map.",
+      ru: "Просмотр, редактирование и очистка метаданных JPEG, PNG, WebP, PDF и DOCX целиком в браузере через Web Workers. Файлы не загружаются на сервер, GPS показан на офлайн-карте.",
     },
-    stack: ["TypeScript", "Next.js", "React", "Web Workers", "Docker"],
+    stack: ["TypeScript", "Next.js", "Web Workers", "Docker"],
     liveUrl: "https://nometa.vrosk.duckdns.org",
     repoUrl: "https://github.com/vrosk-z/nometa",
     media: {
@@ -445,8 +447,8 @@ export const PROJECTS: readonly ProjectEntry[] = [
     },
     license: "MIT",
     summary: {
-      en: "Self-hosted Telegram bot for the Lolzteam forum: auto-bump by API cooldown, thread subscriptions, forum bump analytics, competitor alerts, and RU/EN Rich Message UI in a single Rust binary backed by SQLite.",
-      ru: "Self-hosted Telegram-бот для форума Lolzteam на Rust: автобамп по доступности API, подписки на темы, аналитика бампов, алерты по разделам и RU/EN интерфейс на Rich Messages. Один бинарник и SQLite.",
+      en: "Telegram bot for the Lolzteam forum: auto-bump by API cooldown, thread subscriptions, forum bump analytics, competitor alerts, and Rich Message UI in a single binary backed by SQLite.",
+      ru: "Telegram-бот для форума Lolzteam: автобамп по доступности API, подписки на темы, аналитика бампов, алерты по разделам и интерфейс на Rich Messages. Один бинарник и SQLite.",
     },
     stack: ["Rust", "frankenstein", "SQLite", "tokio", "Docker"],
     liveUrl: null,
