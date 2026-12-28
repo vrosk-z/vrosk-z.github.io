@@ -66,7 +66,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     colorGreen: "Green",
     heroTitle: "Backend, web interfaces, and small sharp tools",
     heroLead:
-      "Custom development with clear architecture, strict typing, tests, and long-term support.",
+      "Custom development with readable code, strict typing, tests, and long-term support.",
     heroPrimaryCta: "Message on Telegram",
     heroSecondaryCta: "View my work",
     workTitle: "My work",
@@ -151,7 +151,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     colorGreen: "Зелёная",
     heroTitle: "Бекенд, сайты и аккуратные рабочие инструменты",
     heroLead:
-      "Делаю на заказ, с понятной архитектурой, строгой типизацией, тестами и долгой поддержкой.",
+      "Делаю на заказ, с читаемым кодом, строгой типизацией, тестами и длительной поддержкой.",
     heroPrimaryCta: "Написать в Telegram",
     heroSecondaryCta: "Мои работы",
     workTitle: "Мои работы",
