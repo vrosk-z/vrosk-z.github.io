@@ -6,6 +6,7 @@ import {
   SITE,
   getActiveImage,
   getAllProjectImages,
+  getThemeProjectImages,
   withColorThemeHash,
   type Locale,
   type ProjectEntry,
@@ -257,21 +258,28 @@ function renderProjectCard(project: ProjectEntry, idx: number): HTMLElement {
     coverImg.alt = next.alt[locale];
   });
 
+  const openProjectGallery = (): void => {
+    gallery.open(getThemeProjectImages(project, locale, theme, colorTheme), 0);
+  };
+
   const mediaBtn = bindAttr(
     h("button", { type: "button", class: "project-media-btn" }, coverImg),
     "aria-label",
     () => `${MESSAGES[locale].openGallery}: ${project.title[locale]}`
   );
-  mediaBtn.addEventListener("click", () =>
-    gallery.open(getAllProjectImages(project, locale, theme, colorTheme), 0)
-  );
+  mediaBtn.addEventListener("click", openProjectGallery);
 
-  const kindMeta = bindText(h("span", {}), () => `${project.kind[locale]} · ${project.license}`);
-  const titleEl = bindText(h("h3", { class: "project-title" }), () => project.title[locale]);
+  const titleEl = h(
+    "h3",
+    { class: "project-title" },
+    h("span", { class: "project-index" }, project.index),
+    bindText(h("span", {}), () => project.title[locale]),
+    h("span", { class: "project-license" }, `, ${project.license}`)
+  );
   const summaryEl = bindText(h("p", { class: "project-summary" }), () => project.summary[locale]);
 
   const liveUrl = project.liveUrl;
-  const liveLink = liveUrl
+  const secondaryAction = liveUrl
     ? bindAttr(
         bindText(
           h("a", {
@@ -284,7 +292,14 @@ function renderProjectCard(project: ProjectEntry, idx: number): HTMLElement {
         "href",
         () => withColorThemeHash(liveUrl, colorTheme)
       )
-    : null;
+    : (() => {
+        const shotsBtn = bindText(
+          h("button", { type: "button", class: "btn btn-ghost btn-sm" }),
+          () => MESSAGES[locale].screenshotsLink
+        );
+        shotsBtn.addEventListener("click", openProjectGallery);
+        return shotsBtn;
+      })();
 
   const repoEl = project.repoUrl
     ? bindText(
@@ -305,11 +320,18 @@ function renderProjectCard(project: ProjectEntry, idx: number): HTMLElement {
     h(
       "div",
       { class: "project-body" },
-      h("div", { class: "project-meta" }, h("span", { class: "project-index" }, project.index), kindMeta),
-      titleEl,
-      summaryEl,
-      h("div", { class: "tag-row" }, ...project.stack.map((tech) => h("span", { class: "tag" }, tech))),
-      h("div", { class: "project-actions" }, repoEl, liveLink)
+      h(
+        "div",
+        { class: "project-copy" },
+        titleEl,
+        summaryEl
+      ),
+      h(
+        "div",
+        { class: "project-foot" },
+        h("div", { class: "tag-row" }, ...project.stack.map((tech) => h("span", { class: "tag" }, tech))),
+        h("div", { class: "project-actions" }, repoEl, secondaryAction)
+      )
     )
   );
 }

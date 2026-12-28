@@ -23,6 +23,7 @@ export interface Messages {
   readonly heroSecondaryCta: string;
   readonly workTitle: string;
   readonly liveDemoLink: string;
+  readonly screenshotsLink: string;
   readonly repoLink: string;
   readonly repoSoon: string;
   readonly openGallery: string;
@@ -71,6 +72,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     heroSecondaryCta: "View selected work",
     workTitle: "Selected demos",
     liveDemoLink: "Open website",
+    screenshotsLink: "Screenshots",
     repoLink: "Source on GitHub",
     repoSoon: "Repository publishing soon",
     openGallery: "Inspect screenshots",
@@ -130,7 +132,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     backHome: "Back to home",
     catalogTitle: "All work & services",
     contactLolz: "Lolz profile",
-    footerNote: "GitHub · MIT",
+    footerNote: "vrosk-z, MIT",
     footerLicense: "2026 vrosk",
   },
   ru: {
@@ -156,6 +158,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     heroSecondaryCta: "Смотреть работы",
     workTitle: "Демо-проекты",
     liveDemoLink: "Открыть сайт",
+    screenshotsLink: "Скриншоты",
     repoLink: "Код на GitHub",
     repoSoon: "Репозиторий готовится к публикации",
     openGallery: "Смотреть скриншоты",
@@ -215,7 +218,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     backHome: "На главную",
     catalogTitle: "Все работы и сервисы",
     contactLolz: "Профиль Lolz",
-    footerNote: "GitHub · MIT",
+    footerNote: "vrosk-z, MIT",
     footerLicense: "2026 vrosk",
   },
 };

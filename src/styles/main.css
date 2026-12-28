@@ -451,7 +451,7 @@ main:focus {
   padding: var(--space-10) 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-4);
   max-width: 780px;
 }
 
@@ -463,20 +463,6 @@ main:focus {
 
   .hero-title {
     font-size: clamp(2.05rem, 8.8vw, 2.75rem);
-  }
-
-  .hero-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .hero-actions .btn {
-    width: 100%;
-  }
-
-  .hero-actions .btn-ghost {
-    width: auto;
-    align-self: center;
   }
 }
 
@@ -503,7 +489,7 @@ main:focus {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
 }
 
 .section {
@@ -591,28 +577,37 @@ main:focus {
 .project-body {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: space-between;
   flex: 1;
-  gap: var(--space-4);
+  gap: var(--space-6);
   padding: var(--card-padding) calc(var(--card-padding) - var(--media-inset)) var(--card-padding);
 }
 
-.project-card .tag-row {
-  margin-top: auto;
+.project-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
-.project-meta {
+.project-foot {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-2);
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .project-index {
   font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
   color: var(--accent);
+  margin-inline-end: var(--space-2);
+}
+
+.project-license {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--ink-muted);
 }
 
 .project-title {
@@ -633,17 +628,27 @@ main:focus {
 .tag-row {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  align-items: center;
+  gap: var(--space-1) 0;
 }
 
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-elevated);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.tag:not(:last-child)::after {
+  content: ",";
+  padding-inline-end: var(--space-1);
+  color: var(--ink-muted);
+}
+
+.stack-card .tag {
+  font-size: 0.875rem;
   color: var(--ink-secondary);
 }
 
@@ -652,22 +657,6 @@ main:focus {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
-}
-
-@media (max-width: 640px) {
-  .project-actions {
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .project-actions .btn-primary {
-    width: 100%;
-  }
-
-  .project-actions .btn-ghost {
-    width: auto;
-  }
 }
 
 .muted-note {
@@ -848,7 +837,7 @@ main:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-6);
+  padding: var(--space-4);
 }
 
 html[data-theme="light"] .lightbox {
@@ -864,25 +853,38 @@ html[data-theme="light"] .lightbox {
   max-height: 92vh;
   border-radius: var(--radius-lg);
   background-color: var(--surface-elevated);
-  padding: var(--card-padding);
+  padding: var(--space-2);
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
   overflow: hidden;
+}
+
+.lightbox-stage {
+  position: relative;
+  border-radius: calc(var(--radius-lg) - var(--space-2));
+  overflow: hidden;
+  background-color: var(--canvas);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lightbox-stage.is-multi {
+  cursor: pointer;
 }
 
 .lightbox-img-wrap {
   background-color: var(--canvas);
-  border-radius: var(--radius-md);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  max-height: 70vh;
+  max-height: 78vh;
 }
 
 .lightbox-img-wrap img {
-  max-height: 70vh;
+  max-height: 78vh;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -894,15 +896,22 @@ html[data-theme="light"] .lightbox {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+  padding: var(--space-1) var(--space-2);
   font-size: 0.875rem;
   color: var(--ink-secondary);
 }
 
 .lightbox-caption {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: var(--space-3);
   min-width: 0;
+  flex: 1;
+}
+
+.lightbox-caption .mono {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .lightbox-actions {
