@@ -155,7 +155,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     heroPrimaryCta: "Написать в Telegram",
     heroSecondaryCta: "Смотреть работы",
     workTitle: "Демо-проекты",
-    liveDemoLink: "Открыть вебсайт",
+    liveDemoLink: "Открыть сайт",
     repoLink: "Код на GitHub",
     repoSoon: "Репозиторий готовится к публикации",
     openGallery: "Смотреть скриншоты",
