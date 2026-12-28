@@ -23,12 +23,12 @@ export interface Messages {
   readonly heroSecondaryCta: string;
   readonly workTitle: string;
   readonly liveDemoLink: string;
+  readonly screenshotsLink: string;
   readonly repoLink: string;
   readonly repoSoon: string;
   readonly openGallery: string;
-  readonly closeGallery: string;
-  readonly nextImage: string;
-  readonly prevImage: string;
+  readonly zoomIn: string;
+  readonly zoomOut: string;
   readonly servicesTitle: string;
   readonly services: readonly { readonly title: string; readonly text: string }[];
   readonly processTitle: string;
@@ -68,15 +68,15 @@ export const MESSAGES: Record<Locale, Messages> = {
     heroLead:
       "Custom development with clear architecture, strict typing, tests, and long-term support.",
     heroPrimaryCta: "Message on Telegram",
-    heroSecondaryCta: "View selected work",
-    workTitle: "Selected demos",
+    heroSecondaryCta: "View my work",
+    workTitle: "My work",
     liveDemoLink: "Open website",
+    screenshotsLink: "Screenshots",
     repoLink: "Source on GitHub",
     repoSoon: "Repository publishing soon",
     openGallery: "Inspect screenshots",
-    closeGallery: "Close",
-    nextImage: "Next",
-    prevImage: "Previous",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
     servicesTitle: "What I build",
     services: [
       {
@@ -130,7 +130,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     backHome: "Back to home",
     catalogTitle: "All work & services",
     contactLolz: "Lolz profile",
-    footerNote: "GitHub · MIT",
+    footerNote: "vrosk-z, MIT",
     footerLicense: "2026 vrosk",
   },
   ru: {
@@ -153,15 +153,15 @@ export const MESSAGES: Record<Locale, Messages> = {
     heroLead:
       "Делаю на заказ, с понятной архитектурой, строгой типизацией, тестами и долгой поддержкой.",
     heroPrimaryCta: "Написать в Telegram",
-    heroSecondaryCta: "Смотреть работы",
-    workTitle: "Демо-проекты",
+    heroSecondaryCta: "Мои работы",
+    workTitle: "Мои работы",
     liveDemoLink: "Открыть сайт",
+    screenshotsLink: "Скриншоты",
     repoLink: "Код на GitHub",
     repoSoon: "Репозиторий готовится к публикации",
     openGallery: "Смотреть скриншоты",
-    closeGallery: "Закрыть",
-    nextImage: "Дальше",
-    prevImage: "Назад",
+    zoomIn: "Приблизить",
+    zoomOut: "Отдалить",
     servicesTitle: "Чем занимаюсь",
     services: [
       {
@@ -215,7 +215,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     backHome: "На главную",
     catalogTitle: "Все работы и сервисы",
     contactLolz: "Профиль Lolz",
-    footerNote: "GitHub · MIT",
+    footerNote: "vrosk-z, MIT",
     footerLicense: "2026 vrosk",
   },
 };

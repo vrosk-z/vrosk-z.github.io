@@ -99,7 +99,6 @@ export interface ProjectEntry {
   readonly index: string;
   readonly category: "web" | "service" | "tool";
   readonly title: Record<Locale, string>;
-  readonly kind: Record<Locale, string>;
   readonly license: string;
   readonly summary: Record<Locale, string>;
   readonly stack: readonly string[];
@@ -133,6 +132,35 @@ export function getActiveImage(
   color: ColorTheme
 ): ProjectImage {
   return getColorMedia(project, color)[locale][theme];
+}
+
+export function getThemeProjectImages(
+  project: ProjectEntry,
+  activeLocale: Locale,
+  activeTheme: ThemeMode,
+  activeColor: ColorTheme
+): readonly ProjectImage[] {
+  const ordered: ProjectImage[] = [];
+  const seen = new Set<string>();
+  const push = (image: ProjectImage): void => {
+    if (seen.has(image.src)) {
+      return;
+    }
+    seen.add(image.src);
+    ordered.push(image);
+  };
+  const media = getColorMedia(project, activeColor);
+  const slides = getColorExtraSlides(project, activeColor);
+  const locales: readonly Locale[] = activeLocale === "en" ? ["en", "ru"] : ["ru", "en"];
+  for (const loc of locales) {
+    push(media[loc][activeTheme]);
+    if (slides) {
+      for (const slide of slides[activeTheme]) {
+        push(slide);
+      }
+    }
+  }
+  return ordered;
 }
 
 export function getAllProjectImages(
@@ -283,16 +311,12 @@ export const PROJECTS: readonly ProjectEntry[] = [
       en: "NoMeta",
       ru: "NoMeta",
     },
-    kind: {
-      en: "Web app",
-      ru: "Веб-приложение",
-    },
     license: "MIT",
     summary: {
       en: "Inspect, edit, and clean metadata in JPEG, PNG, WebP, PDF, and DOCX entirely inside the browser via Web Workers. Nothing leaves the device; GPS plots on an offline map.",
       ru: "Просмотр, редактирование и очистка метаданных JPEG, PNG, WebP, PDF и DOCX целиком в браузере через Web Workers. Файлы не загружаются на сервер, GPS показан на офлайн-карте.",
     },
-    stack: ["TypeScript", "Next.js", "Web Workers", "Docker"],
+    stack: ["TypeScript", "Next.js", "Web Workers"],
     liveUrl: "https://nometa.vrosk.duckdns.org",
     repoUrl: "https://github.com/vrosk-z/nometa",
     media: {
@@ -336,16 +360,12 @@ export const PROJECTS: readonly ProjectEntry[] = [
       en: "Argument Law",
       ru: "Аргумент (юридическая служба)",
     },
-    kind: {
-      en: "Multipage site",
-      ru: "Многостраничный сайт",
-    },
     license: "MIT",
     summary: {
       en: "Server-rendered multipage website for a fictional legal practice. Includes service catalog, practice-area pricing, lawyer profiles, FAQ, validated consultation forms, and an authenticated client area.",
       ru: "Многостраничный SSR-сайт вымышленной юридической компании: каталог услуг, прайс-лист по направлениям, карточки юристов, FAQ, формы заявок с валидацией и личный кабинет.",
     },
-    stack: ["TypeScript", "Bun", "Hono", "SQLite", "Zod", "SSR"],
+    stack: ["TypeScript", "Bun", "Hono", "SQLite"],
     liveUrl: "https://argument.vrosk.duckdns.org",
     repoUrl: "https://github.com/vrosk-z/argument-law-demo",
     media: {
@@ -388,10 +408,6 @@ export const PROJECTS: readonly ProjectEntry[] = [
     title: {
       en: "avito-search-cli",
       ru: "avito-search-cli",
-    },
-    kind: {
-      en: "CLI parser",
-      ru: "CLI-парсер",
     },
     license: "MIT",
     summary: {
@@ -441,16 +457,12 @@ export const PROJECTS: readonly ProjectEntry[] = [
       en: "lolz-bot-rs",
       ru: "lolz-bot-rs",
     },
-    kind: {
-      en: "Telegram bot",
-      ru: "Telegram-бот",
-    },
     license: "MIT",
     summary: {
       en: "Telegram bot for the Lolzteam forum: auto-bump by API cooldown, thread subscriptions, forum bump analytics, competitor alerts, and Rich Message UI in a single binary backed by SQLite.",
       ru: "Telegram-бот для форума Lolzteam: автобамп по доступности API, подписки на темы, аналитика бампов, алерты по разделам и интерфейс на Rich Messages. Один бинарник и SQLite.",
     },
-    stack: ["Rust", "frankenstein", "SQLite", "tokio", "Docker"],
+    stack: ["Rust", "frankenstein", "SQLite", "tokio"],
     liveUrl: null,
     repoUrl: "https://github.com/vrosk-z/lolz-bot-rs",
     media: {
