@@ -392,17 +392,23 @@ button {
 .btn-ghost {
   background-color: transparent;
   color: var(--ink-secondary);
+  font-weight: 400;
+  padding-inline: 0;
 }
 
 .btn-ghost:hover {
-  background-color: var(--surface);
-  color: var(--ink);
+  background-color: transparent;
+  color: var(--accent);
 }
 
 .btn-sm {
   min-height: var(--space-7);
   padding: 0 var(--space-3);
   font-size: 0.8125rem;
+}
+
+.btn-ghost.btn-sm {
+  padding-inline: 0;
 }
 
 .lang-toggle {
@@ -466,18 +472,9 @@ main:focus {
     width: 100%;
   }
 
-  .project-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
-  }
-
-  .project-actions .btn {
-    width: 100%;
-  }
-
-  .project-actions > :last-child:nth-child(3) {
-    grid-column: 1 / -1;
+  .hero-actions .btn-ghost {
+    width: auto;
+    align-self: center;
   }
 }
 
@@ -502,7 +499,8 @@ main:focus {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  align-items: center;
+  gap: var(--space-4);
   margin-top: var(--space-2);
 }
 
@@ -645,7 +643,23 @@ main:focus {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-4);
+}
+
+@media (max-width: 640px) {
+  .project-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .project-actions .btn-primary {
+    width: 100%;
+  }
+
+  .project-actions .btn-ghost {
+    width: auto;
+  }
 }
 
 .muted-note {
