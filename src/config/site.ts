@@ -99,7 +99,6 @@ export interface ProjectEntry {
   readonly index: string;
   readonly category: "web" | "service" | "tool";
   readonly title: Record<Locale, string>;
-  readonly kind: Record<Locale, string>;
   readonly license: string;
   readonly summary: Record<Locale, string>;
   readonly stack: readonly string[];
@@ -312,10 +311,6 @@ export const PROJECTS: readonly ProjectEntry[] = [
       en: "NoMeta",
       ru: "NoMeta",
     },
-    kind: {
-      en: "Web app",
-      ru: "Веб-приложение",
-    },
     license: "MIT",
     summary: {
       en: "Inspect, edit, and clean metadata in JPEG, PNG, WebP, PDF, and DOCX entirely inside the browser via Web Workers. Nothing leaves the device; GPS plots on an offline map.",
@@ -364,10 +359,6 @@ export const PROJECTS: readonly ProjectEntry[] = [
     title: {
       en: "Argument Law",
       ru: "Аргумент (юридическая служба)",
-    },
-    kind: {
-      en: "Multipage site",
-      ru: "Многостраничный сайт",
     },
     license: "MIT",
     summary: {
@@ -418,10 +409,6 @@ export const PROJECTS: readonly ProjectEntry[] = [
       en: "avito-search-cli",
       ru: "avito-search-cli",
     },
-    kind: {
-      en: "CLI parser",
-      ru: "CLI-парсер",
-    },
     license: "MIT",
     summary: {
       en: "Stateless CLI parser for Avito search pages using Camoufox headless Firefox. Handles browser checks, deduplicates listings across pages, normalizes Russian prices, and outputs plain lines or JSON.",
@@ -469,10 +456,6 @@ export const PROJECTS: readonly ProjectEntry[] = [
     title: {
       en: "lolz-bot-rs",
       ru: "lolz-bot-rs",
-    },
-    kind: {
-      en: "Telegram bot",
-      ru: "Telegram-бот",
     },
     license: "MIT",
     summary: {
